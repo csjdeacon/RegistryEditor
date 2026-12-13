@@ -3,10 +3,10 @@ import '../styles/global.css';
 import themeScript from '../scripts/theme.js?raw';
 import soraFont from '../assets/fonts/sora-latin.woff2?url';
 import creatorMark from '../assets/jiri-polasek.webp?url';
-import browserScreenshot from '../assets/capture-browser-inspector.png';
 import omniboxModesScreenshot from '../assets/capture-omnibox-modes.png';
 import omniboxCommandsScreenshot from '../assets/capture-omnibox-commands.png';
 import omniboxSearchScreenshot from '../assets/capture-omnibox-search.png';
+import agentChatScreenshot from '../assets/capture-agent-chat.png';
 import advancedSearchScreenshot from '../assets/capture-advanced-search.png';
 import registryFileScreenshot from '../assets/capture-registry-file-editor.png';
 import registryUsageScreenshot from '../assets/capture-registry-usage.png';
@@ -18,6 +18,7 @@ import compactScreenshot from '../assets/capture-density-compact.png';
 import comfortableScreenshot from '../assets/capture-density-comfortable.png';
 import watchScreenshot from '../assets/capture-watch.png';
 import workspaceScreenshot from '../assets/capture-workspace.png';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import ScreenshotCapture from '../components/ScreenshotCapture.astro';
 import ScreenshotLightbox from '../components/ScreenshotLightbox.astro';
 import ScreenshotPlaceholder from '../components/ScreenshotPlaceholder.astro';
@@ -32,7 +33,7 @@ const repo = 'https://github.com/jiripolasek/RegistryEditor';
 const guide = `${repo}/blob/master/docs/user/Guide.md`;
 const downloadUrl = `${repo}/releases/latest`;
 const pageTitle = 'Modern Registry Editor | A clearer view of your registry';
-const description = 'Download Modern Registry Editor for Windows. Explore with tabs, search with context, and understand changes in a native Fluent interface.';
+const description = 'Download Modern Registry Editor for Windows. Browse keys in tabs, search the registry, and use Agent chat to explain a key or propose changes for review.';
 const socialImageAlt = 'Modern Registry Editor for Windows 10 and 11, with the teal registry logo and the app browsing synthetic Contoso Orion settings.';
 const features = [
   {
@@ -51,10 +52,20 @@ const features = [
     workflow: 'explore',
     image: omniboxModesScreenshot,
     window: false,
-    alt: 'The omnibox after typing @, with modes for favorites, tab history, open tabs, search, and commands.',
+    alt: 'The address bar after typing @, with modes for favorites, tab history, open tabs, search, Agent chat, and commands.',
     title: 'Switch modes in the address bar.',
-    description: 'Type @ in the address bar to see the available modes. Find favorites, search the current tab history, switch tabs, search the registry, or run a command. Type ? for Search or > for Commands to go straight there.',
+    description: 'Type @ to find favorites, search tab history, switch tabs, search the registry, ask an agent, or run a command. Jump straight to Search with ?, Commands with >, or Agent chat with @agent.',
     caption: 'The mode picker also shows shortcuts for Favorites, Search, and Commands.',
+  },
+  {
+    id: 'agent-chat',
+    workflow: 'explore',
+    image: agentChatScreenshot,
+    window: true,
+    alt: 'Agent chat beside the Orion key, with a proposal to change ReleaseChannel from Development to Production and a Review changes link.',
+    title: 'Ask about the selected key.',
+    description: 'Connect GitHub Copilot CLI, Codex, Claude Code, or a custom ACP agent in Settings > Agents. Ask what a key controls or check a branch for anomalies.',
+    caption: 'The agent proposes switching Orion’s release channel from Development to Production. You decide whether to apply it.',
   },
   {
     id: 'inspector',
@@ -85,7 +96,7 @@ const features = [
     window: true,
     alt: 'Orion telemetry .reg source beside a structured preview of its keys and value operations, with Endpoint selected in both.',
     title: 'Preview .reg files before importing.',
-    description: 'Open a .reg file to edit its source and review which keys and values it will affect. Select an operation in the preview to find the corresponding line.',
+    description: 'Edit the source and select an operation in the preview to find its line. Choose All changes (Alt+4) to see every operation in the file grouped by registry key.',
     caption: 'The Endpoint operation and its source line in the split editor.',
   },
   {
@@ -211,23 +222,15 @@ const socialImageUrl = new URL(`${base}/social-preview.png`, Astro.site).href;
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-layout">
           <div class="hero-copy">
-            <h1 id="hero-title">A clearer view of your <span>registry.</span></h1>
-            <p class="product-meta">Native Windows app · Open source</p>
-            <p class="hero-description">Explore keys, inspect values, and track changes in one native Windows workspace.</p>
+            <h1 id="hero-title">A clearer view of <span>your registry.</span></h1>
+            <p class="hero-description">Search across keys, preview .reg files, and see changes as they happen. You can also ask an agent to explain a key or propose an edit.</p>
             <div class="actions">
-              <a class="button primary" href={downloadUrl}>Download from GitHub <ArrowDownload class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
-              <a class="button secondary" href={guide}>Read the guide <ArrowRight class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
+              <a class="button primary" href={downloadUrl}>Download for Windows <ArrowDownload class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
+              <a class="text-link" href="#features"><span><span class="explore-word">Explore </span>features</span> <ArrowRight class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
             </div>
-            <p class="availability">For Windows 10 & 11 <span aria-hidden="true">·</span> x64 &amp; ARM64</p>
+            <p class="availability">Windows 10 &amp; 11 <span aria-hidden="true">·</span> x64 &amp; ARM64 <span aria-hidden="true">·</span> Open source</p>
           </div>
-
-          <figure class="app-preview">
-            <div class="app-preview-frame" style={`--capture-width: ${browserScreenshot.width}; --capture-height: ${browserScreenshot.height};`}>
-              <a href={browserScreenshot.src} data-lightbox target="_blank" rel="noopener" aria-label="Enlarge Modern Registry Editor screenshot">
-                <img src={browserScreenshot.src} width={browserScreenshot.width} height={browserScreenshot.height} alt="Modern Registry Editor browsing synthetic Contoso Orion Telemetry settings, with the BatchSize DWORD selected and numeric details in the preview pane." loading="eager" fetchpriority="high" />
-              </a>
-            </div>
-          </figure>
+          <HeroCarousel />
         </div>
       </section>
 
@@ -238,6 +241,7 @@ const socialImageUrl = new URL(`${base}/social-preview.png`, Astro.site).href;
             <div class="feature-nav-group feature-nav-group--explore" role="group" aria-label="Find and understand">
               <a href="#search">Search</a>
               <a href="#omnibox">Omnibox</a>
+              <a href="#agent-chat">Agent chat</a>
               <a href="#inspector">Inspector</a>
             </div>
             <div class="feature-nav-group feature-nav-group--review" role="group" aria-label="Edit and verify">
@@ -263,8 +267,16 @@ const socialImageUrl = new URL(`${base}/social-preview.png`, Astro.site).href;
             <section class:list={['feature-section', 'container', { 'feature-section--supporting': ['inspector', 'changes', 'workspace'].includes(feature.id) }]} id={feature.id} aria-labelledby={`${feature.id}-title`}>
               <div class="feature-copy">
                 {feature.id === 'terminal' && <span class="feature-badge">Experimental</span>}
+                {feature.id === 'agent-chat' && <span class="feature-badge">Agent chat · Preview</span>}
                 <h3 id={`${feature.id}-title`}>{feature.title}</h3>
                 <p>{feature.description}</p>
+                {feature.id === 'agent-chat' && (
+                  <>
+                    <p>Open a local key with standard access. Press <kbd>Ctrl+Shift+J</kbd> for the sidebar or type <code>@agent</code> and your question in the address bar. By default, the agent asks before reading beyond your scope.</p>
+                    <p>Under <code>HKEY_CURRENT_USER</code>, the agent can propose value edits or a key rename. Choose <strong>Review changes</strong> to compare old and new data before applying a proposal.</p>
+                    <a class="text-link" href={`${guide}#agent-chat-preview`}>Set up an agent and control access <ArrowRight class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
+                  </>
+                )}
                 {feature.id === 'search' && (
                   <div class="search-filter-example">
                     <ScreenshotCapture image={advancedSearchScreenshot} alt="Advanced search dialog scoped to the current branch, with expanded filters and Key last modified set to Last 30 days." caption="Advanced search filters, with a 30-day limit on key changes." window />
@@ -343,7 +355,7 @@ const socialImageUrl = new URL(`${base}/social-preview.png`, Astro.site).href;
             <a class="button primary" href={downloadUrl}>Download from GitHub <ArrowDownload class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
           </div>
           <a class="text-link" href={`${repo}#development`}>Build from source <OpenIcon class="fluent-icon" width="16" height="16" aria-hidden="true" focusable="false" /></a>
-          <p class="safety-note">Registry edits apply immediately. Back up important keys before making changes.</p>
+          <p class="safety-note">Direct edits apply immediately. Back up important keys before making changes.</p>
         </div>
       </section>
       <section class="creator container" aria-label="About the creator">

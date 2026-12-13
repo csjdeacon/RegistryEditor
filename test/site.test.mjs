@@ -55,6 +55,35 @@ test('social previews use absolute site URLs and the published image dimensions'
   assert.equal(Number(meta.get('og:image:height')), image.readUInt32BE(20));
 });
 
+test('the hero opens on the editor and pairs every named control with one screenshot', () => {
+  const hero = html.slice(html.indexOf('id="hero-title"'), html.indexOf('id="features"'));
+  const tabs = [...hero.matchAll(/<button [^>]*role="tab"[^>]*>/g)].map(([tag]) => tag);
+  const panels = [...hero.matchAll(/<div [^>]*role="tabpanel"[^>]*>/g)].map(([tag]) => tag);
+  assert.deepEqual(tabs.map((tag) => tag.match(/aria-label="([^"]+)"/)?.[1]), ['Editor', 'Search', '.reg preview', 'Watches', 'Agent chat']);
+  assert.equal(panels.length, tabs.length);
+  for (const [index, tab] of tabs.entries()) {
+    const panel = panels[index];
+    assert.ok(panel.includes(`id="${tab.match(/aria-controls="([^"]+)"/)[1]}"`));
+    assert.ok(panel.includes(`aria-labelledby="${tab.match(/id="([^"]+)"/)[1]}"`));
+    assert.equal(tab.includes('aria-selected="true"'), index === 0);
+    assert.equal(tab.includes('tabindex="0"'), index === 0);
+    assert.equal(panel.includes(' inert'), index !== 0);
+  }
+  assert.equal(hero.match(/data-lightbox/g)?.length, tabs.length);
+  assert.match(hero.match(/<img [^>]+>/)[0], /capture-browser-inspector/);
+});
+
+test('Agent chat is reachable from the introduction and feature navigation with a screenshot and setup guide', () => {
+  const hero = html.slice(html.indexOf('id="hero-title"'), html.indexOf('id="features"'));
+  const nav = html.slice(html.indexOf('id="features"'), html.indexOf('</nav>', html.indexOf('id="features"')));
+  const chat = html.slice(html.indexOf('id="agent-chat"'), html.indexOf('</section>', html.indexOf('id="agent-chat"')));
+  assert.ok(hero.includes('href="#agent-chat"'));
+  assert.ok(nav.includes('href="#agent-chat"'));
+  assert.ok(chat.includes('Guide.md#agent-chat-preview'));
+  assert.ok(chat.includes('capture-agent-chat'));
+  assert.ok(chat.includes('data-lightbox'));
+});
+
 test('Workspace keeps both row-spacing captures visible in one comparison figure', () => {
   const start = html.indexOf('id="workspace"');
   const end = html.indexOf('id="capabilities-title"');

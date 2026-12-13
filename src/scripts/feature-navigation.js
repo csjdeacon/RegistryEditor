@@ -4,6 +4,7 @@ if (navigation && 'IntersectionObserver' in window) {
   const links = [...navigation.querySelectorAll('a[href^="#"]')];
   const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   const visible = new Set();
+  // Exclude the previous section even at the 180px mobile anchor offset.
   const observer = new window.IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) visible.add(entry.target);
@@ -14,6 +15,6 @@ if (navigation && 'IntersectionObserver' in window) {
       if (active && link.getAttribute('href') === '#' + active.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-  }, { rootMargin: '-112px 0px 0px 0px' });
+  }, { rootMargin: '-184px 0px 0px 0px' });
   sections.forEach((section) => observer.observe(section));
 }
