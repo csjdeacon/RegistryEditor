@@ -6,7 +6,7 @@
 
 **Explora, edita e investiga el Registro de Windows en pestañas**, con una interfaz completamente traducida al castellano y una herramienta nueva para administrar los menús contextuales del Explorador.
 
-[Descargar versión portable para Windows (x64)](../artifacts/release/Regedit-win-x64.zip) · [Guía del usuario](docs/user/Guide.md) · [Proyecto original](https://github.com/jiripolasek/RegistryEditor)
+[Descargar versión portable para Windows (x64)](https://github.com/csjdeacon/RegistryEditor/releases/download/v0.3.0-es/Regedit-win-x64.zip) · [Guía del usuario](docs/user/Guide.md) · [Proyecto original](https://github.com/jiripolasek/RegistryEditor)
 
 </div>
 
