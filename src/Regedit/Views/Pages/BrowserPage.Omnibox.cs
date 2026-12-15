@@ -33,12 +33,12 @@ public sealed partial class BrowserPage
         var window = this._window.ViewModel;
         var openFavorite = new AsyncRelayCommand<string>(
             id => this.GuardAsync(
-                "Couldn't open the registry key", "Navigation canceled",
+                "No se pudo abrir la clave del Registro", "Navegación cancelada",
                 () => this.ViewModel.NavigateAsync(this._window.Favorites.Bookmark(id!).GetLocation()), nameof(this.SuggestFavorites)),
             AsyncRelayCommandOptions.AllowConcurrentExecutions);
         var openHistoryEntry = new AsyncRelayCommand<(int Index, RegistryLocation Location)>(
             entry => this.GuardAsync(
-                "Couldn't open the registry key", "Navigation canceled",
+                "No se pudo abrir la clave del Registro", "Navegación cancelada",
                 () => this.ViewModel.NavigateHistoryAsync(entry.Index, entry.Location), nameof(this.SuggestHistory)),
             AsyncRelayCommandOptions.AllowConcurrentExecutions);
         var switchTab = new RelayCommand<WindowTab>(
@@ -46,34 +46,34 @@ public sealed partial class BrowserPage
         var quickSearch = new RelayCommand<string>(query => this.RunQuickSearch(query!));
         var askAgent = new AsyncRelayCommand<string>(
             query => this.GuardAsync(
-                "Couldn't send the agent query", "Agent query canceled", () => this.SendAgentQueryAsync(query!),
+                "No se pudo enviar la consulta al agente", "Consulta al agente cancelada", () => this.SendAgentQueryAsync(query!),
                 nameof(this.SendAgentQueryAsync)),
             query => !string.IsNullOrWhiteSpace(query) && !window.IsClosing && !this._window.IsAdministrator,
             AsyncRelayCommandOptions.AllowConcurrentExecutions);
 
         OmniboxItem[] commands =
         [
-            Command("New tab", window.NewTabCommand, "Ctrl+T", Symbol.Add, "Application"),
-            Command("Open Settings", window.OpenSettingsCommand, "Ctrl+,", Symbol.Setting, "Application"),
-            Command("Open Keyboard shortcuts", window.OpenShortcutsCommand, "Ctrl+/", Symbol.Keyboard, "Application"),
-            Command("Refresh the current key", this.ViewModel.RefreshCommand, "F5", Symbol.Refresh, "Registry"),
-            Command("Search the registry", this.ViewModel.Search.FindCommand, "Ctrl+Shift+F", Symbol.Find, "Registry"),
-            Command("Find anomalies…", this.ViewModel.Search.FindAnomaliesCommand, string.Empty, Symbol.Find, "Registry"),
-            Command("Go back", this.ViewModel.BackCommand, "Alt+Left", Symbol.Back, "Registry"),
-            Command("Go forward", this.ViewModel.ForwardCommand, "Alt+Right", Symbol.Forward, "Registry"),
+            Command("Nueva pestaña", window.NewTabCommand, "Ctrl+T", Symbol.Add, "Aplicación"),
+            Command("Abrir Configuración", window.OpenSettingsCommand, "Ctrl+,", Symbol.Setting, "Aplicación"),
+            Command("Abrir Métodos abreviados de teclado", window.OpenShortcutsCommand, "Ctrl+/", Symbol.Keyboard, "Aplicación"),
+            Command("Actualizar la clave actual", this.ViewModel.RefreshCommand, "F5", Symbol.Refresh, "Registro"),
+            Command("Buscar en el Registro", this.ViewModel.Search.FindCommand, "Ctrl+Shift+F", Symbol.Find, "Registro"),
+            Command("Buscar anomalías…", this.ViewModel.Search.FindAnomaliesCommand, string.Empty, Symbol.Find, "Registro"),
+            Command("Atrás", this.ViewModel.BackCommand, "Alt+Left", Symbol.Back, "Registro"),
+            Command("Adelante", this.ViewModel.ForwardCommand, "Alt+Right", Symbol.Forward, "Registro"),
             ..this._window.ToolbarCommands.Select(entry =>
-                new OmniboxItem((entry.Command.IsToggle ? "Toggle " : "Open ") + entry.Command.Label, string.Empty)
+                new OmniboxItem((entry.Command.IsToggle ? "Alternar " : "Abrir ") + entry.Command.Label, string.Empty)
                 {
                     Command = entry.Command.Command,
                     CommandParameter = entry.Command.CommandParameter,
                     IconGlyph = SymbolGlyphs.Get(entry.Command.Symbol),
                     RightText = entry.Command.ShortcutText,
-                    Group = "Tools"
+                    Group = "Herramientas"
                 })
         ];
 
         var commandScope = new OmniboxScope(
-            "@commands", "Commands", "Type a command", query =>
+            "@commands", "Comandos", "Escribe un comando", query =>
             {
                 var terms = query.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
                 return commands.Where(item =>
@@ -81,47 +81,47 @@ public sealed partial class BrowserPage
                     && item.Command?.CanExecute(item.CommandParameter) == true).ToArray();
             }, ">")
         {
-            IconGlyph = "\uE756", EmptyMessage = "No matching commands", GroupPreviewCounts = new Dictionary<string, int> { ["Tools"] = 3 }
+            IconGlyph = "\uE756", EmptyMessage = "No hay comandos coincidentes", GroupPreviewCounts = new Dictionary<string, int> { ["Herramientas"] = 3 }
         };
-        this.AddressBar.AddressPlaceholder = "Enter an address or type @";
+        this.AddressBar.AddressPlaceholder = "Escribe una dirección o @";
         this.AddressBar.SuggestionActionProvider = id => (OmniboxAction[])
         [
             new(
-                "Show in Favorites organizer",
+                "Mostrar en el organizador de favoritos",
                 () => this._window.RunFavoriteActionAsync(
-                    "Show in Favorites organizer", () =>
+                    "Mostrar en el organizador de favoritos", () =>
                     {
                         this._window.ShowFavoriteInOrganizer(id);
                         return Task.CompletedTask;
                     }), CloseEditor: true),
             new(
-                "Remove favorite…",
+                "Quitar favorito…",
                 () => this._window.RunFavoriteActionAsync(
-                    "Remove favorite",
+                    "Quitar favorito",
                     () => FavoritesViewModel.RemoveItemsAsync(
                         this._window.Favorites, new FavoriteDialogs(this._window.Dialogs), (FavoriteItemId[])[new(id, false)])))
         ];
         this.AddressBar.Scopes = (OmniboxScope[])
         [
-            new("@favorites", "Favorites", "Find favorites", query => this.SuggestFavorites(query.Trim(), openFavorite), "*")
+            new("@favorites", "Favoritos", "Buscar favoritos", query => this.SuggestFavorites(query.Trim(), openFavorite), "*")
             {
                 IconGlyph = SymbolGlyphs.Get(Symbol.Favorite)
             },
-            new("@history", "History", "Search this tab's history", query => this.SuggestHistory(query.Trim(), openHistoryEntry))
+            new("@history", "Historial", "Buscar en el historial de esta pestaña", query => this.SuggestHistory(query.Trim(), openHistoryEntry))
             {
                 IconGlyph = SymbolGlyphs.Get(Symbol.Clock)
             },
-            new("@tabs", "Tabs", "Search open tabs", query => this.SuggestTabs(query.Trim(), switchTab)) { IconGlyph = TabsGlyph },
-            new(SearchScopeKeyword, "Search", "Search here", query => this.SuggestRegistrySearch(query, quickSearch), "?")
+            new("@tabs", "Pestañas", "Buscar pestañas abiertas", query => this.SuggestTabs(query.Trim(), switchTab)) { IconGlyph = TabsGlyph },
+            new(SearchScopeKeyword, "Buscar", "Buscar aquí", query => this.SuggestRegistrySearch(query, quickSearch), "?")
             {
                 IconGlyph = SymbolGlyphs.Get(Symbol.Find)
             },
-            new("@agent", "Agent chat", "Ask the agent", query => this.SuggestAgent(query.Trim(), askAgent))
+            new("@agent", "Chat del agente", "Preguntar al agente", query => this.SuggestAgent(query.Trim(), askAgent))
             {
                 IconGlyph = ToolKind.Agent.Choice().Glyph,
                 EmptyMessage = this._window.IsAdministrator
                     ? "Agent chat requires a standard-access window"
-                    : "Type a message to send to Agent chat"
+                    : "Escribe un mensaje para enviarlo al chat del agente"
             },
             commandScope
         ];
@@ -137,9 +137,9 @@ public sealed partial class BrowserPage
     private OmniboxItem[] SuggestAgent(string query, ICommand askAgent)
     {
         return askAgent.CanExecute(query)
-            ? [new OmniboxItem("Send to Agent chat", string.Empty)
+            ? [new OmniboxItem("Enviar al chat del agente", string.Empty)
             {
-                    Description = this.AgentQueryTarget is { } target ? ToolPresentation.Address(target) : "Chat without a registry key",
+                    Description = this.AgentQueryTarget is { } target ? ToolPresentation.Address(target) : "Chatear sin una clave del Registro",
                     IconGlyph = ToolKind.Agent.Choice().Glyph,
                     Command = askAgent,
                     CommandParameter = query
@@ -210,12 +210,12 @@ public sealed partial class BrowserPage
     {
         var history = this.SuggestRecentSearches(query.Trim()).Select(term => new OmniboxItem(term, string.Empty)
         {
-            Group = "Recent searches",
+            Group = "Búsquedas recientes",
             IconGlyph = SymbolGlyphs.Get(Symbol.Clock),
             Command = quickSearch,
             CommandParameter = term
         });
-        var advancedSearch = new OmniboxItem("Advanced search…", string.Empty)
+        var advancedSearch = new OmniboxItem("Búsqueda avanzada…", string.Empty)
         {
             IconGlyph = SymbolGlyphs.Get(Symbol.Filter),
             Command = this.ViewModel.Search.FindCommand,
@@ -229,7 +229,7 @@ public sealed partial class BrowserPage
         var location = this.ViewModel.Location;
         return
         [
-            new OmniboxItem(location.IsComputer ? "Search all hives" : "Search this branch", string.Empty)
+            new OmniboxItem(location.IsComputer ? "Buscar en todos los subárboles" : "Buscar en esta rama", string.Empty)
             {
                 Description = location.IsComputer ? null : location.Address,
                 IconGlyph = SymbolGlyphs.Get(Symbol.Find),

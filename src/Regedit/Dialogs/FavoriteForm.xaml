@@ -21,22 +21,22 @@
             Visibility="{x:Bind CanEditLocation}" />
         <TextBox
             x:Name="NameInput"
-            Header="Name"
+            Header="Nombre"
             Text="{x:Bind FavoriteName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
             Visibility="{x:Bind CanEditName}" />
         <RadioButtons
-            Header="Registry view"
+            Header="Vista del Registro"
             MaxColumns="2"
             SelectedIndex="{x:Bind ViewIndex, Mode=TwoWay}"
             Visibility="{x:Bind CanEditLocation}">
-            <x:String>64-bit</x:String>
-            <x:String>32-bit</x:String>
+            <x:String>64 bits</x:String>
+            <x:String>32 bits</x:String>
         </RadioButtons>
         <ComboBox
             x:Name="FolderInput"
             HorizontalAlignment="Stretch"
-            AutomationProperties.Name="Folder"
-            Header="Folder"
+            AutomationProperties.Name="Carpeta"
+            Header="Carpeta"
             MaxDropDownHeight="320">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="models:FavoriteFolder">

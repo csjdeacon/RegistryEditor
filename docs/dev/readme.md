@@ -1,8 +1,8 @@
-# Development
+# Desarrollo
 
-Requires Windows 10 version 2004 or later, the .NET 11 SDK, and Windows SDK 10.0.26100. Visual Studio 2026 (18.12 or later) with the WinUI workload is recommended for editing XAML. .NET 11 requires x86-64-v2 instructions on x64 and LSE on ARM64.
+Requiere Windows 10 versión 2004 o posterior, el SDK de .NET 11 y Windows SDK 10.0.26100. Se recomienda Visual Studio 2026 (18.12 o posterior) con la carga de trabajo de WinUI para editar XAML. .NET 11 requiere instrucciones x86-64-v2 en x64 y LSE en ARM64.
 
-From the repository root:
+Desde la raíz del repositorio:
 
 ```powershell
 .\eng\Run.ps1
@@ -10,41 +10,41 @@ From the repository root:
 dotnet run --project tests/Regedit.Tests
 ```
 
-Open `JPSoftworks.Regedit.slnx` in Visual Studio for the full solution.
+Abre `JPSoftworks.Regedit.slnx` en Visual Studio para trabajar con la solución completa.
 
-The standalone hex editor accepts seekable streams and supports host theme overrides. [Hosting, keyboard and accessibility guide](../../src/Regedit/Controls/HexEditor/README.md)
+El editor hexadecimal independiente acepta secuencias buscables y admite invalidaciones del tema del host. Consulta la [guía de alojamiento, teclado y accesibilidad](../../src/Regedit/Controls/HexEditor/README.md).
 
-Format C# and XAML with Roslyn, ReSharper cleanup (including Apply file layout), and XAML Styler:
+Aplica formato a C# y XAML con Roslyn, la limpieza de ReSharper (incluida Aplicar diseño de archivo) y XAML Styler:
 
 ```powershell
 .\eng\Format.ps1
 .\eng\Format-Modified.ps1
 ```
 
-`Format-Modified.ps1` selects new untracked files, tracked working-tree changes and staged added, copied, modified or renamed files. New files respect Git ignore rules; deleted files and files under bin, obj, artifacts or TestResults are excluded. It formats working copies without updating the index; stage the resulting formatting afterward. ReSharper still analyzes the solution, but only selected files are rewritten.
+`Format-Modified.ps1` selecciona archivos nuevos sin seguimiento, cambios en el árbol de trabajo con seguimiento y archivos agregados, copiados, modificados o renombrados en el índice. Los archivos nuevos respetan las reglas de ignorado de Git; se excluyen los archivos eliminados y los archivos bajo bin, obj, artifacts o TestResults. Da formato a las copias de trabajo sin actualizar el índice; después, prepara el formato resultante. ReSharper sigue analizando la solución, pero solo se reescriben los archivos seleccionados.
 
-Run formatter-selection regressions without installing the formatters:
+Ejecuta las pruebas de regresión de selección del formateador sin instalar los formateadores:
 
 ```powershell
 .\eng\tests\Format.Tests.ps1
 ```
 
-GitHub Actions builds the solution in Release for x64 and runs the default unit test suite on pull requests and pushes to `master`. The suite uses a console runner (`dotnet run --project tests/Regedit.Tests`), not `dotnet test`. UI tests and opt-in registry/native integration tests are excluded from CI.
+GitHub Actions compila la solución en Release para x64 y ejecuta la suite de pruebas unitarias predeterminada en pull requests y envíos a `master`. La suite usa un ejecutor de consola (`dotnet run --project tests/Regedit.Tests`), no `dotnet test`. Las pruebas de interfaz y las pruebas opcionales de integración con el Registro y código nativo se excluyen de CI.
 
-Build self-contained Native AOT releases for x64 and ARM64 with the MSVC Desktop development with C++ tools installed:
+Compila versiones autónomas Native AOT para x64 y ARM64 con las herramientas de desarrollo de escritorio de MSVC con C++ instaladas:
 
 ```powershell
 .\Build-Release.ps1
 ```
 
-The script clears `artifacts/release` and creates app and symbol ZIPs for each architecture there. Distribute `Regedit-win-<architecture>.zip`; retain `Regedit-win-<architecture>-symbols.zip` for debugging. Published satellite resources are limited to `en-US`.
+El script borra `artifacts/release` y crea allí los archivos ZIP de aplicación y de símbolos para cada arquitectura. Distribuye `Regedit-win-<architecture>.zip`; conserva `Regedit-win-<architecture>-symbols.zip` para depuración. Los recursos satélite publicados se limitan a `en-US`.
 
-For Inno Setup installers and production signing, see [Windows installers](../../installer/readme.md).
+Para los instaladores de Inno Setup y la firma de producción, consulta [Instaladores de Windows](../../installer/readme.md).
 
-The default network-registry tests mock authentication and registry access. They do not display credential prompts, contact a server, or require an administrator account. Real Windows logon-token checks are opt-in because local security policies can restrict token creation:
+Las pruebas predeterminadas de Registro en red simulan la autenticación y el acceso al Registro. No muestran diálogos de credenciales, no contactan con un servidor y no requieren una cuenta de administrador. Las comprobaciones reales de tokens de inicio de sesión de Windows son opcionales porque las directivas de seguridad local pueden restringir la creación de tokens:
 
 ```powershell
 dotnet run --project tests/Regedit.Tests -- --suite network-registry-native
 ```
 
-That native suite uses synthetic credentials without connecting to a server or requiring a configured test account.
+Esa suite nativa usa credenciales sintéticas sin conectarse a un servidor ni requerir una cuenta de prueba configurada.

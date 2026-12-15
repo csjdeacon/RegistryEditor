@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="JPSoftworks.Regedit.Views.Files.RegistryFilePreview"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -263,8 +263,8 @@
                     AccessKey="F"
                     AutomationProperties.AutomationId="RegFileMenu"
                     IsAccessKeyScope="True"
-                    Label="File"
-                    ToolTipService.ToolTip="File commands">
+                    Label="Archivo"
+                    ToolTipService.ToolTip="Comandos de archivo">
                     <AppBarButton.Resources>
                         <Visibility x:Key="AppBarButtonHasFlyoutChevronVisibility">Visible</Visibility>
                         <x:String x:Key="AppBarButtonFlyoutGlyph">&#xE70D;</x:String>
@@ -282,7 +282,7 @@
                                 Click="Command_Click"
                                 Command="{x:Bind ViewModel.OpenCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+O"
-                                Text="Open…">
+                                Text="Abrir…">
                                 <MenuFlyoutItem.Icon>
                                     <shared:CommandIcon Symbol="OpenFile" />
                                 </MenuFlyoutItem.Icon>
@@ -305,7 +305,7 @@
                                 Click="Command_Click"
                                 Command="{x:Bind ViewModel.SaveCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+S"
-                                Text="Save">
+                                Text="Guardar">
                                 <MenuFlyoutItem.Icon>
                                     <shared:CommandIcon Symbol="Save" />
                                 </MenuFlyoutItem.Icon>
@@ -316,7 +316,7 @@
                                 Click="Command_Click"
                                 Command="{x:Bind ViewModel.SaveAsCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+Shift+S"
-                                Text="Save as…">
+                                Text="Guardar como…">
                                 <MenuFlyoutItem.Icon>
                                     <shared:CommandIcon Symbol="SaveLocal" />
                                 </MenuFlyoutItem.Icon>
@@ -340,7 +340,7 @@
                                 Click="Command_Click"
                                 Command="{x:Bind ViewModel.CloseCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+W"
-                                Text="Close">
+                                Text="Cerrar">
                                 <MenuFlyoutItem.Icon>
                                     <shared:CommandIcon Symbol="Cancel" />
                                 </MenuFlyoutItem.Icon>
@@ -355,7 +355,7 @@
                     AutomationProperties.AutomationId="RegFileUndo"
                     Click="Command_Click"
                     Command="{x:Bind ViewModel.UndoCommand}"
-                    Label="Undo"
+                    Label="Deshacer"
                     ToolTipService.ToolTip="Undo source edit (Ctrl+Z)"
                     Visibility="{x:Bind ViewModel.HasFileLayout}">
                     <AppBarButton.Icon>
@@ -368,7 +368,7 @@
                     AutomationProperties.AutomationId="RegFileRedo"
                     Click="Command_Click"
                     Command="{x:Bind ViewModel.RedoCommand}"
-                    Label="Redo"
+                    Label="Rehacer"
                     ToolTipService.ToolTip="Redo source edit (Ctrl+Y)"
                     Visibility="{x:Bind ViewModel.HasFileLayout}">
                     <AppBarButton.Icon>
@@ -408,7 +408,7 @@
                                 AccessKey="1"
                                 AccessKeyInvoked="Layout_AccessKeyInvoked"
                                 AutomationProperties.AutomationId="RegFileLayoutEditor"
-                                AutomationProperties.Name="Editor only"
+                                AutomationProperties.Name="Solo editor"
                                 GotFocus="LayoutItem_GotFocus"
                                 ToolTipService.ToolTip="Show editor only">
                                 <toolkit:SegmentedItem.Icon>
@@ -422,7 +422,7 @@
                                 AccessKey="2"
                                 AccessKeyInvoked="Layout_AccessKeyInvoked"
                                 AutomationProperties.AutomationId="RegFileLayoutBoth"
-                                AutomationProperties.Name="Editor and preview"
+                                AutomationProperties.Name="Editor y vista previa"
                                 GotFocus="LayoutItem_GotFocus"
                                 ToolTipService.ToolTip="Show editor and preview">
                                 <toolkit:SegmentedItem.Icon>
@@ -436,7 +436,7 @@
                                 AccessKey="3"
                                 AccessKeyInvoked="Layout_AccessKeyInvoked"
                                 AutomationProperties.AutomationId="RegFileLayoutPreview"
-                                AutomationProperties.Name="Preview only"
+                                AutomationProperties.Name="Solo vista previa"
                                 GotFocus="LayoutItem_GotFocus"
                                 ToolTipService.ToolTip="Show preview only">
                                 <toolkit:SegmentedItem.Icon>
@@ -450,7 +450,7 @@
                                 AccessKey="4"
                                 AccessKeyInvoked="Layout_AccessKeyInvoked"
                                 AutomationProperties.AutomationId="RegFileLayoutAllChanges"
-                                AutomationProperties.Name="All changes"
+                                AutomationProperties.Name="Todos los cambios"
                                 GotFocus="LayoutItem_GotFocus"
                                 ToolTipService.ToolTip="Show all changes grouped by key">
                                 <toolkit:SegmentedItem.Icon>
@@ -516,7 +516,7 @@
                         <TextBlock
                             VerticalAlignment="Center"
                             FontWeight="SemiBold"
-                            Text="Source" />
+                            Text="Origen" />
                         <TextBlock
                             x:Name="FilePathDisplay"
                             Grid.Column="1"
@@ -536,7 +536,7 @@
                         <editor:CodeEditorControl
                             x:Name="SourceEditor"
                             AutomationProperties.AutomationId="RegFileSource"
-                            AutomationProperties.Name="Editable registry file source"
+                            AutomationProperties.Name="Origen editable del archivo del Registro"
                             HighlightingLanguage="registry" />
                     </Grid>
                     <Expander
@@ -590,7 +590,7 @@
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Stretch"
                     AutomationProperties.AutomationId="RegFileMetadata"
-                    Header="About this file"
+                    Header="Acerca de este archivo"
                     IsExpanded="True"
                     Visibility="Collapsed">
                     <ScrollViewer
@@ -667,7 +667,7 @@
                                 AutomationProperties.AutomationId="RegFileKeysHeading"
                                 AutomationProperties.HeadingLevel="Level2"
                                 FontWeight="SemiBold"
-                                Text="Keys" />
+                                Text="Claves" />
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
@@ -848,7 +848,7 @@
                 AutomationProperties.Name="{x:Bind ViewModel.TargetViewHelp, Mode=OneWay}"
                 Content="{x:Bind ViewModel.TargetViewLabel, Mode=OneWay}"
                 Style="{StaticResource StatusButtonStyle}"
-                ToolTipService.ToolTip="Choose the registry view for import">
+                ToolTipService.ToolTip="Elige la vista del Registro para la importación">
                 <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedLeft">
                         <ToggleMenuFlyoutItem
@@ -856,13 +856,13 @@
                             Click="Command_Click"
                             Command="{x:Bind ViewModel.SelectRegistry64Command}"
                             IsChecked="{x:Bind ViewModel.IsRegistry64, Mode=OneWay}"
-                            Text="64-bit registry" />
+                            Text="Registro de 64 bits" />
                         <ToggleMenuFlyoutItem
                             x:Name="Registry32Choice"
                             Click="Command_Click"
                             Command="{x:Bind ViewModel.SelectRegistry32Command}"
                             IsChecked="{x:Bind ViewModel.IsRegistry32, Mode=OneWay}"
-                            Text="32-bit registry" />
+                            Text="Registro de 32 bits" />
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>

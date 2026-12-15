@@ -5,7 +5,7 @@
     xmlns:services="using:JPSoftworks.Regedit.Services">
     <StackPanel Style="{StaticResource DialogContentPanelStyle}">
         <TextBlock
-            Text="Keep up to 100 values you explicitly inspect in the past 30 days. History is stored on this device and includes names and paths."
+            Text="Guarda hasta 100 valores que inspecciones explícitamente en los últimos 30 días. El historial se almacena en este dispositivo e incluye nombres y rutas."
             TextWrapping="Wrap" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <ToggleSwitch
@@ -19,7 +19,7 @@
                 VerticalAlignment="Bottom"
                 AutomationProperties.AutomationId="ClearInspections"
                 Click="Clear_Click"
-                Content="Clear history" />
+                Content="Borrar historial" />
         </Grid>
         <TextBlock
             x:Name="StatusText"

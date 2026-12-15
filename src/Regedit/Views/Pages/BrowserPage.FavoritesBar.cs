@@ -266,7 +266,7 @@ public sealed partial class BrowserPage
         var dialogs = new FavoriteDialogs(this._window.Dialogs);
         if (item is { IsFolder: false } bookmark)
         {
-            Add("Open", Symbol.OpenFile, () => this._window.OpenFavoriteAsync(store.Bookmark(bookmark.Id)));
+            Add("Abrir", Symbol.OpenFile, () => this._window.OpenFavoriteAsync(store.Bookmark(bookmark.Id)));
             Add("Open in new tab", Symbol.NewWindow,
                 () => this._window.OpenFavoriteAsync(store.Bookmark(bookmark.Id), true));
         }
@@ -288,7 +288,7 @@ public sealed partial class BrowserPage
             Add("Move earlier", Symbol.Back, () => Reorder(-1), index > 0);
             Add("Move later", Symbol.Forward, () => Reorder(1), index >= 0 && index < siblings.Length - 1);
             menu.Items.Add(new MenuFlyoutSeparator());
-            Add(entry.IsFolder ? "Remove folder…" : "Remove favorite…", Symbol.Delete,
+            Add(entry.IsFolder ? "Quitar carpeta…" : "Quitar favorito…", Symbol.Delete,
                 () => FavoritesViewModel.RemoveItemsAsync(store, dialogs, (FavoriteItemId[])[entry]));
 
             Task Reorder(int offset)

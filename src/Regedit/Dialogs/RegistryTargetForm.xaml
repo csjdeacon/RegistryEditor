@@ -12,10 +12,10 @@
         <ComboBox
             HorizontalAlignment="Stretch"
             AutomationProperties.AutomationId="RegistryTargetView"
-            Header="Registry view"
+            Header="Vista del Registro"
             SelectedIndex="{x:Bind ViewModel.ViewIndex, Mode=TwoWay}">
-            <ComboBoxItem Content="64-bit" />
-            <ComboBoxItem Content="32-bit" />
+            <ComboBoxItem Content="64 bits" />
+            <ComboBoxItem Content="32 bits" />
         </ComboBox>
         <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsWatch}">
             <CheckBox
@@ -29,7 +29,7 @@
                 Visibility="{x:Bind ViewModel.WatchValue, Mode=OneWay}" />
             <TextBox
                 AutomationProperties.AutomationId="WatchValueName"
-                Header="Value name"
+                Header="Nombre del valor"
                 Text="{x:Bind ViewModel.ValueName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 Visibility="{x:Bind ViewModel.ShowValueName, Mode=OneWay}" />
             <TextBlock

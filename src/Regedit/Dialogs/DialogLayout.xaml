@@ -8,7 +8,7 @@
     <Grid Background="{ThemeResource ContentDialogBackground}" RowDefinitions="Auto,Auto,*,Auto">
         <TitleBar
             x:Name="CaptionBar"
-            Title="Registry Editor"
+            Title="Editor del Registro"
             AutomationProperties.AutomationId="DialogTitleBar"
             Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
             Visibility="Collapsed">
@@ -65,10 +65,10 @@
                     Padding="8"
                     VerticalAlignment="Top"
                     AutomationProperties.AutomationId="DialogDismissButton"
-                    AutomationProperties.Name="Close dialog"
+                    AutomationProperties.Name="Cerrar diálogo"
                     Click="Close_Click"
                     Style="{StaticResource SubtleButtonStyle}"
-                    ToolTipService.ToolTip="Close dialog">
+                    ToolTipService.ToolTip="Cerrar diálogo">
                     <FontIcon FontSize="12" Glyph="&#xE711;" />
                 </Button>
             </Grid>
@@ -96,7 +96,7 @@
                 <HyperlinkButton
                     x:Name="HelpButton"
                     AutomationProperties.AutomationId="DialogHelpButton"
-                    Content="Help"
+                    Content="Ayuda"
                     Visibility="Collapsed" />
                 <StackPanel
                     Grid.Column="1"

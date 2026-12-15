@@ -1,33 +1,33 @@
-# Windows installers
+# Instaladores de Windows
 
-Requires the release build prerequisites and Inno Setup 6.3 or later. The script publishes self-contained x64 and ARM64 payloads and reads `Version` and `Company` from the evaluated project.
+Requiere los prerrequisitos de compilación de versión e Inno Setup 6.3 o posterior. El script publica cargas útiles autónomas para x64 y ARM64 y lee `Version` y `Company` del proyecto evaluado.
 
-Local testing, without production signatures:
+Prueba local, sin firmas de producción:
 
 ```powershell
 .\installer\Build-Installer.ps1 -Unsigned
 ```
 
-Test installers are named `*-unsigned.exe` in `artifacts/installers/unsigned`. Production installers go to `artifacts/installers/signed`, one EXE per architecture. Each run replaces its selected output folder. Use `-IsccPath` or `-SignToolPath` if a tool is not found.
+Los instaladores de prueba se denominan `*-unsigned.exe` en `artifacts/installers/unsigned`. Los instaladores de producción van a `artifacts/installers/signed`, un EXE por arquitectura. Cada ejecución reemplaza su carpeta de salida seleccionada. Usa `-IsccPath` o `-SignToolPath` si no se encuentra una herramienta.
 
-Production signing uses an OV/EV certificate in the Windows certificate store, or Azure Trusted Signing. Pass credentials and configuration paths at invocation time; keep them outside the repository:
+La firma de producción usa un certificado OV/EV en el almacén de certificados de Windows o Azure Trusted Signing. Pasa las credenciales y las rutas de configuración al invocar el script; mantenlas fuera del repositorio:
 
 ```powershell
 .\installer\Build-Installer.ps1 -CertificateThumbprint $thumbprint -TimestampUrl $timestampUrl
-# Add -MachineCertificateStore for a certificate in LocalMachine\My.
+# Agrega -MachineCertificateStore para un certificado en LocalMachine\My.
 .\installer\Build-Installer.ps1 -TrustedSigningDll $signingDll -TrustedSigningMetadata $metadataFile -TimestampUrl $timestampUrl
 ```
 
-The script signs every unsigned executable, DLL, MUI, and WinMD file before packaging and verifies files that are already signed. It uses Inno's SignTool integration to sign Setup, its temporary copies, and the uninstaller with SHA-256 and RFC 3161 timestamps. It rejects invalid and self-signed leaf signatures. Production certificates must chain to a CA in the [Microsoft Trusted Root Program](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements); local Windows trust alone does not establish Store eligibility. Signing remains to be configured and validated with a production certificate.
+El script firma cada ejecutable, DLL, MUI y archivo WinMD sin firmar antes de empaquetarlos, y verifica los archivos que ya están firmados. Usa la integración de SignTool de Inno para firmar Setup, sus copias temporales y el desinstalador con SHA-256 y marcas de tiempo RFC 3161. Rechaza firmas de hoja inválidas o autofirmadas. Los certificados de producción deben encadenar hasta una CA del [Programa de Raíces de Confianza de Microsoft](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/app-package-requirements); la confianza local de Windows no basta para cumplir los requisitos de Store. La firma sigue pendiente de configurarse y validarse con un certificado de producción.
 
-For Partner Center, host each signed installer at its own versioned HTTPS URL and specify these silent switches:
+Para Partner Center, aloja cada instalador firmado en su propia URL HTTPS con control de versiones y especifica estos modificadores silenciosos:
 
 ```text
 /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
-New installations default to per-user installation in `%LOCALAPPDATA%\Programs\JPSoftworks\Modern Registry Editor`; `/CURRENTUSER` can select it explicitly. Interactive setup can select a per-machine install in `%ProgramFiles%\JPSoftworks\Modern Registry Editor`, or use `/ALLUSERS`. Upgrades retain the previous installation directory and install mode. Silent installation never launches the app. Uninstall removes the Start-menu shortcut and the protocol key from the install mode's registry hive; user settings are retained.
+Las instalaciones nuevas usan por defecto la instalación por usuario en `%LOCALAPPDATA%\Programs\JPSoftworks\Modern Registry Editor`; `/CURRENTUSER` puede seleccionarla explícitamente. El instalador interactivo permite elegir una instalación por equipo en `%ProgramFiles%\JPSoftworks\Modern Registry Editor`, o usar `/ALLUSERS`. Las actualizaciones conservan el directorio y el modo de instalación anteriores. La instalación silenciosa nunca inicia la aplicación. La desinstalación elimina el acceso directo del menú Inicio y la clave de protocolo del hive del Registro correspondiente al modo de instalación; la configuración del usuario se conserva.
 
-Per-user app files can be replaced by unelevated processes running as that user. Since the editor can run as administrator, choose a per-machine install when its executable and DLLs should be protected by Program Files permissions.
+Los archivos de la aplicación por usuario pueden ser reemplazados por procesos sin elevación que se ejecuten como ese usuario. Dado que el editor puede ejecutarse como administrador, elige una instalación por equipo cuando su ejecutable y sus DLL deban estar protegidos por los permisos de Program Files.
 
-Close all editor windows before updating, especially administrator windows. A per-user installer cannot close an elevated instance and may fail to replace files while that window remains open.
+Cierra todas las ventanas del editor antes de actualizar, especialmente las ventanas de administrador. Un instalador por usuario no puede cerrar una instancia elevada y es posible que no pueda reemplazar archivos mientras esa ventana siga abierta.

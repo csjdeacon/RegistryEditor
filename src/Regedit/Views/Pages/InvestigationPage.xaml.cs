@@ -259,14 +259,14 @@ public sealed partial class InvestigationPage : Page, IPanelView
             var declared = this.ResultColumns.Columns.ToArray();
             if (anomalySearch)
             {
-                declared[0].Header = "Name";
+                declared[0].Header = "Nombre";
                 declared[2].Header = "Finding";
             }
             else
             {
-                declared[0].Header = "Name";
+                declared[0].Header = "Nombre";
                 declared[1].Header = this.IsWorkspace ? "Contents" : "Registry scope";
-                declared[2].Header = "Find";
+                declared[2].Header = "Buscar";
             }
 
             this.ResultColumns.Columns.Clear();
@@ -377,7 +377,7 @@ public sealed partial class InvestigationPage : Page, IPanelView
     private async Task<string?> RequestNameAsync(string initial)
     {
         var form = new NameForm(this.IsSearch ? "Search name" : "Workspace name", initial);
-        var dialog = new AppDialog(this.IsSearch ? "Save search" : "Save current workspace", form, "Save");
+        var dialog = new AppDialog(this.IsSearch ? "Save search" : "Save current workspace", form, "Guardar");
         dialog.FocusOnOpen(form.Input);
         return await this._dialogs.ShowAsync(dialog) == ContentDialogResult.Primary ? form.Value : null;
     }
@@ -385,7 +385,7 @@ public sealed partial class InvestigationPage : Page, IPanelView
     private async Task<WorkspaceRestoreOptions?> PreviewWorkspaceAsync(RegistryWorkspace workspace)
     {
         var form = new WorkspaceRestoreForm(workspace);
-        var dialog = new AppDialog("Open workspace", form, "Add workspace") { SecondaryButtonText = "Open in new window" };
+        var dialog = new AppDialog("Open workspace", form, "Add workspace") { SecondaryButtonText = "Abrir en una ventana nueva" };
         form.ReplaceTabs.Checked += (_, _) => dialog.PrimaryButtonText = "Replace tabs";
         form.ReplaceTabs.Unchecked += (_, _) => dialog.PrimaryButtonText = "Add workspace";
         return await this._dialogs.ShowAsync(dialog) switch
@@ -511,7 +511,7 @@ public sealed partial class InvestigationPage : Page, IPanelView
                 {
                     RegistrySearchMatch match => new ToolComparison(
                         string.Empty, row.Before, row.After,
-                        previewOnly ? "Captured value preview" : match.ValueName is null ? "Key" : "Value", "Match", AfterValue: match.Value),
+                        previewOnly ? "Captured value preview" : match.ValueName is null ? "Clave" : "Valor", "Match", AfterValue: match.Value),
                     RegistryDifference difference => ToolPresentation.Compare(difference) with { Name = string.Empty },
                     _ => new ToolComparison(string.Empty, row.Before, row.After, "Details", "Contents")
                 };

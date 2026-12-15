@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <UserControl
     x:Class="JPSoftworks.Regedit.Controls.Conversation.ConversationPanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -99,7 +99,7 @@
         <ScrollViewer
             x:Name="MessagesScroll"
             Grid.ColumnSpan="2"
-            AutomationProperties.Name="Conversation history"
+            AutomationProperties.Name="Historial de conversación"
             HorizontalScrollMode="Disabled"
             SizeChanged="EmptyStateLayout_SizeChanged"
             VerticalAnchorRatio="1"
@@ -222,7 +222,7 @@
                                 Grid.Column="1"
                                 AutomationProperties.AutomationId="RetryConversationPrompt"
                                 Click="Retry_Click"
-                                Content="Retry"
+                                Content="Reintentar"
                                 Style="{StaticResource SubtleButtonStyle}"
                                 ToolTipService.ToolTip="Retry the last request"
                                 Visibility="Collapsed" />
@@ -246,7 +246,7 @@
                                 <Button
                                     x:Name="StopButton"
                                     AutomationProperties.AutomationId="StopConversationPrompt"
-                                    AutomationProperties.Name="Stop"
+                                    AutomationProperties.Name="Detener"
                                     Click="Stop_Click"
                                     Style="{StaticResource ComposerActionButtonStyle}"
                                     ToolTipService.ToolTip="Stop response"

@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="JPSoftworks.Regedit.Dialogs.RegistryValueEditor"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -22,8 +22,8 @@
     <StackPanel Spacing="20">
         <TextBox
             x:Name="NameBox"
-            Header="Value name"
-            PlaceholderText="(Default)"
+            Header="Nombre del valor"
+            PlaceholderText="(Predeterminado)"
             Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
             Visibility="{x:Bind ViewModel.IsCreating}" />
         <InfoBar
@@ -67,7 +67,7 @@
                     AutomationProperties.AutomationId="ValueDataEditor"
                     AutomationProperties.HelpText="{x:Bind ViewModel.DataHelp, Mode=OneWay}"
                     BorderThickness="1,1,1,2"
-                    Header="Value data"
+                    Header="Datos del valor"
                     Paste="DataBox_Paste"
                     Style="{x:Bind GetDataEditorStyle(ViewModel.IsMultiline), Mode=OneWay}"
                     Text="{x:Bind ViewModel.Data, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -86,7 +86,7 @@
             <CheckBox
                 AutomationProperties.AutomationId="AllowValueLineBreaks"
                 AutomationProperties.HelpText="Remove existing line breaks before turning this off."
-                Content="Allow line breaks"
+                Content="Permitir saltos de línea"
                 IsChecked="{x:Bind ViewModel.IsMultiline, Mode=TwoWay}"
                 IsEnabled="{x:Bind ViewModel.CanToggleMultiline, Mode=OneWay}"
                 ToolTipService.ToolTip="Remove existing line breaks before turning this off."
@@ -102,12 +102,12 @@
             <Button
                 AutomationProperties.AutomationId="ApplyValueDataCorrection"
                 Command="{x:Bind ViewModel.ApplyDataCorrectionCommand}"
-                Content="Apply conversion"
+                Content="Aplicar conversión"
                 Visibility="{x:Bind ViewModel.CanApplyDataCorrection, Mode=OneWay}" />
         </StackPanel>
         <TextBlock
             MaxWidth="420"
-            Text="Enter one string per line. Empty lines are not supported."
+            Text="Escribe una cadena por línea. No se admiten líneas vacías."
             TextWrapping="Wrap"
             Visibility="{x:Bind ViewModel.IsMultiString}" />
     </StackPanel>

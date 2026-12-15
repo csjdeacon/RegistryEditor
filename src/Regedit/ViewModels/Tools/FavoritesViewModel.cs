@@ -65,7 +65,7 @@ internal sealed partial class FavoritesViewModel(
         this.CurrentLocation is { } location
             ?
             $"Add {location.Address} · {(location.View == RegistryView.Registry32 ? "32-bit" : "64-bit")}"
-            : "Select a registry tab to add its current key.";
+            : "Selecciona una pestaña del Registro para agregar su clave actual.";
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(

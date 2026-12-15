@@ -55,7 +55,7 @@ public sealed partial class MainWindow
         if (tab is BrowserTab browser)
         {
             ListContextMenu.Add(
-                menu, "Duplicate tab", () => this.ViewModel.DuplicateTab(browser),
+                menu, "Duplicar pestaña", () => this.ViewModel.DuplicateTab(browser),
                 iconSource: new FontIconSource
                 {
                     FontFamily = new("/Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular"), Glyph = "\uEBE9"
@@ -74,16 +74,16 @@ public sealed partial class MainWindow
         if (inMainTabs)
         {
             ListContextMenu.Add(
-                menu, "Reopen closed tab", () => this.ViewModel.ReopenClosedTabCommand.Execute(null),
+                menu, "Reabrir pestaña cerrada", () => this.ViewModel.ReopenClosedTabCommand.Execute(null),
                 this.ViewModel.ReopenClosedTabCommand.CanExecute(null), icon: Symbol.Undo);
         }
 
-        ListContextMenu.Add(menu, "Close tab", () => this.ViewModel.CloseTab(tab), icon: Symbol.Cancel);
+        ListContextMenu.Add(menu, "Cerrar pestaña", () => this.ViewModel.CloseTab(tab), icon: Symbol.Cancel);
         if (inMainTabs)
         {
-            ListContextMenu.Add(menu, "Close other tabs", () => this.ViewModel.CloseOtherTabs(tab), this.ViewModel.Tabs.Count > 1);
+            ListContextMenu.Add(menu, "Cerrar otras pestañas", () => this.ViewModel.CloseOtherTabs(tab), this.ViewModel.Tabs.Count > 1);
             ListContextMenu.Add(
-                menu, "Close tabs to the right", () => this.ViewModel.CloseTabsToRight(tab), this.ViewModel.Tabs[^1] != tab);
+                menu, "Cerrar pestañas a la derecha", () => this.ViewModel.CloseTabsToRight(tab), this.ViewModel.Tabs[^1] != tab);
         }
 
         if (args.TryGetPosition(item, out var point))
@@ -100,14 +100,14 @@ public sealed partial class MainWindow
 
     private MenuFlyoutSubItem CreateMoveTabMenu(MenuFlyout menu, WindowTab tab)
     {
-        var move = new MenuFlyoutSubItem { Text = "Move tab to", IsEnabled = this.CanMoveTab(tab) };
+        var move = new MenuFlyoutSubItem { Text = "Mover pestaña a", IsEnabled = this.CanMoveTab(tab) };
         var windows = ((App)Application.Current).MainWindows.ToArray();
         for (var index = 0; index < windows.Length; index++)
         {
             var window = windows[index];
             if (window != this && !window.IsClosed && window.AppWindow.IsVisible)
             {
-                var title = window.ViewModel.ActiveTab?.Title ?? "Registry Editor";
+                var title = window.ViewModel.ActiveTab?.Title ?? "Editor del Registro";
                 AddDestination($"{title} (Window {index + 1})", window);
             }
         }
@@ -117,7 +117,7 @@ public sealed partial class MainWindow
             move.Items.Add(new MenuFlyoutSeparator());
         }
 
-        AddDestination("New window", null);
+        AddDestination("Nueva ventana", null);
         return move;
 
         void AddDestination(string label, MainWindow? destination)
@@ -192,7 +192,7 @@ public sealed partial class MainWindow
                 if (!this.ViewModel.NoteStore.Flush())
                 {
                     this.ShowApplicationNotice(
-                        "Couldn't move Notes", "Retry saving the pending notes, then move the tab again.", NoticeKind.Warning);
+                        "No se pudieron mover las notas", "Vuelve a intentar guardar las notas pendientes y luego mueve la pestaña de nuevo.", NoticeKind.Warning);
                     return;
                 }
 
@@ -202,7 +202,7 @@ public sealed partial class MainWindow
                     && draft.Text != note.Text)
                 {
                     this.ShowApplicationNotice(
-                        "Couldn't move Notes", "The destination window has unsaved edits to this note.", NoticeKind.Warning);
+                        "No se pudieron mover las notas", "La ventana de destino tiene cambios sin guardar en esta nota.", NoticeKind.Warning);
                     return;
                 }
 
@@ -257,7 +257,7 @@ public sealed partial class MainWindow
         catch (Exception error)
         {
             this.Logger.LogFailure(LogLevel.Warning, "Move tab", error);
-            this.ShowApplicationNotice("Couldn't move the tab", error.Message, NoticeKind.Error);
+            this.ShowApplicationNotice("No se pudo mover la pestaña", error.Message, NoticeKind.Error);
         }
         finally
         {

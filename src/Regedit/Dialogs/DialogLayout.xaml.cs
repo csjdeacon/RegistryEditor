@@ -28,7 +28,7 @@ public sealed partial class DialogLayout : UserControl
         string title,
         object body,
         string primary = "",
-        string close = "Cancel",
+        string close = "Cancelar",
         string? subject = null,
         string? subtitle = null,
         ContentDialogButton defaultButton = ContentDialogButton.Primary,

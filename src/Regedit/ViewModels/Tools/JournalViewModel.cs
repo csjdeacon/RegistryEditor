@@ -109,7 +109,7 @@ internal sealed partial class JournalViewModel : IDisposable
         catch (Exception ex)
         {
             this._logger.LogFailure(LogLevel.Warning, "Change journal archive state", ex);
-            this.Notice?.Invoke("Couldn't update the archive", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo actualizar el archivo", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -139,7 +139,7 @@ internal sealed partial class JournalViewModel : IDisposable
         catch (Exception ex)
         {
             this._logger.LogFailure(LogLevel.Warning, "Archive all journal edits", ex);
-            this.Notice?.Invoke("Could not archive all edits", "Some entries may already be archived. " + ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudieron archivar todas las ediciones", "Es posible que algunas entradas ya estén archivadas. " + ex.Message, NoticeKind.Error);
             return;
         }
         finally
@@ -267,7 +267,7 @@ internal sealed partial class JournalViewModel : IDisposable
             }
 
             eligibility.Conflict = conflict;
-            eligibility.Error = failure is null ? null : "Could not check later journal edits. " + failure.Message;
+            eligibility.Error = failure is null ? null : "No se pudieron comprobar las ediciones posteriores del diario. " + failure.Message;
             eligibility.Ready = true;
         }
 
@@ -320,7 +320,7 @@ internal sealed partial class JournalViewModel : IDisposable
             this._logger.LogFailure(LogLevel.Warning, "Revert journal edit", ex);
             await this.RefreshAsync();
             this._broadcaster?.PublishJournalChange(this);
-            this.Notice?.Invoke("Could not revert edit", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo revertir la edición", ex.Message, NoticeKind.Error);
             return;
         }
 

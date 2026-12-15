@@ -77,7 +77,7 @@
                         Command="{x:Bind ViewModel.ScanCommand}"
                         CommandParameter="{x:Bind ViewModel.BackTarget, Mode=OneWay}"
                         KeyboardAcceleratorTextOverride="Alt+Left"
-                        Label="Back">
+                        Label="Atrás">
                         <AppBarButton.Icon>
                             <shared:CommandIcon Symbol="Back" />
                         </AppBarButton.Icon>
@@ -87,7 +87,7 @@
                         Command="{x:Bind ViewModel.ScanCommand}"
                         CommandParameter="{x:Bind ViewModel.ForwardTarget, Mode=OneWay}"
                         KeyboardAcceleratorTextOverride="Alt+Right"
-                        Label="Forward">
+                        Label="Adelante">
                         <AppBarButton.Icon>
                             <shared:CommandIcon Symbol="Forward" />
                         </AppBarButton.Icon>
@@ -97,7 +97,7 @@
                         Command="{x:Bind ViewModel.ScanCommand}"
                         CommandParameter="{x:Bind ViewModel.UpTarget, Mode=OneWay}"
                         KeyboardAcceleratorTextOverride="Alt+Up"
-                        Label="Up">
+                        Label="Subir">
                         <AppBarButton.Icon>
                             <shared:CommandIcon Symbol="Up" />
                         </AppBarButton.Icon>
@@ -173,8 +173,8 @@
                         HorizontalAlignment="Center"
                         AutomationProperties.AutomationId="RegistryUsageCancel"
                         Command="{x:Bind ViewModel.ScanCancelCommand}"
-                        Content="Cancel scan"
-                        ToolTipService.ToolTip="Cancel scan (Esc)" />
+                        Content="Cancelar examen"
+                        ToolTipService.ToolTip="Cancelar examen (Esc)" />
                 </StackPanel>
                 <TextBlock
                     MaxWidth="360"

@@ -131,13 +131,13 @@
                                 MinWidth="64"
                                 CellTemplate="{StaticResource ToolPathCell}"
                                 FillWeight="6"
-                                Header="Registry path"
+                                Header="Ruta del Registro"
                                 Id="Path" />
                             <lists:ListColumn
                                 MinWidth="64"
                                 CellTemplate="{StaticResource ToolSummaryCell}"
                                 FillWeight="2"
-                                Header="Data"
+                                Header="Datos"
                                 Id="Summary" />
                         </lists:ColumnListView.Columns>
                     </lists:ColumnListView>

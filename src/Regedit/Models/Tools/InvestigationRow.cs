@@ -103,7 +103,7 @@ public sealed class InvestigationRow
         {
             RegistrySearchMatch { IsAnomaly: true } finding => finding.MatchedText,
             RegistrySearchMatch match => match.Value?.DisplayPreview ?? match.ValuePreview?.DisplayText ??
-                (match.ValueName switch { null => "Key", "" => "(value not set)", _ => MissingValueText }),
+                (match.ValueName switch { null => "Clave", "" => "(value not set)", _ => MissingValueText }),
             JournalEntry entry => JournalSummary(entry),
             WatchObservation observation => WatchSummary(observation),
             _ => this.Subtitle
@@ -199,7 +199,7 @@ public sealed class InvestigationRow
     internal InvestigationRow(RegistrySearchMatch match)
         : this(
             (match.AnomalousValueType ?? match.Value?.Type ?? match.ValuePreview?.Type) is { } type ? RegistryValue.FormatType(type) :
-                match.ValueName switch { null => "Key", "" => "Value", _ when match.IsAnomaly => "Value", _ => MissingValueText },
+                match.ValueName switch { null => "Clave", "" => "Value", _ when match.IsAnomaly => "Value", _ => MissingValueText },
             match.ValueName == "" ? "(Default)" : match.IsAnomaly ? match.AnomalyDisplayName : match.ValueName ?? match.Location.Name,
             match.IsAnomaly ? match.AnomalyDisplayPath : match.Location.Address,
             match.IsAnomaly ? match.MatchedText :

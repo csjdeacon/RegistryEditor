@@ -75,7 +75,7 @@ public sealed partial class ToolView
         menu.Items.Add(
             new MenuFlyoutItem
             {
-                Text = "Copy results",
+                Text = "Copiar resultados",
                 Command = actions.CopyResultsCommand,
                 Icon = new FontIcon { Glyph = SymbolGlyphs.Get(Symbol.Copy) }
             });
@@ -87,7 +87,7 @@ public sealed partial class ToolView
                 Icon = new FontIcon { Glyph = SymbolGlyphs.Get(Symbol.Copy) }
             });
         ListContextMenu.Add(
-            menu, "Review PowerShell script…",
+            menu, "Revisar script de PowerShell…",
             async () => await this._window.ReviewPowerShellScriptAsync(actions.SelectedChanges),
             actions.CopyPowerShellCommand.CanExecute(null));
         menu.Items.Add(

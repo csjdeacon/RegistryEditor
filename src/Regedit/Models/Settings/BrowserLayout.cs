@@ -12,7 +12,7 @@ public sealed record BrowserLayout(
     double DataWidth = 0,
     double TreeWidth = 290,
     bool TreeHidden = false,
-    string SortColumn = "Name",
+    string SortColumn = "Nombre",
     bool SortDescending = false,
     Dictionary<string, double>? ExtraColumnWidths = null)
 {
@@ -24,7 +24,7 @@ public sealed record BrowserLayout(
             TypeWidth = Column(this.TypeWidth, 170),
             DataWidth = Column(this.DataWidth, 0),
             TreeWidth = double.IsFinite(this.TreeWidth) ? Math.Clamp(this.TreeWidth, 160, 600) : 290,
-            SortColumn = RegistryColumns.TryParse(this.SortColumn, out _) ? this.SortColumn : "Name"
+            SortColumn = RegistryColumns.TryParse(this.SortColumn, out _) ? this.SortColumn : "Nombre"
         };
     }
 

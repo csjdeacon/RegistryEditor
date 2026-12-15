@@ -116,7 +116,7 @@
                             <local:CommandIcon IconSource="{StaticResource AddFavoriteIcon}" />
                         </AppBarButton.Icon>
                     </AppBarButton>
-                    <AppBarButton Command="{x:Bind ViewModel.NewFolderCommand}" Label="New folder">
+                    <AppBarButton Command="{x:Bind ViewModel.NewFolderCommand}" Label="Nueva carpeta">
                         <AppBarButton.Icon>
                             <local:CommandIcon Symbol="NewFolder" />
                         </AppBarButton.Icon>
@@ -124,7 +124,7 @@
                     <AppBarButton
                         Command="{x:Bind ViewModel.OpenCommand}"
                         KeyboardAcceleratorTextOverride="{x:Bind OpenShortcut(ViewModel.Compact)}"
-                        Label="Open">
+                        Label="Abrir">
                         <AppBarButton.Icon>
                             <local:CommandIcon Symbol="OpenFile" />
                         </AppBarButton.Icon>
@@ -132,7 +132,7 @@
                     <AppBarButton
                         x:Name="OpenNewTabButton"
                         Command="{x:Bind ViewModel.OpenNewTabCommand}"
-                        Label="Open in new tab">
+                        Label="Abrir en una pestaña nueva">
                         <AppBarButton.Icon>
                             <local:CommandIcon IconSource="{StaticResource OpenInNewTabIcon}" />
                         </AppBarButton.Icon>
@@ -201,13 +201,13 @@
                         x:Name="TreeHeading"
                         VerticalAlignment="Center"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
-                        Text="Folders" />
+                        Text="Carpetas" />
                     <Button
                         x:Name="FolderActions"
                         Grid.Column="1"
-                        AutomationProperties.Name="Folder actions"
+                        AutomationProperties.Name="Acciones de carpeta"
                         Style="{StaticResource NavigationButton}"
-                        ToolTipService.ToolTip="Folder actions">
+                        ToolTipService.ToolTip="Acciones de carpeta">
                         <Button.Flyout>
                             <MenuFlyout
                                 x:Name="ItemMenu"
@@ -217,16 +217,16 @@
                                     x:Name="MenuNewFolder"
                                     Command="{x:Bind ViewModel.NewFolderCommand}"
                                     Icon="NewFolder"
-                                    Text="New folder" />
+                                    Text="Nueva carpeta" />
                                 <MenuFlyoutItem
                                     Command="{x:Bind ViewModel.OpenCommand}"
                                     Icon="OpenFile"
                                     KeyboardAcceleratorTextOverride="{x:Bind OpenShortcut(ViewModel.Compact)}"
-                                    Text="Open"
+                                    Text="Abrir"
                                     Visibility="{x:Bind ViewModel.HasSingleSelection, Mode=OneWay}" />
                                 <MenuFlyoutItem
                                     Command="{x:Bind ViewModel.OpenNewTabCommand}"
-                                    Text="Open in new tab"
+                                    Text="Abrir en una pestaña nueva"
                                     Visibility="{x:Bind ViewModel.HasSelectedBookmark, Mode=OneWay}">
                                     <MenuFlyoutItem.Icon>
                                         <IconSourceElement IconSource="{StaticResource OpenInNewTabIcon}" />
@@ -265,7 +265,7 @@
                                 <MenuFlyoutItem
                                     Command="{x:Bind ViewModel.ToggleDetailsCommand}"
                                     Icon="View"
-                                    Text="Details" />
+                                    Text="Detalles" />
                             </MenuFlyout>
                         </Button.Flyout>
                         <FontIcon FontSize="14" Glyph="&#xE712;" />
@@ -275,7 +275,7 @@
                     x:Name="FavoriteTree"
                     Grid.Row="1"
                     AllowDrop="False"
-                    AutomationProperties.Name="Favorites folders"
+                    AutomationProperties.Name="Carpetas de Favoritos"
                     CanDragItems="False"
                     CanReorderItems="False"
                     Collapsed="FavoriteTree_Collapsed"
@@ -294,7 +294,7 @@
                             <MenuFlyoutItem
                                 Command="{x:Bind ViewModel.NewFolderCommand}"
                                 Icon="NewFolder"
-                                Text="New folder" />
+                                Text="Nueva carpeta" />
                         </MenuFlyout>
                     </TreeView.ContextFlyout>
                     <TreeView.ItemTemplate>
@@ -371,7 +371,7 @@
                         Padding="4,0"
                         AutomationProperties.AutomationId="FavoritesRoot"
                         Click="RootFavorites_Click"
-                        Content="All favorites"
+                        Content="Todos los favoritos"
                         Visibility="Collapsed" />
                 </Grid>
 
@@ -389,18 +389,18 @@
                                 CanHide="False"
                                 CellTemplate="{StaticResource FavoriteNameCell}"
                                 FillWeight="2"
-                                Header="Name"
+                                Header="Nombre"
                                 Id="Name" />
                             <lists:ListColumn
                                 MinWidth="120"
                                 CellTemplate="{StaticResource FavoritePathCell}"
                                 FillWeight="5"
-                                Header="Registry path"
+                                Header="Ruta del Registro"
                                 Id="Path" />
                             <lists:ListColumn
                                 CellTemplate="{StaticResource FavoriteViewCell}"
                                 DefaultWidth="80"
-                                Header="View"
+                                Header="Vista"
                                 Id="View" />
                         </lists:ColumnListView.Columns>
                     </lists:ColumnListView>

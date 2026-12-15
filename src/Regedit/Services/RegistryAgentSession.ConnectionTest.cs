@@ -100,7 +100,7 @@ internal sealed partial class RegistryAgentSession
 
             var text = reply.ToString();
             if (AgentSessionOptions.ReadText(result, "stopReason") == "end_turn"
-                && text.Trim().Trim('`', '*', '.', '"').Equals("OK", StringComparison.OrdinalIgnoreCase))
+                && text.Trim().Trim('`', '*', '.', '"').Equals("Aceptar", StringComparison.OrdinalIgnoreCase))
             {
                 var model = session.Models?.Current?.Name;
                 var label = model is null ? "The agent’s default model" : session.SafeModelLabel(model);

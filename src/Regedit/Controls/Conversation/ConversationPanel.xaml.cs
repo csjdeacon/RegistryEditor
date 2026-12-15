@@ -538,7 +538,7 @@ internal sealed partial class ConversationPanel : UserControl
         };
         AutomationProperties.SetName(copy, $"Copy path for {accessiblePath}");
         AutomationProperties.SetAutomationId(copy, "CopyReferencePath");
-        ToolTipService.SetToolTip(copy, "Copy path");
+        ToolTipService.SetToolTip(copy, "Copiar ruta");
         copy.Click += (_, _) => this.CopyRequested?.Invoke(this, path);
         return copy;
     }

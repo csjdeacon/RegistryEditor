@@ -492,7 +492,7 @@ public sealed partial class MainWindow
         {
             this.Logger.LogFailure(LogLevel.Warning, "Save tool preferences", ex);
             this._preferenceNotice = StatusNotifications.Show(
-                this.Notifications, "Could not save preferences", ex.Message, NoticeKind.Error, key: "tool-preferences");
+                this.Notifications, "No se pudieron guardar las preferencias", ex.Message, NoticeKind.Error, key: "tool-preferences");
         }
     }
 

@@ -140,7 +140,7 @@
             </Grid>
         </ControlTemplate>
         <MenuFlyout x:Key="ListToolbarMenu" Placement="BottomEdgeAlignedLeft">
-            <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="List toolbar" />
+            <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="Barra de herramientas de la lista" />
         </MenuFlyout>
         <MenuFlyout
             x:Key="RegistryEntryMenu"
@@ -151,12 +151,12 @@
                 Command="{x:Bind ViewModel.ActivateEntryCommand, Mode=OneWay}"
                 Icon="OpenFile"
                 KeyboardAcceleratorTextOverride="Enter"
-                Text="Open" />
+                Text="Abrir" />
             <MenuFlyoutItem
                 x:Name="EntryBinaryMenu"
                 Command="{x:Bind ViewModel.EditBinaryCommand, Mode=OneWay}"
                 Icon="Edit"
-                Text="Modify binary data…" />
+                Text="Modificar datos binarios…" />
             <MenuFlyoutItem
                 x:Name="EntryNewTabMenu"
                 Click="EntryNewTab_Click"
@@ -170,7 +170,7 @@
                 AutomationProperties.AutomationId="EntrySwitchHive"
                 Command="{x:Bind ViewModel.SwitchHiveCommand}"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+H"
-                Text="Go to HKLM"
+                Text="Ir a HKLM"
                 Visibility="Collapsed" />
             <MenuFlyoutSeparator x:Name="EntryOpenSeparator" />
             <MenuFlyoutItem
@@ -187,23 +187,23 @@
                 Command="{x:Bind ViewModel.CopyCommand, Mode=OneWay}"
                 Icon="Copy"
                 KeyboardAcceleratorTextOverride="Ctrl+C"
-                Text="Copy" />
+                Text="Copiar" />
             <MenuFlyoutItem
                 x:Name="EntryDuplicateMenu"
                 AutomationProperties.AutomationId="DuplicateValue"
                 Command="{x:Bind ViewModel.DuplicateValueCommand}"
                 Icon="Copy"
-                Text="Duplicate value…" />
+                Text="Duplicar valor…" />
             <MenuFlyoutItem
                 x:Name="EntryCopyPathMenu"
                 Click="CopyPath_Click"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+C"
-                Text="Copy key path">
+                Text="Copiar ruta de la clave">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
-            <MenuFlyoutSubItem x:Name="EntryCopyPathAsMenu" Text="Copy path as…">
+            <MenuFlyoutSubItem x:Name="EntryCopyPathAsMenu" Text="Copiar ruta como…">
                 <MenuFlyoutSubItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutSubItem.Icon>
@@ -212,7 +212,7 @@
                 x:Name="EntryWebSearchMenu"
                 AutomationProperties.AutomationId="EntryWebSearch"
                 Click="EntryWebSearch_Click"
-                Text="Search the web">
+                Text="Buscar en la web">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE774;" />
                 </MenuFlyoutItem.Icon>
@@ -222,20 +222,20 @@
                 AutomationProperties.AutomationId="EntryValueNote"
                 Click="EntryValueNote_Click"
                 Icon="Edit"
-                Text="Add note…" />
+                Text="Agregar nota…" />
             <MenuFlyoutSeparator x:Name="EntryCopySeparator" />
             <MenuFlyoutItem
                 x:Name="EntryFavoriteMenu"
                 Click="EntryFavorite_Click"
                 Icon="Favorite"
                 KeyboardAcceleratorTextOverride="Ctrl+D"
-                Text="Add to favorites…" />
+                Text="Agregar a favoritos…" />
             <MenuFlyoutItem
                 x:Name="EntryInspectMenu"
                 Command="{x:Bind ViewModel.InspectCommand}"
                 Icon="View"
                 KeyboardAcceleratorTextOverride="Ctrl+I"
-                Text="Inspect value…" />
+                Text="Inspeccionar valor…" />
             <MenuFlyoutItem
                 x:Name="EntryRevealMenu"
                 Command="{x:Bind ViewModel.RevealFileCommand}"
@@ -244,7 +244,7 @@
             <MenuFlyoutItem
                 x:Name="EntryWatchMenu"
                 Command="{x:Bind ViewModel.WatchValueCommand}"
-                Text="Watch value">
+                Text="Vigilar valor">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE7B3;" />
                 </MenuFlyoutItem.Icon>
@@ -254,12 +254,12 @@
                 Command="{x:Bind ViewModel.Branches.ExportCommand}"
                 CommandParameter="{x:Bind ViewModel.SelectedEntry.Key, Mode=OneWay}"
                 Icon="Save"
-                Text="Export…" />
+                Text="Exportar…" />
             <MenuFlyoutItem
                 x:Name="EntryUsageMenu"
                 AutomationProperties.AutomationId="EntryRegistryUsage"
                 Click="EntryUsage_Click"
-                Text="Registry Usage">
+                Text="Uso del Registro">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xEB05;" />
                 </MenuFlyoutItem.Icon>
@@ -269,13 +269,13 @@
                 AutomationProperties.AutomationId="EntryFindAnomalies"
                 Command="{x:Bind ViewModel.Search.FindAnomaliesCommand}"
                 Icon="Find"
-                Text="Find anomalies…" />
+                Text="Buscar anomalías…" />
             <MenuFlyoutItem
                 x:Name="EntryPermissionsMenu"
                 Command="{x:Bind ViewModel.Branches.PermissionsCommand}"
                 CommandParameter="{x:Bind ViewModel.SelectedEntry.Key, Mode=OneWay}"
                 Icon="Permissions"
-                Text="Permissions…" />
+                Text="Permisos…" />
             <MenuFlyoutSeparator x:Name="EntryToolsSeparator" />
             <MenuFlyoutItem
                 x:Name="EntryRenameMenu"
@@ -288,7 +288,7 @@
                 Command="{x:Bind ViewModel.DeleteCommand, Mode=OneWay}"
                 Icon="Delete"
                 KeyboardAcceleratorTextOverride="Del"
-                Text="Delete" />
+                Text="Eliminar" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem
                 Command="{x:Bind ViewModel.UndoCommand}"
@@ -307,7 +307,7 @@
             x:Key="RegistryTreeMenu"
             Opening="RegistryTreeMenu_Opening"
             Placement="BottomEdgeAlignedLeft">
-            <MenuFlyoutItem Click="TreeNewTab_Click" Text="Open in new tab">
+            <MenuFlyoutItem Click="TreeNewTab_Click" Text="Abrir en una pestaña nueva">
                 <MenuFlyoutItem.Icon>
                     <IconSourceElement IconSource="{StaticResource OpenInNewTabIcon}" />
                 </MenuFlyoutItem.Icon>
@@ -337,18 +337,18 @@
                 AutomationProperties.AutomationId="TreeSwitchHive"
                 Command="{x:Bind ViewModel.SwitchHiveCommand}"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+H"
-                Text="Go to HKLM"
+                Text="Ir a HKLM"
                 Visibility="Collapsed" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem
                 Click="TreeCopyPath_Click"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+C"
-                Text="Copy key path">
+                Text="Copiar ruta de la clave">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
-            <MenuFlyoutSubItem x:Name="TreeCopyPathAsMenu" Text="Copy path as…">
+            <MenuFlyoutSubItem x:Name="TreeCopyPathAsMenu" Text="Copiar ruta como…">
                 <MenuFlyoutSubItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutSubItem.Icon>
@@ -357,7 +357,7 @@
                 x:Name="TreeWebSearchMenu"
                 AutomationProperties.AutomationId="TreeWebSearch"
                 Click="TreeWebSearch_Click"
-                Text="Search the web">
+                Text="Buscar en la web">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE774;" />
                 </MenuFlyoutItem.Icon>
@@ -368,17 +368,17 @@
                 Click="TreeFavorite_Click"
                 Icon="Favorite"
                 KeyboardAcceleratorTextOverride="Ctrl+D"
-                Text="Add to favorites…" />
+                Text="Agregar a favoritos…" />
             <MenuFlyoutItem
                 x:Name="TreeExportMenu"
                 Command="{x:Bind ViewModel.Branches.ExportCommand}"
                 Icon="Save"
-                Text="Export…" />
+                Text="Exportar…" />
             <MenuFlyoutItem
                 x:Name="TreeUsageMenu"
                 AutomationProperties.AutomationId="TreeRegistryUsage"
                 Click="TreeUsage_Click"
-                Text="Registry Usage">
+                Text="Uso del Registro">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xEB05;" />
                 </MenuFlyoutItem.Icon>
@@ -388,12 +388,12 @@
                 AutomationProperties.AutomationId="TreeFindAnomalies"
                 Command="{x:Bind ViewModel.Search.FindAnomaliesCommand}"
                 Icon="Find"
-                Text="Find anomalies…" />
+                Text="Buscar anomalías…" />
             <MenuFlyoutItem
                 x:Name="TreePermissionsMenu"
                 Command="{x:Bind ViewModel.Branches.PermissionsCommand}"
                 Icon="Permissions"
-                Text="Permissions…" />
+                Text="Permisos…" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem
                 x:Name="TreeRenameMenu"
@@ -406,7 +406,7 @@
                 Command="{x:Bind ViewModel.DeleteTreeKeyCommand}"
                 Icon="Delete"
                 KeyboardAcceleratorTextOverride="Del"
-                Text="Delete" />
+                Text="Eliminar" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem
                 Command="{x:Bind ViewModel.UndoCommand}"
@@ -428,59 +428,59 @@
             <MenuFlyoutSubItem
                 Icon="Add"
                 IsEnabled="{x:Bind ViewModel.IsKeyLocation, Mode=OneWay}"
-                Text="New"
-                ToolTipService.ToolTip="Create a key or value (Ctrl+N)">
+                Text="Nuevo"
+                ToolTipService.ToolTip="Crear una clave o un valor (Ctrl+N)">
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateKeyCommand, Mode=OneWay}"
                     Icon="Folder"
-                    Text="Key" />
+                    Text="Clave" />
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="1"
-                    Text="String value" />
+                    Text="Valor de cadena" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="3"
-                    Text="Binary value" />
+                    Text="Valor binario" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="4"
-                    Text="DWORD (32-bit) value" />
+                    Text="Valor DWORD (32 bits)" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="11"
-                    Text="QWORD (64-bit) value" />
+                    Text="Valor QWORD (64 bits)" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="7"
-                    Text="Multi-string value" />
+                    Text="Valor de cadena múltiple" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                     CommandParameter="2"
-                    Text="Expandable string value" />
+                    Text="Valor de cadena expandible" />
             </MenuFlyoutSubItem>
             <MenuFlyoutItem
                 x:Name="ListPasteMenu"
                 Command="{x:Bind ViewModel.PasteCommand, Mode=OneWay}"
                 Icon="Paste"
                 KeyboardAcceleratorTextOverride="Ctrl+V"
-                Text="Paste" />
+                Text="Pegar" />
             <MenuFlyoutSeparator />
             <MenuFlyoutItem
                 Command="{x:Bind ViewModel.RefreshCommand}"
                 Icon="Refresh"
                 KeyboardAcceleratorTextOverride="F5"
-                Text="Refresh" />
+                Text="Actualizar" />
             <MenuFlyoutItem
                 Click="CopyCurrentPath_Click"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+C"
-                Text="Copy current key path">
+                Text="Copiar ruta de la clave actual">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
-            <MenuFlyoutSubItem x:Name="ListCopyPathAsMenu" Text="Copy path as…">
+            <MenuFlyoutSubItem x:Name="ListCopyPathAsMenu" Text="Copiar ruta como…">
                 <MenuFlyoutSubItem.Icon>
                     <FontIcon Glyph="&#xE62F;" />
                 </MenuFlyoutSubItem.Icon>
@@ -490,12 +490,12 @@
                 AutomationProperties.AutomationId="ListSwitchHive"
                 Command="{x:Bind ViewModel.SwitchHiveCommand}"
                 KeyboardAcceleratorTextOverride="Ctrl+Shift+H"
-                Text="Go to HKLM"
+                Text="Ir a HKLM"
                 Visibility="Collapsed" />
             <MenuFlyoutItem
                 Click="CurrentWebSearch_Click"
                 IsEnabled="{x:Bind ViewModel.IsKeyLocation, Mode=OneWay}"
-                Text="Search the web">
+                Text="Buscar en la web">
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE774;" />
                 </MenuFlyoutItem.Icon>
@@ -514,36 +514,36 @@
                 Text="{x:Bind ViewModel.RedoLabel, Mode=OneWay}"
                 ToolTipService.ToolTip="{x:Bind ViewModel.RedoHelp, Mode=OneWay}" />
             <MenuFlyoutSeparator />
-            <MenuFlyoutSubItem Text="View">
-                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowKeysInList, Mode=TwoWay}" Text="Show keys in list" />
+            <MenuFlyoutSubItem Text="Vista">
+                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowKeysInList, Mode=TwoWay}" Text="Mostrar claves en la lista" />
                 <ToggleMenuFlyoutItem
                     IsChecked="{x:Bind Preferences.ShowParentKeyInList, Mode=TwoWay}"
                     IsEnabled="{x:Bind Preferences.ShowKeysInList, Mode=OneWay}"
-                    Text="Show parent key .." />
-                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowValuePreview, Mode=TwoWay}" Text="Value preview" />
+                    Text="Mostrar clave principal .." />
+                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowValuePreview, Mode=TwoWay}" Text="Vista previa del valor" />
                 <MenuFlyoutItem Click="ListSpacing_Click" Text="List spacing…" />
                 <MenuFlyoutSeparator />
                 <ToggleMenuFlyoutItem
                     x:Name="ListNavigationPaneMenu"
                     Click="TogglePane_Click"
                     Text="Navigation pane" />
-                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="List toolbar" />
-                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.AutoSyncTree, Mode=TwoWay}" Text="Automatically sync tree" />
+                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="Barra de herramientas de la lista" />
+                <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.AutoSyncTree, Mode=TwoWay}" Text="Sincronizar árbol automáticamente" />
                 <MenuFlyoutItem
                     Click="SyncTree_Click"
                     Icon="Sync"
                     KeyboardAcceleratorTextOverride="Alt+Shift+L"
                     Text="Sync tree to current key" />
                 <MenuFlyoutSeparator />
-                <MenuFlyoutSubItem Text="Registry view">
+                <MenuFlyoutSubItem Text="Vista del Registro">
                     <ToggleMenuFlyoutItem
                         x:Name="ListRegistry64Menu"
                         Command="{x:Bind ViewModel.Use64BitViewCommand}"
-                        Text="64-bit registry" />
+                        Text="Registro de 64 bits" />
                     <ToggleMenuFlyoutItem
                         x:Name="ListRegistry32Menu"
                         Command="{x:Bind ViewModel.Use32BitViewCommand}"
-                        Text="32-bit registry" />
+                        Text="Registro de 32 bits" />
                 </MenuFlyoutSubItem>
             </MenuFlyoutSubItem>
         </MenuFlyout>
@@ -592,10 +592,10 @@
                 <Button
                     x:Name="BackButton"
                     AccessKey="B"
-                    AutomationProperties.Name="Back"
+                    AutomationProperties.Name="Atrás"
                     Command="{x:Bind ViewModel.BackCommand}"
                     Style="{StaticResource NavigationButton}"
-                    ToolTipService.ToolTip="Back (Backspace in the list, Alt+Left or mouse Back button). Right-click for history.">
+                    ToolTipService.ToolTip="Atrás (Retroceso en la lista, Alt+Izquierda o botón Atrás del mouse). Clic derecho para ver el historial.">
                     <Button.ContextFlyout>
                         <MenuFlyout Opening="HistoryMenu_Opening" Placement="BottomEdgeAlignedLeft" />
                     </Button.ContextFlyout>
@@ -604,10 +604,10 @@
                 <Button
                     x:Name="ForwardButton"
                     AccessKey="O"
-                    AutomationProperties.Name="Forward"
+                    AutomationProperties.Name="Adelante"
                     Command="{x:Bind ViewModel.ForwardCommand}"
                     Style="{StaticResource NavigationButton}"
-                    ToolTipService.ToolTip="Forward (Alt+Right or mouse Forward button). Right-click for history.">
+                    ToolTipService.ToolTip="Adelante (Alt+Derecha o botón Adelante del mouse). Clic derecho para ver el historial.">
                     <Button.ContextFlyout>
                         <MenuFlyout Opening="HistoryMenu_Opening" Placement="BottomEdgeAlignedLeft" />
                     </Button.ContextFlyout>
@@ -616,7 +616,7 @@
                 <Button
                     x:Name="UpButton"
                     AccessKey="U"
-                    AutomationProperties.Name="Up"
+                    AutomationProperties.Name="Subir"
                     Command="{x:Bind ViewModel.UpCommand}"
                     Style="{StaticResource NavigationButton}"
                     ToolTipService.ToolTip="Up (Alt+Up)">
@@ -625,7 +625,7 @@
                 <Button
                     x:Name="RefreshButton"
                     AccessKey="R"
-                    AutomationProperties.Name="Refresh"
+                    AutomationProperties.Name="Actualizar"
                     Command="{x:Bind ViewModel.RefreshCommand}"
                     Style="{StaticResource NavigationButton}"
                     ToolTipService.ToolTip="Refresh (F5)">
@@ -644,8 +644,8 @@
                         <TextBlock
                             x:Name="Registry32Indicator"
                             VerticalAlignment="Center"
-                            AutomationProperties.Name="32-bit registry view"
-                            Text="32-bit"
+                            AutomationProperties.Name="Vista del Registro de 32 bits"
+                            Text="32 bits"
                             Visibility="{x:Bind ViewModel.Is32Bit, Mode=OneWay}" />
                         <Button
                             x:Name="FavoriteButton"
@@ -706,7 +706,7 @@
                     BorderBrush="Transparent"
                     BorderThickness="0"
                     GotFocus="QuickSearch_GotFocus"
-                    PlaceholderText="Search this branch"
+                    PlaceholderText="Buscar en esta rama"
                     QuerySubmitted="QuickSearch_Submitted"
                     Text="{x:Bind ViewModel.Search.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     TextChanged="QuickSearch_TextChanged">
@@ -733,11 +733,11 @@
                     Padding="8"
                     HorizontalAlignment="Right"
                     AccessKey="A"
-                    AutomationProperties.Name="Advanced search"
+                    AutomationProperties.Name="Búsqueda avanzada"
                     Canvas.ZIndex="1"
                     Command="{x:Bind ViewModel.Search.FindCommand}"
                     Style="{StaticResource SubtleButtonStyle}"
-                    ToolTipService.ToolTip="Advanced search (Ctrl+Shift+F)">
+                    ToolTipService.ToolTip="Búsqueda avanzada (Ctrl+Mayús+F)">
                     <FontIcon FontSize="12" Glyph="&#xE70D;" />
                 </Button>
             </Grid>
@@ -797,7 +797,7 @@
                 <Button
                     x:Name="ToolsButton"
                     AccessKey="T"
-                    AutomationProperties.Name="Tools"
+                    AutomationProperties.Name="Herramientas"
                     Style="{StaticResource ToolbarButtonStyle}"
                     ToolTipService.ToolTip="Tools and panel visibility">
                     <Button.Flyout>
@@ -808,7 +808,7 @@
                             FontFamily="/Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular"
                             FontSize="16"
                             Glyph="&#xEE7F;" />
-                        <TextBlock Text="Tools" />
+                        <TextBlock Text="Herramientas" />
                         <FontIcon FontSize="10" Glyph="&#xE70D;" />
                     </StackPanel>
                 </Button>
@@ -816,9 +816,9 @@
                     x:Name="GlobalMenuButton"
                     AccessKey="F"
                     AutomationProperties.AcceleratorKey="Alt+F"
-                    AutomationProperties.Name="Application menu"
+                    AutomationProperties.Name="Menú de la aplicación"
                     Style="{StaticResource NavigationButton}"
-                    ToolTipService.ToolTip="Application menu (Alt+F)">
+                    ToolTipService.ToolTip="Menú de la aplicación (Alt+F)">
                     <FontIcon FontSize="16" Glyph="&#xE700;" />
                 </Button>
             </StackPanel>
@@ -833,7 +833,7 @@
             <Grid
                 x:Name="FavoriteBarHost"
                 AutomationProperties.AutomationId="FavoritesBar"
-                AutomationProperties.Name="Favorites bar"
+                AutomationProperties.Name="Barra de favoritos"
                 SizeChanged="FavoriteBarHost_SizeChanged">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -946,8 +946,8 @@
                                 AccessKey="N"
                                 IsEnabled="{x:Bind ViewModel.IsKeyLocation, Mode=OneWay}"
                                 KeyboardAcceleratorTextOverride="Ctrl+N"
-                                Label="New"
-                                ToolTipService.ToolTip="Create a key or value (Ctrl+N)">
+                                Label="Nuevo"
+                                ToolTipService.ToolTip="Crear una clave o un valor (Ctrl+N)">
                                 <AppBarButton.Icon>
                                     <shared:CommandIcon Symbol="Add" />
                                 </AppBarButton.Icon>
@@ -956,32 +956,32 @@
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateKeyCommand, Mode=OneWay}"
                                             Icon="Folder"
-                                            Text="Key" />
+                                            Text="Clave" />
                                         <MenuFlyoutSeparator />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="1"
-                                            Text="String value" />
+                                            Text="Valor de cadena" />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="3"
-                                            Text="Binary value" />
+                                            Text="Valor binario" />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="4"
-                                            Text="DWORD (32-bit) value" />
+                                            Text="Valor DWORD (32 bits)" />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="11"
-                                            Text="QWORD (64-bit) value" />
+                                            Text="Valor QWORD (64 bits)" />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="7"
-                                            Text="Multi-string value" />
+                                            Text="Valor de cadena múltiple" />
                                         <MenuFlyoutItem
                                             Command="{x:Bind ViewModel.CreateValueCommand, Mode=OneWay}"
                                             CommandParameter="2"
-                                            Text="Expandable string value" />
+                                            Text="Valor de cadena expandible" />
                                     </MenuFlyout>
                                 </AppBarButton.Flyout>
                             </AppBarButton>
@@ -992,7 +992,7 @@
                                 AutomationProperties.HelpText="{x:Bind ViewModel.UndoHelp, Mode=OneWay}"
                                 Command="{x:Bind ViewModel.UndoCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+Z"
-                                Label="Undo"
+                                Label="Deshacer"
                                 ToolTipService.ToolTip="{x:Bind ViewModel.UndoHelp, Mode=OneWay}">
                                 <AppBarButton.Icon>
                                     <shared:CommandIcon Symbol="Undo" />
@@ -1004,7 +1004,7 @@
                                 AutomationProperties.HelpText="{x:Bind ViewModel.RedoHelp, Mode=OneWay}"
                                 Command="{x:Bind ViewModel.RedoCommand}"
                                 KeyboardAcceleratorTextOverride="Ctrl+Y"
-                                Label="Redo"
+                                Label="Rehacer"
                                 ToolTipService.ToolTip="{x:Bind ViewModel.RedoHelp, Mode=OneWay}"
                                 Visibility="{x:Bind RedoButton.IsEnabled, Mode=OneWay}">
                                 <AppBarButton.Icon>
@@ -1016,13 +1016,13 @@
                                 AccessKey="I"
                                 Click="Filter_Click"
                                 KeyboardAcceleratorTextOverride="Ctrl+Alt+F"
-                                Label="Filter"
-                                ToolTipService.ToolTip="Filter this key (Ctrl+Alt+F)">
+                                Label="Filtrar"
+                                ToolTipService.ToolTip="Filtrar esta clave (Ctrl+Alt+F)">
                                 <AppBarButton.Icon>
                                     <shared:CommandIcon Symbol="Filter" />
                                 </AppBarButton.Icon>
                             </AppBarButton>
-                            <AppBarButton AccessKey="V" Label="View">
+                            <AppBarButton AccessKey="V" Label="Vista">
                                 <AppBarButton.Icon>
                                     <shared:CommandIcon Symbol="View" />
                                 </AppBarButton.Icon>
@@ -1031,42 +1031,42 @@
                                         <ToggleMenuFlyoutItem
                                             x:Name="ShowKeysMenu"
                                             IsChecked="{x:Bind Preferences.ShowKeysInList, Mode=TwoWay}"
-                                            Text="Show keys in list" />
+                                            Text="Mostrar claves en la lista" />
                                         <ToggleMenuFlyoutItem
                                             x:Name="ShowParentKeyMenu"
                                             IsChecked="{x:Bind Preferences.ShowParentKeyInList, Mode=TwoWay}"
                                             IsEnabled="{x:Bind Preferences.ShowKeysInList, Mode=OneWay}"
-                                            Text="Show parent key .." />
+                                            Text="Mostrar clave principal .." />
                                         <ToggleMenuFlyoutItem
                                             x:Name="ShowPreviewMenu"
                                             IsChecked="{x:Bind Preferences.ShowValuePreview, Mode=TwoWay}"
-                                            Text="Value preview" />
+                                            Text="Vista previa del valor" />
                                         <MenuFlyoutItem Click="ListSpacing_Click" Text="List spacing…" />
                                         <MenuFlyoutSeparator />
                                         <ToggleMenuFlyoutItem
                                             x:Name="NavigationPaneMenu"
                                             Click="TogglePane_Click"
                                             Text="Navigation pane" />
-                                        <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="List toolbar" />
+                                        <ToggleMenuFlyoutItem IsChecked="{x:Bind Preferences.ShowListToolbar, Mode=TwoWay}" Text="Barra de herramientas de la lista" />
                                         <ToggleMenuFlyoutItem
                                             x:Name="AutoSyncTreeMenu"
                                             IsChecked="{x:Bind Preferences.AutoSyncTree, Mode=TwoWay}"
-                                            Text="Automatically sync tree" />
+                                            Text="Sincronizar árbol automáticamente" />
                                         <MenuFlyoutItem
                                             Click="SyncTree_Click"
                                             Icon="Sync"
                                             KeyboardAcceleratorTextOverride="Alt+Shift+L"
                                             Text="Sync tree to current key" />
                                         <MenuFlyoutSeparator />
-                                        <MenuFlyoutSubItem Text="Registry view">
+                                        <MenuFlyoutSubItem Text="Vista del Registro">
                                             <ToggleMenuFlyoutItem
                                                 x:Name="Registry64Menu"
                                                 Command="{x:Bind ViewModel.Use64BitViewCommand}"
-                                                Text="64-bit registry" />
+                                                Text="Registro de 64 bits" />
                                             <ToggleMenuFlyoutItem
                                                 x:Name="Registry32Menu"
                                                 Command="{x:Bind ViewModel.Use32BitViewCommand}"
-                                                Text="32-bit registry" />
+                                                Text="Registro de 32 bits" />
                                         </MenuFlyoutSubItem>
                                     </MenuFlyout>
                                 </AppBarButton.Flyout>
@@ -1075,7 +1075,7 @@
                                 x:Name="PermissionsButton"
                                 Command="{x:Bind ViewModel.Branches.PermissionsCommand}"
                                 CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
-                                Label="Permissions…"
+                                Label="Permisos…"
                                 ToolTipService.ToolTip="Permissions for the current key">
                                 <AppBarButton.Icon>
                                     <shared:CommandIcon Symbol="Permissions" />
@@ -1095,13 +1095,13 @@
                                     x:Name="PasteButton"
                                     Command="{x:Bind ViewModel.PasteCommand, Mode=OneWay}"
                                     KeyboardAcceleratorTextOverride="Ctrl+V"
-                                    Label="Paste">
+                                    Label="Pegar">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Symbol="Paste" />
                                     </AppBarButton.Icon>
                                 </AppBarButton>
                                 <AppBarSeparator />
-                                <AppBarButton Label="Search">
+                                <AppBarButton Label="Buscar">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Symbol="Find" />
                                     </AppBarButton.Icon>
@@ -1111,12 +1111,12 @@
                                                 Command="{x:Bind ViewModel.Search.FindCommand}"
                                                 Icon="Find"
                                                 KeyboardAcceleratorTextOverride="Ctrl+Shift+F"
-                                                Text="Advanced search…" />
+                                                Text="Búsqueda avanzada…" />
                                             <MenuFlyoutItem
                                                 AutomationProperties.AutomationId="FindAnomalies"
                                                 Command="{x:Bind ViewModel.Search.FindAnomaliesCommand}"
                                                 Icon="Find"
-                                                Text="Find anomalies…" />
+                                                Text="Buscar anomalías…" />
                                             <MenuFlyoutItem
                                                 x:Name="FindNextResultItem"
                                                 Command="{x:Bind _window.ViewModel.FindNextResultCommand}"
@@ -1149,7 +1149,7 @@
                                 <AppBarButton
                                     x:Name="SnapshotsButton"
                                     Label="Snapshots"
-                                    ToolTipService.ToolTip="Capture and compare the current registry branch">
+                                    ToolTipService.ToolTip="Capturar y comparar la rama actual del Registro">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Symbol="Camera" />
                                     </AppBarButton.Icon>
@@ -1160,17 +1160,17 @@
                                                 Command="{x:Bind ViewModel.Snapshots.CaptureCommand}"
                                                 CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
                                                 Icon="Camera"
-                                                Text="Capture branch snapshot…" />
+                                                Text="Capturar instantánea de la rama…" />
                                             <MenuFlyoutItem
                                                 x:Name="CompareLastSnapshotMenu"
                                                 Command="{x:Bind ViewModel.Snapshots.CompareLastCommand}"
                                                 Icon="Switch"
-                                                Text="Compare last capture with registry" />
+                                                Text="Comparar la última captura con el Registro" />
                                             <MenuFlyoutItem
                                                 x:Name="CompareSnapshotMenu"
                                                 Command="{x:Bind ViewModel.Snapshots.CompareFileCommand}"
                                                 Icon="Switch"
-                                                Text="Compare saved snapshot with registry…" />
+                                                Text="Comparar instantánea guardada con el Registro…" />
                                             <MenuFlyoutSeparator />
                                             <MenuFlyoutItem
                                                 x:Name="LastComparisonMenu"
@@ -1184,8 +1184,8 @@
                                 <AppBarButton
                                     Command="{x:Bind ViewModel.Branches.ExportCommand}"
                                     CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
-                                    Label="Export…"
-                                    ToolTipService.ToolTip="Export the current key and subkeys to a .reg file">
+                                    Label="Exportar…"
+                                    ToolTipService.ToolTip="Exportar la clave actual y sus subclaves a un archivo .reg">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Symbol="Save" />
                                     </AppBarButton.Icon>
@@ -1193,7 +1193,7 @@
                                 <AppBarButton
                                     Command="{x:Bind ViewModel.Branches.PrintCommand}"
                                     CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
-                                    Label="Print…">
+                                    Label="Imprimir…">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Symbol="Print" />
                                     </AppBarButton.Icon>
@@ -1201,12 +1201,12 @@
                                 <AppBarButton
                                     Click="CopyCurrentPath_Click"
                                     KeyboardAcceleratorTextOverride="Ctrl+Shift+C"
-                                    Label="Copy current key path">
+                                    Label="Copiar ruta de la clave actual">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Glyph="&#xE62F;" />
                                     </AppBarButton.Icon>
                                 </AppBarButton>
-                                <AppBarButton Label="Copy path as…">
+                                <AppBarButton Label="Copiar ruta como…">
                                     <AppBarButton.Icon>
                                         <shared:CommandIcon Glyph="&#xE62F;" />
                                     </AppBarButton.Icon>
@@ -1232,13 +1232,13 @@
                                                 Command="{x:Bind ViewModel.Branches.LoadHiveCommand}"
                                                 CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
                                                 Icon="OpenFile"
-                                                Text="Load hive…" />
+                                                Text="Cargar hive…" />
                                             <MenuFlyoutItem
                                                 x:Name="UnloadHiveMenu"
                                                 Command="{x:Bind ViewModel.Branches.UnloadHiveCommand}"
                                                 CommandParameter="{x:Bind ViewModel.Location, Mode=OneWay}"
                                                 Icon="DisconnectDrive"
-                                                Text="Unload hive…" />
+                                                Text="Descargar hive…" />
                                         </MenuFlyout>
                                     </AppBarButton.Flyout>
                                 </AppBarButton>
@@ -1265,9 +1265,9 @@
                             </Grid.ColumnDefinitions>
                             <TextBox
                                 x:Name="FilterBox"
-                                AutomationProperties.Name="Filter this key"
+                                AutomationProperties.Name="Filtrar esta clave"
                                 KeyDown="Filter_KeyDown"
-                                PlaceholderText="Filter this key"
+                                PlaceholderText="Filtrar esta clave"
                                 Text="{x:Bind ViewModel.Filter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock
                                 x:Name="FilterCount"
@@ -1282,10 +1282,10 @@
                                 Padding="8"
                                 VerticalAlignment="Center"
                                 AccessKey="C"
-                                AutomationProperties.Name="Clear filter"
+                                AutomationProperties.Name="Borrar filtro"
                                 Click="ClearFilter_Click"
                                 Style="{StaticResource SubtleButtonStyle}"
-                                ToolTipService.ToolTip="Clear and close filter (Esc)">
+                                ToolTipService.ToolTip="Borrar y cerrar filtro (Esc)">
                                 <FontIcon FontSize="12" Glyph="&#xE711;" />
                             </Button>
                         </Grid>
@@ -1336,7 +1336,7 @@
                                     <Button
                                         HorizontalAlignment="Right"
                                         AutomationProperties.AutomationId="CloseValueInspector"
-                                        AutomationProperties.Name="Close value inspector"
+                                        AutomationProperties.Name="Cerrar inspector de valores"
                                         Click="CloseValueInspector_Click"
                                         Style="{StaticResource SubtleButtonStyle}">
                                         <FontIcon FontSize="12" Glyph="&#xE711;" />
@@ -1399,11 +1399,11 @@
                                     <ToggleMenuFlyoutItem
                                         x:Name="StatusRegistry64Menu"
                                         Command="{x:Bind ViewModel.Use64BitViewCommand}"
-                                        Text="64-bit registry" />
+                                        Text="Registro de 64 bits" />
                                     <ToggleMenuFlyoutItem
                                         x:Name="StatusRegistry32Menu"
                                         Command="{x:Bind ViewModel.Use32BitViewCommand}"
-                                        Text="32-bit registry" />
+                                        Text="Registro de 32 bits" />
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>
@@ -1433,7 +1433,7 @@
                             Command="{x:Bind _window.RegistryMenu.ConnectCommand}"
                             Content="{x:Bind ViewModel.Location.Machine, Mode=OneWay, TargetNullValue='This computer'}"
                             Style="{StaticResource StatusButtonStyle}"
-                            ToolTipService.ToolTip="Connect to a network registry" />
+                            ToolTipService.ToolTip="Conectarse a un Registro en red" />
                     </Grid>
                 </Grid>
             </Border>

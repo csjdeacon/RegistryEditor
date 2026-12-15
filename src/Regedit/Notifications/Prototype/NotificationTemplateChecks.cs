@@ -345,7 +345,7 @@ internal sealed partial class NotificationPrototypeWindow
         this._host.Strings = translated;
         var content = new Notification
         {
-            Title = "Localized progress", Message = "File", Key = "localized", Duration = null,
+            Title = "Localized progress", Message = "Archivo", Key = "localized", Duration = null,
             Progress = new NotificationProgress(0.5),
             Actions = (NotificationAction[])[new NotificationAction("Continue", _ => Task.CompletedTask) { IsDefault =
  true }]

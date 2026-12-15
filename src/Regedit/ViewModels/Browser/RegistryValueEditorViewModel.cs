@@ -123,7 +123,7 @@ public sealed partial class RegistryValueEditorViewModel : RegistryEditPrompt
                                 ? "0"
                                 : string.Empty));
         this.Value = value;
-        this.Title = creating ? "New value" : "Edit value";
+        this.Title = creating ? "Nuevo valor" : "Edit value";
         this.TypeName = value.TypeName;
         var supportsTypedEditing = type is RegistryValueType.String or RegistryValueType.ExpandString or RegistryValueType.DWord
             or RegistryValueType.DWordBigEndian or RegistryValueType.MultiString or RegistryValueType.QWord;

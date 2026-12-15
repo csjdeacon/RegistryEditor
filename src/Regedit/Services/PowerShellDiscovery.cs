@@ -30,14 +30,14 @@ internal static class PowerShellDiscovery
         if (!Path.IsPathFullyQualified(path) ||
             !string.Equals(Path.GetFileName(path), "pwsh.exe", StringComparison.OrdinalIgnoreCase))
         {
-            error = "Enter the full path to pwsh.exe in Terminal settings.";
+            error = "Escribe la ruta completa de pwsh.exe en la configuración de la terminal.";
             return null;
         }
 
         if (!File.Exists(path))
         {
             error = custom
-                ? "The configured pwsh.exe could not be found. Update the path in Terminal settings."
+                ? "No se encontró el archivo pwsh.exe configurado. Actualiza la ruta en la configuración de la terminal."
                 : $"PowerShell 7 ({width}) was not found. Install it or enter its path in Terminal settings.";
             return null;
         }
@@ -65,7 +65,7 @@ internal static class PowerShellDiscovery
         catch (Exception errorReadingFile) when (errorReadingFile is IOException or UnauthorizedAccessException
                                                 or BadImageFormatException or Win32Exception)
         {
-            error = $"Could not read the PowerShell executable. {errorReadingFile.Message}";
+            error = $"No se pudo leer el ejecutable de PowerShell. {errorReadingFile.Message}";
             return null;
         }
 

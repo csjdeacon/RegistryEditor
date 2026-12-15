@@ -31,7 +31,7 @@ internal sealed partial class InspectorNotesViewModel(
     public bool IsShared => this.Origin is not null;
     public string OriginLabel => this.Origin is { } source ? $"Shared from {source.Name}" : string.Empty;
     public string OriginAddress => this.Origin?.Address ?? string.Empty;
-    public string EditLabel => this.IsShared ? "Edit shared note" : "Edit";
+    public string EditLabel => this.IsShared ? "Edit shared note" : "Editar";
     public string EditName => this.IsShared ? "Edit shared note" : "Edit value note";
     public string EditId => this.IsShared ? "EditMatchingNote" : "EditValueNote";
     public bool CanAddValueNote => !isKey && (!this.HasPrimary || this.IsShared);

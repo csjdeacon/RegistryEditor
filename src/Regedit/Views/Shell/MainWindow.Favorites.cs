@@ -62,7 +62,7 @@ public sealed partial class MainWindow
             }
 
             this.Logger.LogFailure(LogLevel.Warning, "Move Favorites", ex);
-            this.ShowApplicationNotice("Couldn't open Favorites", ex.Message, NoticeKind.Error);
+            this.ShowApplicationNotice("No se pudo abrir Favoritos", ex.Message, NoticeKind.Error);
             return;
         }
 
@@ -231,7 +231,7 @@ public sealed partial class MainWindow
         catch (Exception ex)
         {
             this.Logger.LogFailure(LogLevel.Warning, operation, ex);
-            this.ShowApplicationNotice("Couldn't complete Favorites action", ex.Message, NoticeKind.Error);
+            this.ShowApplicationNotice("No se pudo completar la acción de Favoritos", ex.Message, NoticeKind.Error);
         }
     }
 }

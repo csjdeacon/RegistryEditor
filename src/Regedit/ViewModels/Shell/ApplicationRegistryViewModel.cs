@@ -55,7 +55,7 @@ internal sealed partial class ApplicationRegistryViewModel(
         var browser = window.ContextBrowser;
         var location = browser?.Location ?? new RegistryLocation();
         await this.GuardAsync(
-            "Couldn't open the registry file", "Import canceled", async () =>
+            "No se pudo abrir el archivo del Registro", "Importación cancelada", async () =>
             {
                 if (location.Machine is not null)
                 {
@@ -171,7 +171,7 @@ internal sealed partial class ApplicationRegistryViewModel(
     {
         var view = window.ContextLocation?.View ?? RegistryView.Registry64;
         await this.GuardAsync(
-            "Couldn't connect to the remote registry", "Connection canceled", async () =>
+            "No se pudo conectar al Registro remoto", "Conexión cancelada", async () =>
             {
                 RegistryLocation? target = null;
                 IDisposable? connection = null;
@@ -212,7 +212,7 @@ internal sealed partial class ApplicationRegistryViewModel(
 
         var location = window.ContextLocation ?? new RegistryLocation();
         return this.GuardAsync(
-            "Couldn't open a standard access window", "Window launch canceled", () =>
+            "No se pudo abrir una ventana de acceso estándar", "Inicio de ventana cancelado", () =>
             {
                 this._startStandardAccess(Environment.ProcessPath!, location);
                 return Task.CompletedTask;
@@ -233,7 +233,7 @@ internal sealed partial class ApplicationRegistryViewModel(
         }
 
         return this.GuardAsync(
-            "Couldn't open an administrator window", "Elevation canceled", () =>
+            "No se pudo abrir una ventana de administrador", "Elevación cancelada", () =>
             {
                 this._startProcess(RegistryLaunch.CreateElevationStartInfo(Environment.ProcessPath!, location));
                 return Task.CompletedTask;

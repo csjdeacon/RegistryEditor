@@ -27,7 +27,7 @@ public sealed partial class InvestigationPage
             menu.Items.Add(
                 new MenuFlyoutItem
                 {
-                    Text = "Open in new tab",
+                    Text = "Abrir en una pestaña nueva",
                     Command = search.OpenNewTabCommand,
                     Icon = new IconSourceElement { IconSource = (IconSource)Application.Current.Resources["OpenInNewTabIcon"] }
                 });
@@ -61,20 +61,20 @@ public sealed partial class InvestigationPage
             {
                 Text = this.ViewModel.Selected.Any(row => row.Source is RegistrySearchMatch { IsAnomaly: true } match
                                                          && row.Path != match.Location.Address)
-                    ? "Copy displayed path" : "Copy path",
+                    ? "Copy displayed path" : "Copiar ruta",
                 Command = this.ViewModel.CopyPathsCommand,
                 Icon = new FontIcon { Glyph = "\uE62F" }
             });
         menu.Items.Add(
             new MenuFlyoutItem
             {
-                Text = "Copy results",
+                Text = "Copiar resultados",
                 Command = this.ViewModel.CopyResultsCommand,
                 Icon = new FontIcon { Glyph = SymbolGlyphs.Get(Symbol.Copy) }
             });
         menu.Items.Add(new MenuFlyoutSeparator());
         ListContextMenu.Add(
-            menu, "Select all", () => this.Results.SelectAll(), this.ViewModel.DisplayRows.Count > 0, icon: Symbol.SelectAll,
+            menu, "Seleccionar todo", () => this.Results.SelectAll(), this.ViewModel.DisplayRows.Count > 0, icon: Symbol.SelectAll,
             shortcut: "Ctrl+A");
         return menu;
     }

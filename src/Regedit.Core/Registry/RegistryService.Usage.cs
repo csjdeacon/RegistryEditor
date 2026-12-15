@@ -31,7 +31,7 @@ public sealed partial class RegistryService
             var access = (uint)read | (uint)root.View;
             using var hive = OpenRoot(root);
             using var localRoot = root.Machine is null
-                ? hive.OpenSubKey(string.Empty, read) ?? throw new UnauthorizedAccessException("Could not read the registry hive.")
+                ? hive.OpenSubKey(string.Empty, read) ?? throw new UnauthorizedAccessException("No se pudo leer el subárbol del Registro.")
                 : null;
             var parent = (localRoot ?? hive).Handle;
             using var opened = root.SubKey.Length == 0 ? null : Open(parent, root.SubKey);

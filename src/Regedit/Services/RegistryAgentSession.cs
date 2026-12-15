@@ -93,7 +93,7 @@ internal sealed partial class RegistryAgentSession : IAsyncDisposable
             this._apiKey = ReadApiKey(byok);
             var start = provider.StartInfo(
                 launch.Executable, this._workingDirectory.FullName, launch.UseNpx, byok, this._apiKey, launch.Arguments);
-            this._process = Process.Start(start) ?? throw new InvalidOperationException($"Couldn't start {provider.Name}.");
+            this._process = Process.Start(start) ?? throw new InvalidOperationException($"No se pudo iniciar {provider.Name}.");
         }
         catch
         {

@@ -13,7 +13,7 @@ using Microsoft.Win32;
 namespace JPSoftworks.Regedit.ViewModels.Tools;
 
 internal sealed partial class RegistryUsageTab(RegistryService registry, RegistryLocation scope)
-    : WindowTab("Registry Usage", "\uEB05")
+    : WindowTab("Uso del Registro", "\uEB05")
 {
     internal enum ScanKind
     {
@@ -95,14 +95,14 @@ internal sealed partial class RegistryUsageTab(RegistryService registry, Registr
         Interlocked.Exchange(ref this._connection, null)?.Dispose();
     }
 
-    internal static string FormatCount(long count, string unit) => $"{count:N0} {unit}{(count == 1 ? string.Empty : "s")}";
+    internal static string FormatCount(long count, string singular, string plural) => $"{count:N0} {(count == 1 ? singular : plural)}";
 
     internal static string DescribePartialResults(long skippedBranches)
     {
         var incomplete = skippedBranches == 1
-            ? "One branch could not be fully scanned."
-            : $"{skippedBranches:N0} branches could not be fully scanned.";
-        return incomplete + " The totals include only scanned data.";
+            ? "No se pudo analizar completamente una rama."
+            : $"No se pudieron analizar completamente {skippedBranches:N0} ramas.";
+        return incomplete + " Los totales solo incluyen los datos analizados.";
     }
 
     private bool CanScan(ScanTarget? target)
@@ -158,8 +158,7 @@ internal sealed partial class RegistryUsageTab(RegistryService registry, Registr
             var report = await Task.Run(() => registry.MeasureUsage(location, token), token);
             token.ThrowIfCancellationRequested();
             var total = report.Total;
-            this.Summary = $"{FormatCount(total.KeyCount, "key")} · {FormatCount(total.ValueCount, "value")}"
-                           + $" · {FormatCount(total.ValueDataBytes, "byte")} of value data";
+            this.Summary = $"{FormatCount(total.KeyCount, "clave", "claves")} · {FormatCount(total.ValueCount, "valor", "valores")}" + $" · {FormatCount(total.ValueDataBytes, "byte", "bytes")} de datos de valores";
             this._subkeys = report.Subkeys;
             if (total.SkippedBranches > 0)
             {
@@ -168,16 +167,16 @@ internal sealed partial class RegistryUsageTab(RegistryService registry, Registr
 
             if (this._subkeys.Length == 0)
             {
-                this.EmptyMessage = total.SkippedBranches > 0 ? "No subkeys could be listed." : "This key has no subkeys.";
+                this.EmptyMessage = total.SkippedBranches > 0 ? "No se pudieron enumerar las subclaves." : "Esta clave no tiene subclaves.";
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            this.EmptyMessage = "Scan canceled.";
+            this.EmptyMessage = "Análisis cancelado.";
         }
         catch (Exception ex) when (ex is Win32Exception or IOException or UnauthorizedAccessException or SecurityException)
         {
-            this.EmptyMessage = $"Couldn’t scan this branch. {ex.Message}";
+            this.EmptyMessage = $"No se pudo analizar esta rama. {ex.Message}";
         }
         finally
         {

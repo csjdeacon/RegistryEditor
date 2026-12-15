@@ -26,10 +26,10 @@ internal sealed partial class JournalSurfaceViewModel : ObservableObject
     internal JournalOperationChoice[] OperationChoices { get; } =
     [
         new(null, "All operations"), new(JournalOperation.CreateKey, "Create key"),
-        new(JournalOperation.RenameKey, "Rename key"),
-        new(JournalOperation.DeleteKey, "Delete key"), new(JournalOperation.CopyKey, "Copy key"),
+        new(JournalOperation.RenameKey, "Cambiar nombre de clave"),
+        new(JournalOperation.DeleteKey, "Eliminar clave"), new(JournalOperation.CopyKey, "Copy key"),
         new(JournalOperation.CreateValue, "Create value"), new(JournalOperation.EditValue, "Edit value"),
-        new(JournalOperation.RenameValue, "Rename value"), new(JournalOperation.DeleteValue, "Delete value"),
+        new(JournalOperation.RenameValue, "Cambiar nombre de valor"), new(JournalOperation.DeleteValue, "Eliminar valor"),
         new(JournalOperation.Revert, "Revert"), new(JournalOperation.Activity, "Windows activity"),
         new(JournalOperation.Unknown, "Unknown")
     ];

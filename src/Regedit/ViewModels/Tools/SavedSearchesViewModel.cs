@@ -65,7 +65,7 @@ internal sealed partial class SavedSearchesViewModel : InvestigationViewModel
         }
         catch (Exception ex)
         {
-            this.Report("Could not remove saved searches", ex.Message, NoticeKind.Error);
+            this.Report("No se pudieron quitar las búsquedas guardadas", ex.Message, NoticeKind.Error);
         }
     }
 

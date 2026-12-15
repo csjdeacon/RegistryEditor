@@ -512,6 +512,7 @@ public sealed partial class MainWindow : Window
             ToolTab tool => (FrameworkElement)this.CreateTool(tool.Tool),
             PowerShellTab shell => this.CreatePowerShellView(shell),
             RegistryUsageTab usage => new RegistryUsagePage(this, usage),
+            ContextMenuEditorTab contextMenu => new ContextMenuEditorPage(this, contextMenu),
             InvestigationViewModel investigation => new InvestigationPage(
                 investigation, this.Dialogs, this.Notifications, this.Settings.ListRowPadding, this.ColumnLayouts),
             _ => throw new InvalidOperationException("Unknown tab type.")
@@ -538,6 +539,11 @@ public sealed partial class MainWindow : Window
         if (view is RegistryUsagePage usagePage)
         {
             usagePage.MenuButton.Click += this.ApplicationMenu_Click;
+        }
+
+        if (view is ContextMenuEditorPage contextMenuPage)
+        {
+            contextMenuPage.MenuButton.Click += this.ApplicationMenu_Click;
         }
 
         if (view is SettingsPage settingsPage)

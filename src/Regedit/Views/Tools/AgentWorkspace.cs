@@ -366,7 +366,7 @@ internal sealed class AgentWorkspace : IDisposable
                     return false;
                 }
 
-                chat.History.Status = "Couldn't apply the agent options. " + ex.Message;
+                chat.History.Status = "No se pudieron aplicar las opciones del agente. " + ex.Message;
                 return true;
             }
 
@@ -432,10 +432,10 @@ internal sealed class AgentWorkspace : IDisposable
             {
                 current.History.Status = ex is OperationCanceledException
                     ?
-                    $"Couldn't get a response from {current.ProviderInfo.Name} in time."
+                    $"No se pudo obtener una respuesta de {current.ProviderInfo.Name} a tiempo."
                     : !effort && ex is InvalidOperationException
                         ? $"Choose another model to continue. {ex.Message}"
-                        : "Couldn't change the agent option. " + ex.Message;
+                        : "No se pudo cambiar la opción del agente. " + ex.Message;
                 if (ex is not InvalidOperationException)
                 {
                     await CloseSessionAsync(current);
@@ -967,12 +967,12 @@ internal sealed class AgentWorkspace : IDisposable
 
         if (requireAll && failure is not null)
         {
-            throw new IOException("Could not save agent chats. " + failure.Message, failure);
+            throw new IOException("No se pudieron guardar los chats del agente. " + failure.Message, failure);
         }
 
         if (requireAll && retry)
         {
-            throw new IOException("Could not save agent chats while another Regedit instance is using them.");
+            throw new IOException("No se pudieron guardar los chats del agente mientras otra instancia de Regedit los está usando.");
         }
 
         if (failure is not null)

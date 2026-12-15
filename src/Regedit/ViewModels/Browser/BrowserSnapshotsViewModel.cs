@@ -56,7 +56,7 @@ internal sealed partial class BrowserSnapshotsViewModel(RegistryService registry
         return !this.CanCapture(location)
             ? Task.CompletedTask
             : this.RunAsync(
-                "Couldn't capture the snapshot", "Snapshot capture canceled", async token =>
+                "No se pudo capturar la instantánea", "Captura de instantánea cancelada", async token =>
                 {
                     using var connection = RemoteRegistryCredentials.Retain((string?[])[location!.Machine]);
                     if (this.SaveFileRequested is null || await this.SaveFileRequested() is not { } file)
@@ -81,7 +81,7 @@ internal sealed partial class BrowserSnapshotsViewModel(RegistryService registry
     private Task CompareFileAsync()
     {
         return this.RunAsync(
-            "Couldn't compare the snapshot", "Snapshot comparison canceled", async token =>
+            "No se pudo comparar la instantánea", "Comparación de instantáneas cancelada", async token =>
             {
                 if (this.OpenFileRequested is not null && await this.OpenFileRequested() is { } file)
                 {
@@ -97,7 +97,7 @@ internal sealed partial class BrowserSnapshotsViewModel(RegistryService registry
     private Task CompareLastAsync()
     {
         return this.LastSnapshot is { } before
-            ? this.RunAsync("Couldn't compare the snapshot", "Snapshot comparison canceled", token => this.CompareAsync(before, token))
+            ? this.RunAsync("No se pudo comparar la instantánea", "Comparación de instantáneas cancelada", token => this.CompareAsync(before, token))
             : Task.CompletedTask;
     }
 

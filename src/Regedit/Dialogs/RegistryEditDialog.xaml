@@ -24,7 +24,7 @@
             <Button
                 x:Name="ElevateButton"
                 AutomationProperties.AutomationId="EditOpenAsAdministrator"
-                Content="Open as administrator"
+                Content="Abrir como administrador"
                 Visibility="Collapsed" />
         </StackPanel>
     </StackPanel>

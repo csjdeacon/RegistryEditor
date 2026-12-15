@@ -38,6 +38,6 @@ public sealed record RegistryDifference(
 
     private static string Describe(RegistryValue? value, bool key)
     {
-        return value is not null ? value.DisplayData : key ? "Key exists" : "Absent";
+        return value is not null ? value.DisplayData : key ? "La clave existe" : "No existe";
     }
 }

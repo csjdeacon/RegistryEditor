@@ -1,90 +1,35 @@
-# In-app notifications
+# Notificaciones dentro de la aplicación
 
-Run a Debug or `RegeditUiTests=true` build with `--notification-prototype`. This opens only the
-sample window, before registry activation and protocol registration. No new projects
-or dependencies are needed.
+Ejecuta una compilación Debug o con `RegeditUiTests=true` y el modificador `--notification-prototype`. Esto abre solo la ventana de ejemplo, antes de la activación del Registro y del registro del protocolo. No se necesitan proyectos ni dependencias nuevos.
 
-The main window and each registry-file window own independent sessions. Routine
-operation feedback overlays the content in the bottom-right corner using Fluent 2,
-solid material and link actions. Main-window history is an optional command in the
-application menu. Success and information last six presented seconds or the Windows
-message-duration preference, whichever is longer. Warnings, errors, recovery actions
-and active operations remain until dismissed or replaced. Completed exports offer
-Open folder, which opens Explorer with the exported file selected. The action captures
-that output path and remains available until dismissed.
+La ventana principal y cada ventana de archivo del Registro poseen sesiones independientes. La información de las operaciones habituales se superpone al contenido en la esquina inferior derecha, con Fluent 2, material sólido y acciones de vínculo. El historial de la ventana principal es un comando opcional en el menú de la aplicación. Los mensajes de éxito e información permanecen seis segundos presentados o el valor que prefiera el usuario para la duración de los mensajes de Windows, el que sea mayor. Las advertencias, los errores, las acciones de recuperación y las operaciones activas permanecen hasta que se descartan o se reemplazan. Las exportaciones completadas ofrecen **Abrir carpeta**, que abre el Explorador con el archivo exportado seleccionado. La acción captura esa ruta de salida y sigue disponible hasta que se descarta.
 
-Exports and snapshots post progress when work starts after file selection. Progress
-uses a separate key for each page's export and snapshot, with its own title and Cancel
-command. Terminal results replace only their operation's progress. Completing without
-a result dismisses unfinished progress; changing a busy flag alone never modifies an older message.
-Investigation and file-preview statuses replace earlier notices from the same view.
-Browser refresh and navigation retain active operation and recovery-action notifications.
-Closing an investigation tab dismisses its active status; switching tabs or docking does not.
-Watch action errors replace the same view's previous error and clear when its error state clears.
+Las exportaciones y las instantáneas publican progreso cuando el trabajo comienza después de seleccionar un archivo. El progreso usa una clave distinta para la exportación y la instantánea de cada página, con su propio título y comando Cancelar. Los resultados de la terminal reemplazan solo el progreso de su operación. Completar sin resultado descarta el progreso inacabado; cambiar únicamente una marca de ocupación nunca modifica un mensaje anterior. Los estados de investigación y de vista previa de archivos reemplazan los avisos anteriores de la misma vista. La actualización y la navegación del navegador conservan las notificaciones de operaciones activas y de acciones de recuperación. Cerrar una pestaña de investigación descarta su estado activo; cambiar de pestaña o acoplar no lo hace. Los errores de las acciones de vigilancia reemplazan el error anterior de la misma vista y se borran cuando se aclara su estado de error.
 
-Field validation, settings/note persistence errors, journal-integrity warnings and
-dialog-local results stay with the content they describe. Those contextual InfoBars
-are separate from transient operation feedback.
+La validación de campos, los errores al guardar ajustes o notas, las advertencias de integridad del diario y los resultados locales de diálogos permanecen junto al contenido que describen. Esas InfoBars contextuales son independientes de la información efímera de las operaciones.
 
-## Boundaries
+## Límites
 
-- `src/Regedit.Core/Notifications`: portable contracts and session state, in the
-  `JPSoftworks.Notifications` namespace. BCL dependencies only. No registry, settings,
-  app singleton, UI, DI container, or logging dependencies belong here.
-- `WinUI`: the renderer, in `JPSoftworks.Notifications.WinUI`. It may reference the
-  portable contracts and WinUI/Windows APIs, but no Regedit services or models.
-- `Prototype`: isolated playground wiring and sample commands. Production app wiring
-  stays outside the portable renderer and core.
-- `tests/Regedit.Tests/Notifications`: deterministic core regressions, using the
-  existing test executable and project reference.
+- `src/Regedit.Core/Notifications`: contratos y estado de sesión portátiles, en el espacio de nombres `JPSoftworks.Notifications`. Solo dependencias de la BCL. No deben residir aquí dependencias del Registro, de ajustes, del singleton de la aplicación, de interfaz, de contenedores de DI ni de registro de eventos.
+- `WinUI`: el renderizador, en `JPSoftworks.Notifications.WinUI`. Puede hacer referencia a los contratos portátiles y a las API de WinUI/Windows, pero no a servicios ni modelos de Regedit.
+- `Prototype`: cableado aislado de pruebas y comandos de ejemplo. El cableado de la aplicación de producción permanece fuera del renderizador y del núcleo portátiles.
+- `tests/Regedit.Tests/Notifications`: regresiones deterministas del núcleo, usando el ejecutable y la referencia de proyecto existentes.
 
-The portable folders have no Regedit-specific dependencies. App wiring lives in the
-window/page classes; `Services/StatusNotifications.cs` maps existing notice kinds and
-applies the app lifetime policy. The launch switch and playground remain available
-for control development in Debug and UI-test builds. Normal Release builds exclude
-the entire `Prototype/` folder, including its code, XAML, and launch entry point.
-The portable folders can later move into a library without
-changing their namespaces or dependencies.
+Las carpetas portátiles no tienen dependencias específicas de Regedit. El cableado de la aplicación vive en las clases de ventana y página; `Services/StatusNotifications.cs` asigna los tipos de aviso existentes y aplica la directiva de ciclo de vida de la aplicación. El modificador de inicio y el entorno de pruebas siguen disponibles para desarrollar el control en compilaciones Debug y de pruebas de interfaz. Las compilaciones Release normales excluyen toda la carpeta `Prototype/`, incluido su código, XAML y punto de entrada de inicio. Las carpetas portátiles pueden trasladarse después a una biblioteca sin cambiar sus espacios de nombres ni sus dependencias.
 
-## Contract
+## Contrato
 
-Each window explicitly owns a `NotificationSession` and attaches a `NotificationHost`.
-The session implements `INotificationService`; callers receive a `NotificationHandle`.
-`Update` replaces the full content, actions and duration. A matching active key also
-replaces content. Dismissed handles cannot resurrect messages.
+Cada ventana posee explícitamente una `NotificationSession` y adjunta un `NotificationHost`. La sesión implementa `INotificationService`; quienes la llaman reciben un `NotificationHandle`. `Update` reemplaza todo el contenido, las acciones y la duración. Una clave activa coincidente también reemplaza el contenido. Los identificadores descartados no pueden resucitar mensajes.
 
-Progress is absent, indeterminate, or a finite fraction from zero to one. Progress
-never expires until it is replaced with terminal content. A null duration requires
-dismissal. Positive durations measure presented time only, with an optional minimum
-readable duration supplied by the platform. The sample respects Windows' message
-length preference. Hover, keyboard focus and inactive windows pause expiry.
+El progreso está ausente, es indeterminado o es una fracción finita entre cero y uno. El progreso nunca caduca hasta que se reemplaza por contenido terminal. Una duración nula exige descartar el mensaje. Las duraciones positivas miden solo el tiempo presentado, con una duración mínima legible opcional proporcionada por la plataforma. El ejemplo respeta la preferencia de duración de mensajes de Windows. Al pasar el cursor, al enfocar con el teclado y en ventanas inactivas se pausa la caducidad.
 
-The host shows up to two cards, then collapses three or more messages into a layered
-deck with one front card and a compact count/chevron toggle. Important messages take priority over
-routine messages; interaction holds the current cards in place. Overflow is also
-available through `NotificationHost.ShowHistory(anchor)`, including actions and dismiss
-controls. The consuming app owns that optional command; no persistent history button
-is added to the toast area. The playground exposes it in its toolbar. Open history
-updates content, action availability and active/closed state in place. Existing rows
-keep their positions while reading; new arrivals append until history is reopened.
-Both active and closed storage are bounded to 50 items. Under pressure the oldest timed message is
-archived first, then the oldest active message. Older closed entries are removed and
-counted visibly. Closed history strips action callbacks and remains in memory only.
+El host muestra hasta dos tarjetas y luego agrupa tres o más mensajes en una pila superpuesta con una tarjeta frontal y un conmutador compacto de recuento/flecha. Los mensajes importantes tienen prioridad sobre los habituales; la interacción mantiene las tarjetas actuales en su sitio. El desbordamiento también está disponible mediante `NotificationHost.ShowHistory(anchor)`, incluidas las acciones y los controles para descartar. La aplicación consumidora posee ese comando opcional; no se agrega un botón persistente de historial al área de notificaciones. El entorno de pruebas lo expone en su barra de herramientas. Abrir el historial actualiza el contenido, la disponibilidad de acciones y el estado activo/cerrado en el lugar. Las filas existentes conservan su posición durante la lectura; los mensajes nuevos se agregan hasta que se vuelve a abrir el historial. Tanto el almacenamiento activo como el cerrado están limitados a 50 elementos. Bajo presión, se archiva primero el mensaje temporizado más antiguo y después el mensaje activo más antiguo. Las entradas cerradas más antiguas se eliminan y se cuentan de forma visible. El historial cerrado elimina las devoluciones de llamada de acciones y solo permanece en memoria.
 
-`Notification.Actions` supplies one or more labelled callbacks. The session takes a
-read-only snapshot of the collection. At most one action can have `IsDefault = true`.
-That action is emphasized with a semibold link or accent button. Enter invokes it
-only when the toast itself has focus; Enter on an action invokes that action, and
-typing in the workspace never activates a toast. A default does not make the toast
-background clickable. The Default action sample has Open and Undo, with Undo marked
-as the default even though it is second.
+`Notification.Actions` proporciona una o más devoluciones de llamada etiquetadas. La sesión toma una instantánea de solo lectura de la colección. Como máximo una acción puede tener `IsDefault = true`. Esa acción se destaca con un vínculo seminegrita o un botón de acento. Intro la invoca solo cuando la propia notificación tiene el foco; Intro sobre una acción invoca esa acción, y escribir en el área de trabajo nunca activa una notificación. Ser la predeterminada no hace que el fondo de la notificación sea interactivo. El ejemplo de acción predeterminada tiene Abrir y Deshacer, y Deshacer está marcado como predeterminado aunque sea el segundo.
 
-Actions run once at a time per notification, receive the session cancellation token, and dismiss their
-original revision on success. A concurrent replacement survives old action completion.
-Failures retain an error message for retry and reach the host's `ActionFailed` event.
-Closing a card does not cancel its operation. Closing the session cancels its actions.
+Las acciones se ejecutan de una en una por notificación, reciben el token de cancelación de la sesión y descartan su revisión original cuando tienen éxito. Un reemplazo concurrente sobrevive a la finalización de la acción anterior. Los errores conservan un mensaje de error para reintentar y llegan al evento `ActionFailed` del host. Cerrar una tarjeta no cancela su operación. Cerrar la sesión cancela sus acciones.
 
-## Checks
+## Comprobaciones
 
 ```powershell
 dotnet run --project tests/Regedit.Tests -- --suite notifications
@@ -92,138 +37,63 @@ dotnet run --project tests/Regedit.Tests -- --suite notifications
 ./eng/Test-Sandbox.ps1 -Suite NativeNotifications
 ```
 
-The sample covers severity, keyed replacement, actions, action failure, progress and
-cancellation, a bounded message burst, a second independent window, typing, selection,
-and scrolling. There are no animation presets, sounds, desktop notifications or disk
-history. The focused UI suite covers layout, keyboard and icons. Manual Narrator and High
-Contrast checks remain part of release validation.
+El ejemplo cubre severidad, reemplazo por clave, acciones, error de acción, progreso y cancelación, una ráfaga limitada de mensajes, una segunda ventana independiente, escritura, selección y desplazamiento. No hay animaciones predefinidas, sonidos, notificaciones de escritorio ni historial en disco. La suite de interfaz enfocada cubre diseño, teclado e iconos. Las comprobaciones manuales con Narrador y Alto contraste siguen formando parte de la validación de versión.
 
-## Appearance playground
+## Entorno de pruebas de apariencia
 
-The sample offers Fluent 2, Accent rail, Compact, Minimal, and the original Native InfoBar
-presentation. Style, material, link/button actions, icon/link dismissal, and light/dark
-theme can be compared independently. Preview shows the same sample content after a
-style change. These selections live entirely in the Prototype folder.
+El ejemplo ofrece Fluent 2, riel de acento, Compacto, Mínimo y la presentación original de InfoBar nativa. El estilo, el material, las acciones de vínculo/botón, el descarte mediante icono/vínculo y el tema claro/oscuro pueden compararse de forma independiente. La vista previa muestra el mismo contenido de ejemplo tras un cambio de estilo. Estas selecciones viven enteramente en la carpeta Prototype.
 
-Neutral is a severity, not a visual style. It deliberately has no severity icon or
-accent rail. Information uses a neutral gray icon; success, warning and error use
-semantic theme brushes. Informational icons and indeterminate spinners never use the
-user's accent color, which might otherwise suggest success, caution or error.
+Neutral es una severidad, no un estilo visual. Deliberadamente no tiene icono de severidad ni riel de acento. Información usa un icono gris neutro; éxito, advertencia y error usan pinceles semánticos del tema. Los iconos informativos y los indicadores indeterminados nunca usan el color de acento del usuario, que podría sugerir éxito, precaución o error.
 
-Minimal keeps the icon or busy indicator, truncated title, actions and dismissal in
-one row. It omits the message and detail/progress rows; full content remains in Recent
-messages and the accessibility announcement. It works with links or buttons and is
-useful for centered positions. The other styles retain their full message layout.
+Mínimo conserva el icono o el indicador de ocupación, el título truncado, las acciones y el descarte en una sola fila. Omite las filas de mensaje, detalle y progreso; el contenido completo sigue disponible en Mensajes recientes y en el anuncio de accesibilidad. Funciona con vínculos o botones y resulta útil en posiciones centradas. Los demás estilos conservan su diseño completo de mensaje.
 
-## Host region and position
+## Región y posición del host
 
-`NotificationHost` is an overlay control. Place it last in a bounded Grid cell over
-the content where notifications should appear, and attach the window's session.
-Its `Position` dependency property supports BottomRight (the default), BottomCenter,
-BottomLeft, TopRight, TopCenter and TopLeft. Coordinates are relative to the host's
-own bounds. Normal width, height, margin and Grid row/column placement limit the area;
-the host reports no desired size so notifications do not resize the underlying page.
+`NotificationHost` es un control de superposición. Colócalo al final de una celda de cuadrícula limitada sobre el contenido donde deban aparecer las notificaciones, y adjunta la sesión de la ventana. Su propiedad de dependencia `Position` admite BottomRight (el valor predeterminado), BottomCenter, BottomLeft, TopRight, TopCenter y TopLeft. Las coordenadas son relativas a los propios límites del host. El ancho, la altura, el margen y la ubicación en filas/columnas de Grid normales limitan el área; el host no informa de tamaño deseado, de modo que las notificaciones no redimensionan la página subyacente.
 
-Cards, backplates and expanded stacks are clipped to that region. Overflow scrolls
-inside the available height, including a long individual toast. Fully hidden cards
-do not consume their visible lifetime. Top stacks expand down and bottom stacks
-expand up; their front message and stack toggle remain at the anchor. Backplate fan
-direction follows the edge. Native Recent-message flyouts are standard popups and
-can extend outside the host region.
+Las tarjetas, los fondos y las pilas expandidas se recortan a esa región. El desbordamiento se desplaza dentro de la altura disponible, incluso para una notificación individual larga. Las tarjetas totalmente ocultas no consumen su tiempo de visibilidad. Las pilas superiores se expanden hacia abajo y las inferiores hacia arriba; su mensaje frontal y el conmutador de pila permanecen en el ancla. La dirección del abanico de fondos sigue el borde. Los menús emergentes de Mensajes recientes nativos son ventanas emergentes estándar y pueden extenderse fuera de la región del host.
 
-The playground's Position selector exercises all six anchors. Area can constrain the
-same host to the workspace's right pane without creating another project or session.
+El selector de posición del entorno de pruebas ejerce los seis anclajes. El área puede restringir el mismo host al panel derecho del área de trabajo sin crear otro proyecto ni sesión.
 
-`Notification.IconKey` optionally selects a per-instance custom icon independently
-of severity. The WinUI host's `IconFactory` maps application-defined keys to fresh
-`IconSource` objects, such as `SymbolIconSource` or `FontIconSource`. It runs on the
-UI thread, including when the theme changes; returned sources belong to the renderer.
-Null or unresolved keys restore
-the severity default, including no icon for neutral notifications. The portable
-contract and history retain only the key, never UI objects or icon factories.
+`Notification.IconKey` selecciona opcionalmente un icono personalizado por instancia, independientemente de la severidad. El `IconFactory` del host de WinUI asigna claves definidas por la aplicación a objetos `IconSource` nuevos, como `SymbolIconSource` o `FontIconSource`. Se ejecuta en el subproceso de interfaz, también cuando cambia el tema; las fuentes devueltas pertenecen al renderizador. Las claves nulas o no resueltas restauran el valor predeterminado de la severidad, incluida la ausencia de icono en las notificaciones neutras. El contrato portátil y el historial conservan solo la clave, nunca objetos de interfaz ni fábricas de iconos.
 
-Sources without an explicit foreground receive the theme's neutral gray text brush.
-This tint follows light, dark and High Contrast themes in both custom and Native
-InfoBar presentations. Severity, priority, lifetime and severity-colored rails stay
-independent of the custom icon. Indeterminate progress keeps its existing busy
-indicator in the custom card styles.
+Las fuentes sin primer plano explícito reciben el pincel de texto gris neutro del tema. Este tinte sigue los temas claro, oscuro y de alto contraste, tanto en presentaciones personalizadas como en InfoBar nativa. La severidad, la prioridad, la duración y los rieles coloreados según severidad siguen siendo independientes del icono personalizado. El progreso indeterminado conserva su indicador de ocupación existente en los estilos de tarjeta personalizados.
 
-The playground's Save icon button shows a neutral notification using `Symbol.Save`.
-Its action switches to a font glyph, hides the icon, and restores the save symbol on
-the same notification. This also exercises changing and clearing a live icon source.
+El botón Guardar del entorno de pruebas muestra una notificación neutra con `Symbol.Save`. Su acción cambia a un glifo de fuente, oculta el icono y restaura el símbolo de guardar en la misma notificación. Esto también ejerce el cambio y la eliminación de una fuente de icono activa.
 
-`Notification.DismissLabel` provides a per-instance text dismissal such as "Not now"
-or "Got it", overriding the host's default dismiss presentation. It only dismisses
-that notification and does not invoke its primary action or run a callback. Other
-notifications keep their own labels and the host defaults.
+`Notification.DismissLabel` proporciona un texto de descarte por instancia, como «Ahora no» o «Entendido», que invalida la presentación predeterminada del host. Solo descarta esa notificación y no invoca su acción principal ni ejecuta una devolución de llamada. Otras notificaciones conservan sus propias etiquetas y los valores predeterminados del host.
 
-Middle-clicking anywhere on a notification card dismisses that card, including over
-its actions or dismissal controls. This applies to all templates, does not invoke an
-action, and does not cancel a running operation.
+Hacer clic con el botón central en cualquier parte de una tarjeta de notificación descarta esa tarjeta, incluso sobre sus acciones o controles de descarte. Esto se aplica a todas las plantillas, no invoca una acción y no cancela una operación en curso.
 
-Acrylic uses the platform `AcrylicInAppFillColorDefaultBrush`, including Windows'
-solid fallback for disabled transparency or High Contrast. This blurs app content
-behind the card. It does not change the window's desktop backdrop.
+Acrílico usa `AcrylicInAppFillColorDefaultBrush` de la plataforma, incluida la reserva sólida de Windows cuando la transparencia está desactivada o en alto contraste. Esto desenfoca el contenido de la aplicación detrás de la tarjeta. No cambia el fondo de escritorio de la ventana.
 
-References: [Fluent 2 toast](https://fluent2.microsoft.design/components/web/react/core/toast/usage)
-and [WinUI in-app acrylic](https://learn.microsoft.com/en-us/windows/apps/develop/ui/in-app-acrylic).
+Referencias: [toast de Fluent 2](https://fluent2.microsoft.design/components/web/react/core/toast/usage) y [acrílico dentro de la aplicación en WinUI](https://learn.microsoft.com/en-us/windows/apps/develop/ui/in-app-acrylic).
 
-## Collapsed stacks
+## Pilas contraídas
 
-Three or more active notifications collapse automatically. Two decorative backplates
-indicate the queue; only the front notification is presented and consumes visible
-lifetime. A compact count/chevron expands the active cards in a bounded scrolling
-area, without moving the workspace. Toggling it again returns to the front card. Keyboard and pointer users
-use the same toggle. Clicking a backplate also expands immediately. Hovering over
-the backplates for one second expands without moving keyboard focus; leaving early
-cancels the dwell. Pointer exit never collapses an expanded stack.
+Tres o más notificaciones activas se contraen automáticamente. Dos fondos decorativos indican la cola; solo se presenta la notificación frontal y consume el tiempo de visibilidad. Un conmutador compacto de recuento/flecha expande las tarjetas activas en un área de desplazamiento limitada, sin mover el área de trabajo. Volver a accionarlo regresa a la tarjeta frontal. Los usuarios de teclado y de puntero usan el mismo conmutador. Hacer clic en un fondo también expande de inmediato. Pasar el cursor por los fondos durante un segundo expande sin mover el foco de teclado; salir antes cancela la espera. Salir con el puntero nunca contrae una pila expandida.
 
-Hovering fans the two backplates outward with a short eased transition. The front
-card and its controls stay fixed throughout the preview. Leaving the
-deck folds the preview back. Hovering the deck pauses expiry and holds the front
-message in place. The hover preview remains visible when Windows animations are
-off, switching poses immediately. Changes to the Windows setting apply while the
-window is open. Backplate click and dwell expansion remain available with animations
-disabled. The front card only previews the fan-out when hovered; it never triggers
-dwell expansion.
+Al pasar el cursor, los dos fondos se abren hacia afuera con una transición breve y suavizada. La tarjeta frontal y sus controles permanecen fijos durante toda la vista previa. Al salir de la pila, la vista previa se pliega. Pasar el cursor por la pila pausa la caducidad y mantiene el mensaje frontal en su lugar. La vista previa sigue visible cuando las animaciones de Windows están desactivadas, cambiando de pose de inmediato. Los cambios en la configuración de Windows se aplican con la ventana abierta. El clic en el fondo y la expansión por espera siguen disponibles con las animaciones desactivadas. La tarjeta frontal solo previsualiza la apertura cuando se pasa el cursor por ella; nunca inicia la expansión por espera.
 
-Expiry is paused while reviewing the expanded stack. The review viewport keeps its
-height so new arrivals append without moving existing cards or resetting the reader's
-scroll position. Dismissing down to two messages automatically returns to the ordinary
-layout. Expanded cards retain
-their actions and instance-specific dismiss labels. Native and custom presentations
-share host-controlled announcements so expansion does not announce the entire queue.
+La caducidad se pausa mientras se revisa la pila expandida. El área de revisión conserva su altura para que los mensajes nuevos se agreguen sin mover las tarjetas existentes ni reiniciar la posición de desplazamiento del lector. Descartar hasta dos mensajes vuelve automáticamente al diseño ordinario. Las tarjetas expandidas conservan sus acciones y sus etiquetas de descarte por instancia. Las presentaciones nativas y personalizadas comparten anuncios controlados por el host, de modo que la expansión no anuncie toda la cola.
 
-The current bounded prototype realizes at most 50 expanded cards. Virtualization is
-appropriate if the session capacity grows. Stack styling follows the selected theme,
-material and card corners; backplates carry no status color or interactive content.
+El prototipo limitado actual realiza como máximo 50 tarjetas expandidas. La virtualización resulta apropiada si crece la capacidad de la sesión. El estilo de la pila sigue el tema, el material y los bordes de tarjeta seleccionados; los fondos no llevan color de estado ni contenido interactivo.
 
+## Plantillas y temas de la aplicación
 
-## Templates and application themes
+Los controles portátiles y el tema predeterminado son independientes:
 
-The portable controls and default theme are separate:
+- `WinUI/NotificationCard.cs` expone los datos, las acciones y el descarte de la notificación.
+- `WinUI/NotificationHost.cs` posee la presentación, la ubicación y el ciclo de vida de la pila.
+- `WinUI/Themes/` contiene todas las plantillas, pinceles, glifos y estilos predefinidos incluidos, así como el adaptador para la presentación opcional de InfoBar nativa.
+- El `Themes/Generic.xaml` de la aplicación combina `NotificationControls.xaml` como tema predeterminado. Los controles nunca cargan un diccionario ni buscan un nombre de plantilla predefinida.
+- `Prototype/` selecciona los estilos incluidos para el entorno de pruebas. Su enumeración y su registro de apariencia son configuración de la aplicación, fuera de los controles portátiles.
 
-- `WinUI/NotificationCard.cs` exposes notification data, actions and dismissal.
-- `WinUI/NotificationHost.cs` owns presentation, placement and the stack lifecycle.
-- `WinUI/Themes/` contains every bundled template, brush, glyph and preset style,
-  including the adapter for the optional native InfoBar presentation.
-- The app's `Themes/Generic.xaml` merges `NotificationControls.xaml` as its default
-  theme. The controls themselves never load a dictionary or look up a preset name.
-- `Prototype/` selects the bundled styles for the playground. Its appearance enum
-  and record are application configuration, outside the portable controls.
+Ambos controles derivan de `Control` y admiten estilos implícitos normales, estilos explícitos y definiciones de `ControlTemplate` de reemplazo. `NotificationHost.CardStyle` es opcional. Cuando es nulo, las tarjetas generadas usan el estilo implícito de la aplicación; el host no asigna un estilo local predeterminado. Borrar un `CardStyle` explícito vuelve a la búsqueda normal de estilos.
 
-Both controls derive from `Control` and support ordinary implicit styles, explicit
-styles and replacement `ControlTemplate` definitions. `NotificationHost.CardStyle`
-is optional. When it is null, generated cards use the application's implicit style;
-the host does not assign a local default style. Clearing an explicit `CardStyle`
-returns to normal style lookup.
+El prefijo `PART_` identifica los elementos que el control localiza por nombre. Conserva los nombres y los tipos documentados a continuación para los comportamientos que admita tu plantilla de reemplazo. Los nombres de elementos decorativos y de estados visuales no necesitan este prefijo.
 
-The `PART_` prefix identifies elements the control finds by name. Preserve the
-names and types documented below for the behaviors your replacement template
-supports. Decorative element names and visual-state names do not need this prefix.
-
-For example, an app can declare this implicit card style in its page or application
-resources, without changing the host or the notification requests:
+Por ejemplo, una aplicación puede declarar este estilo implícito de tarjeta en los recursos de su página o de su aplicación, sin cambiar el host ni las solicitudes de notificación:
 
 ```xml
 <Style TargetType="notifications:NotificationCard">
@@ -246,101 +116,40 @@ resources, without changing the host or the notification requests:
 </Style>
 ```
 
-The template can bind to projected data such as `Title`, `Message`, `Severity`,
-`IconSource`, `DismissLabel`, `ProgressLabel`, `ProgressValue` and content visibility
-properties. Optional parts receive stable action buttons (`PART_ActionsPresenter`), a
-custom icon (`PART_CustomIcon`), dismissal (`PART_CloseButton` and
-`PART_DismissAction`), a shadow (`PART_Surface`), or native InfoBar closure
-(`PART_NativeNotice`). Text and progress controls are ordinary bindings; the component
-does not depend on their names or layout. The `Materials` and `Severities` visual-state
-groups are optional theme contracts. Action panel, link, button and emphasized-action
-styles are properties on the card. Default-action keyboard handling and announcements
-remain in the control.
+La plantilla puede enlazarse a datos proyectados como `Title`, `Message`, `Severity`, `IconSource`, `DismissLabel`, `ProgressLabel`, `ProgressValue` y propiedades de visibilidad del contenido. Las partes opcionales reciben botones de acción estables (`PART_ActionsPresenter`), un icono personalizado (`PART_CustomIcon`), descarte (`PART_CloseButton` y `PART_DismissAction`), una sombra (`PART_Surface`) o el cierre de InfoBar nativa (`PART_NativeNotice`). Los controles de texto y progreso son enlaces normales; el componente no depende de sus nombres ni de su disposición. Los grupos de estados visuales `Materials` y `Severities` son contratos de tema opcionales. Los estilos del panel de acciones, del vínculo, del botón y de la acción destacada son propiedades de la tarjeta. La gestión de teclado de la acción predeterminada y los anuncios permanecen en el control.
 
-Merge `Notifications/WinUI/Themes/NotificationControls.xaml` explicitly when using
-named styles. `DefaultNotificationCardStyle` supplies the default presentation;
-`NotificationCardFluent2Style`, `NotificationCardAccentRailStyle`,
-`NotificationCardCompactStyle`, `NotificationCardMinimalStyle` and
-`NotificationCardNativeStyle` supply the bundled choices. Corresponding
-`NotificationHost*Style` resources select matching card styles, spacing and corners.
-An app can base its styles on any of these, or provide a complete replacement.
+Combina explícitamente `Notifications/WinUI/Themes/NotificationControls.xaml` cuando uses estilos con nombre. `DefaultNotificationCardStyle` proporciona la presentación predeterminada; `NotificationCardFluent2Style`, `NotificationCardAccentRailStyle`, `NotificationCardCompactStyle`, `NotificationCardMinimalStyle` y `NotificationCardNativeStyle` proporcionan las opciones incluidas. Los recursos `NotificationHost*Style` correspondientes seleccionan estilos de tarjeta, espaciado y bordes congruentes. Una aplicación puede basar sus estilos en cualquiera de ellos o proporcionar un reemplazo completo.
 
-`Material`, `ActionPresentation` and `DismissPresentation` are card styling
-properties. The host's separate `Material` property controls its backplates. There
-is no preset-selection policy in either component. The playground applies these
-properties through styles to preserve its existing controls and examples.
+`Material`, `ActionPresentation` y `DismissPresentation` son propiedades de estilo de la tarjeta. La propiedad `Material` independiente del host controla sus fondos. Ninguno de los dos componentes aplica una directiva de selección de plantillas predefinidas. El entorno de pruebas aplica estas propiedades mediante estilos para conservar sus controles y ejemplos existentes.
 
-`NotificationResources.xaml` defines semantic brushes, glyphs, padding, corner radii,
-spacing, card width and action styles. Brush defaults redirect to platform resources
-in explicit Light, Dark and HighContrast dictionaries. App, page or host resource
-overrides update existing controls. Neutral and custom icons use gray rather than
-the user accent; contrast themes use system foreground/background pairs and a solid
-acrylic fallback. Default glyphs are theme resources, so they can also be replaced.
+`NotificationResources.xaml` define pinceles semánticos, glifos, rellenos, radios de borde, espaciado, ancho de tarjeta y estilos de acción. Los valores predeterminados de pinceles redirigen a recursos de la plataforma en diccionarios explícitos Light, Dark y HighContrast. Las invalidaciones en la aplicación, la página o el host actualizan los controles existentes. Los iconos neutros y personalizados usan gris en lugar del color de acento del usuario; los temas de contraste usan pares de primer plano/fondo del sistema y una reserva acrílica sólida. Los glifos predeterminados son recursos de tema, así que también pueden reemplazarse.
 
-The default host fades only scroll edges with hidden content, revealing the page
-behind the stack. The mask gradient belongs to the template; the optional paired
-parts `PART_ScrollSurface` (`Grid`) and `PART_ScrollFadeMask` (`FrameworkElement`)
-enable composition masking of `PART_CardsViewport`. Place the viewport and mask as
-children of that surface, with matching bounds. Omitting these parts leaves normal
-scrolling. The `ScrollTopClear`/`ScrollTopOverflow` and
-`ScrollBottomClear`/`ScrollBottomOverflow` states select the mask edges.
-`NotificationOverflowFadeColor` is transparent in Light/Dark and opaque in HighContrast.
-Template replacement and disposal restore source visuals and release the mask.
+El host predeterminado desvanece solo los bordes de desplazamiento con contenido oculto, revelando la página detrás de la pila. El degradado de máscara pertenece a la plantilla; las partes emparejadas opcionales `PART_ScrollSurface` (`Grid`) y `PART_ScrollFadeMask` (`FrameworkElement`) permiten la composición de la máscara de `PART_CardsViewport`. Coloca el área de visualización y la máscara como elementos hijos de esa superficie, con límites coincidentes. Omitir estas partes deja el desplazamiento normal. Los estados `ScrollTopClear`/`ScrollTopOverflow` y `ScrollBottomClear`/`ScrollBottomOverflow` seleccionan los bordes de la máscara. `NotificationOverflowFadeColor` es transparente en Light/Dark y opaco en HighContrast. El reemplazo y la eliminación de la plantilla restauran los objetos visuales de origen y liberan la máscara.
 
-Host templates require `PART_HostStack`, `PART_StackDeck`, and `PART_Footer` (`Grid`),
-`PART_CardsPanel` (`StackPanel`), `PART_CardsViewport` (`ScrollViewer`), and
-`PART_StackToggle` (`ToggleButton`). `ActiveCount`, `CountText`, and `IsExpanded` expose
-state for custom chrome. `PART_HostClip` (`RectangleGeometry`) optionally clips the
-region. `PART_BackplateDirection` (`ScaleTransform`), `PART_PeekNear` and `PART_PeekFar`
-(`Border`), and `PART_PeekExpand` (`Button`) provide optional backplates and hover
-expansion. Preserve their named parts and state groups from the default theme when
-retaining those interactions. Missing required parts suspend presentation and
-visible-time expiry until a usable template is applied. Sessions, card identity and
-expansion state survive template replacement.
+Las plantillas del host requieren `PART_HostStack`, `PART_StackDeck` y `PART_Footer` (`Grid`), `PART_CardsPanel` (`StackPanel`), `PART_CardsViewport` (`ScrollViewer`) y `PART_StackToggle` (`ToggleButton`). `ActiveCount`, `CountText` e `IsExpanded` exponen el estado para un marco personalizado. `PART_HostClip` (`RectangleGeometry`) recorta opcionalmente la región. `PART_BackplateDirection` (`ScaleTransform`), `PART_PeekNear` y `PART_PeekFar` (`Border`) y `PART_PeekExpand` (`Button`) proporcionan fondos opcionales y expansión al pasar el cursor. Conserva sus partes con nombre y sus grupos de estados del tema predeterminado si mantienes esas interacciones. La ausencia de las partes requeridas suspende la presentación y la caducidad por tiempo de visibilidad hasta que se aplique una plantilla usable. Las sesiones, la identidad de las tarjetas y el estado de expansión sobreviven al reemplazo de la plantilla.
 
-History is also theme-owned. `HistoryTemplate` supplies a root with a `PART_HistoryList`
-(`ListView`), plus optional `PART_HistoryDismissAll` (`ButtonBase`) and
-`PART_HistoryOmitted` (`TextBlock`) parts. `HistoryItemTemplate` supplies
-`PART_HistoryTitle` and `PART_HistoryMessage` (`TextBlock`), `PART_HistoryDismiss`
-(`ButtonBase`), and `PART_HistoryActions` (`Panel`). An app can replace both templates,
-including their layouts and implicit button styles. Existing rows and action buttons
-remain stable during live updates. The bundled templates are
-`DefaultNotificationHistoryTemplate` and `DefaultNotificationHistoryItemTemplate`.
-`ShadowDepth` is likewise a card style property rather than a fixed visual value in the
-component.
+El historial también pertenece al tema. `HistoryTemplate` proporciona una raíz con `PART_HistoryList` (`ListView`), además de las partes opcionales `PART_HistoryDismissAll` (`ButtonBase`) y `PART_HistoryOmitted` (`TextBlock`). `HistoryItemTemplate` proporciona `PART_HistoryTitle` y `PART_HistoryMessage` (`TextBlock`), `PART_HistoryDismiss` (`ButtonBase`) y `PART_HistoryActions` (`Panel`). Una aplicación puede reemplazar ambas plantillas, incluidos sus diseños y sus estilos implícitos de botón. Las filas y los botones de acción existentes permanecen estables durante las actualizaciones en vivo. Las plantillas incluidas son `DefaultNotificationHistoryTemplate` y `DefaultNotificationHistoryItemTemplate`. `ShadowDepth` es asimismo una propiedad de estilo de tarjeta, no un valor visual fijo en el componente.
 
-## Localization and event threading
+## Localización y subprocesos de eventos
 
-`NotificationHost.Strings` accepts a `ResourceDictionary` containing notification-owned
-UI text and automation labels. It is forwarded to generated cards. Standalone card styles
-can set `NotificationCard.Strings`; an explicit host dictionary takes precedence.
-Missing or non-string values use English defaults. Neutral notifications have no severity
-prefix by default. Severity display text is separate from enum names.
+`NotificationHost.Strings` acepta un `ResourceDictionary` que contiene los textos de interfaz y las etiquetas de automatización propios de las notificaciones. Se reenvía a las tarjetas generadas. Los estilos de tarjeta independientes pueden establecer `NotificationCard.Strings`; un diccionario explícito del host tiene prioridad. Los valores ausentes o que no sean cadenas usan los valores predeterminados en inglés. Las notificaciones neutras no tienen prefijo de severidad por defecto. El texto de visualización de la severidad es distinto de los nombres de la enumeración.
 
-For example, declare this dictionary in page or application resources and assign it through
-a host style, or directly with `Strings="{StaticResource NotificationTranslations}"`:
+Por ejemplo, declara este diccionario en los recursos de la página o de la aplicación y asígnalo mediante un estilo del host, o directamente con `Strings="{StaticResource NotificationTranslations}"`:
 
 ```xml
 <ResourceDictionary x:Key="NotificationTranslations">
-    <x:String x:Key="Dismiss">Schließen</x:String>
-    <x:String x:Key="SeverityWarning">Warnung</x:String>
-    <x:String x:Key="ExpandStackFormat">Alle {0} Nachrichten anzeigen</x:String>
+    <x:String x:Key="Dismiss">Cerrar</x:String>
+    <x:String x:Key="SeverityWarning">Advertencia</x:String>
+    <x:String x:Key="ExpandStackFormat">Mostrar las {0} notificaciones</x:String>
 </ResourceDictionary>
 ```
 
-An app can populate the dictionary from its own `.resw` files or localization service.
-Assign a new dictionary on the UI thread to switch languages and refresh existing cards
-and open history. Mutating an assigned dictionary does not itself trigger a refresh.
-Instance-specific dismiss labels and application-supplied notification/action text retain
-their own translations. Native WinUI controls retain the platform's localization.
-History templates receive the host as their data context; `DismissText` and
-`DismissAllText` expose localized labels to compiled bindings. The default history dictionary has
-a small theme-owned code-behind class to support these bindings.
+Una aplicación puede rellenar el diccionario desde sus propios archivos `.resw` o desde su servicio de localización. Asigna un diccionario nuevo en el subproceso de interfaz para cambiar de idioma y actualizar las tarjetas existentes y el historial abierto. Mutar un diccionario ya asignado no provoca por sí solo una actualización. Las etiquetas de descarte por instancia y los textos de notificación/acción aportados por la aplicación conservan sus propias traducciones. Los controles nativos de WinUI conservan la localización de la plataforma. Las plantillas del historial reciben el host como contexto de datos; `DismissText` y `DismissAllText` exponen etiquetas localizadas a los enlaces compilados. El diccionario predeterminado del historial tiene una pequeña clase de código subyacente propiedad del tema para admitir estos enlaces.
 
-The supported keys and English defaults are:
+Las claves admitidas y sus valores predeterminados en inglés son:
 
-| Key | Default |
-|---|---|
+| Clave | Valor predeterminado |
+| --- | --- |
 | `Dismiss` | `Dismiss` |
 | `DismissNotification` | `Dismiss notification` |
 | `DefaultAction` | `Default action` |
@@ -360,31 +169,19 @@ The supported keys and English defaults are:
 | `NotificationNameFormat` | `{0}: {1}` |
 | `ProgressFormat` | `{0:P0} complete` |
 | `ProgressWithMessageFormat` | `{0} · {1:P0} complete` |
-| `SeverityNeutral` | Empty (no severity prefix) |
+| `SeverityNeutral` | Vacío (sin prefijo de severidad) |
 | `SeverityInformation` | `Information` |
 | `SeveritySuccess` | `Success` |
 | `SeverityWarning` | `Warning` |
 | `SeverityError` | `Error` |
 
-`NotificationNameFormat` receives severity text and title. `HistoryItemFormat` receives
-active/closed text and the formatted notification name. Count formats receive the count.
-`ProgressFormat` receives the fraction; `ProgressWithMessageFormat` receives the message
-and fraction. Formats use `CultureInfo.CurrentCulture`, so translations may reorder arguments.
-Malformed translated formats fall back to the built-in English format for that key.
+`NotificationNameFormat` recibe el texto de severidad y el título. `HistoryItemFormat` recibe el texto activo/cerrado y el nombre de la notificación formateado. Los formatos de recuento reciben el recuento. `ProgressFormat` recibe la fracción; `ProgressWithMessageFormat` recibe el mensaje y la fracción. Los formatos usan `CultureInfo.CurrentCulture`, de modo que las traducciones pueden reordenar los argumentos. Los formatos traducidos mal formados vuelven al formato inglés integrado de esa clave.
 
-`NotificationSession.Changed` is synchronous on the thread performing each change, outside
-the session lock. Action completion may raise it on a background thread, and concurrent
-publishers may raise it concurrently. The WinUI host marshals these notifications through
-its dispatcher; other subscribers must marshal before touching UI. Action callbacks begin
-on their invocation thread and control their own asynchronous work. The WinUI card's input
-events originate on the UI thread; `ActionFailed` follows the awaiting caller's continuation
-context. Closing a toast, replacement, and eviction do not cancel a running action. Only
-session disposal cancels the supplied session token.
+`NotificationSession.Changed` es sincrónico en el subproceso que realiza cada cambio, fuera del bloqueo de la sesión. La finalización de una acción puede elevarlo en un subproceso en segundo plano, y varios publicadores pueden elevarlo simultáneamente. El host de WinUI canaliza estas notificaciones a través de su distribuidor; los demás suscriptores deben hacer lo propio antes de tocar la interfaz. Las devoluciones de llamada de acciones comienzan en su subproceso de invocación y controlan su propio trabajo asíncrono. Los eventos de entrada de la tarjeta de WinUI se originan en el subproceso de interfaz; `ActionFailed` sigue el contexto de continuación de quien espera. Cerrar una notificación, reemplazarla y expulsarla no cancelan una acción en curso. Solo eliminar la sesión cancela el token de sesión proporcionado.
 
-## Sandbox UI checks
+## Comprobaciones de interfaz en Sandbox
 
-Notification UI tests run through the existing Sandbox harness, with a disposable
-standard account and application profile:
+Las pruebas de interfaz de notificaciones se ejecutan mediante el entorno Sandbox existente, con una cuenta estándar y un perfil de aplicación desechables:
 
 ```powershell
 ./eng/Test-Sandbox.ps1 -Suite Notifications
@@ -392,9 +189,4 @@ standard account and application profile:
 ./eng/Test-Sandbox.ps1 -Suite Notifications -TestFilter Templates
 ```
 
-The suites check implicit application styles, explicit card styles, theme overrides,
-template replacement, keyed updates, action/dismissal handlers, keyboard behavior,
-placement, icons, material choices, stacking and live history. The Native AOT suite
-also rejects a process that loads CoreCLR. Manual Narrator and High Contrast checks
-remain part of release validation. Builds run on the host; launches and input run
-inside Sandbox.
+Las suites comprueban los estilos implícitos de la aplicación, los estilos explícitos de tarjeta, las invalidaciones de tema, el reemplazo de plantillas, las actualizaciones por clave, los controladores de acción y descarte, el comportamiento del teclado, la ubicación, los iconos, las opciones de material, la agrupación en pila y el historial en vivo. La suite Native AOT rechaza también un proceso que cargue CoreCLR. Las comprobaciones manuales con Narrador y Alto contraste siguen formando parte de la validación de versión. Las compilaciones se ejecutan en el host; el inicio y la entrada se ejecutan dentro de Sandbox.

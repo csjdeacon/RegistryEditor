@@ -14,7 +14,7 @@ public sealed partial class AppDialog : ContentDialog
         string title,
         object content,
         string primary = "",
-        string close = "Cancel",
+        string close = "Cancelar",
         ContentDialogButton defaultButton = ContentDialogButton.Primary)
     {
         this.InitializeComponent();

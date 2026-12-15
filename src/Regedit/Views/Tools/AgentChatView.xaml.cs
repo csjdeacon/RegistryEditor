@@ -90,7 +90,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         if (this._workspace.HasLoadErrors)
         {
             StatusNotifications.Show(
-                window.Notifications, "Could not restore some agent chats",
+                window.Notifications, "No se pudieron restaurar algunos chats del agente",
                 "Your Registry Editor profile still contains the saved chat files.", NoticeKind.Warning, key: "agent-chats");
         }
     }
@@ -558,7 +558,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         var skipped = chats.Length - deleted;
         var title = deleted == 0 ? "No chats deleted" : $"Deleted {ChatCount(deleted)}";
         StatusNotifications.Show(
-            this._window.Notifications, title, skipped == 0 ? string.Empty : $"Could not delete {ChatCount(skipped)}.",
+            this._window.Notifications, title, skipped == 0 ? string.Empty : $"No se pudieron eliminar {ChatCount(skipped)}.",
             skipped == 0 ? NoticeKind.Success : NoticeKind.Warning, key: "agent-chat-cleanup");
     }
 
@@ -610,7 +610,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         {
             this._window.Logger.LogFailure(LogLevel.Warning, "Delete agent chat", ex);
             StatusNotifications.Show(
-                this._window.Notifications, "Could not delete the chat", ex.Message, NoticeKind.Error, key: "agent-chats");
+                this._window.Notifications, "No se pudo eliminar el chat", ex.Message, NoticeKind.Error, key: "agent-chats");
         }
     }
 
@@ -740,7 +740,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         }
         catch (ArgumentException ex)
         {
-            this._chat.History.Status = "Couldn't open the registry link. " + ex.Message;
+            this._chat.History.Status = "No se pudo abrir el vínculo del Registro. " + ex.Message;
             return;
         }
 
@@ -761,7 +761,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or InvalidOperationException)
         {
-            chat.History.Status = "Couldn't open the referenced key. " + ex.Message;
+            chat.History.Status = "No se pudo abrir la clave a la que se hace referencia. " + ex.Message;
         }
     }
 
@@ -836,7 +836,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
         {
             if (!this._closed)
             {
-                chat.History.Status = "Couldn't open the proposal. " + ex.Message;
+                chat.History.Status = "No se pudo abrir la propuesta. " + ex.Message;
             }
         }
     }
@@ -916,7 +916,7 @@ internal sealed partial class AgentChatView : UserControl, IToolSurface
     }
 
     private void Save_Failed(object? sender, string message) =>
-        StatusNotifications.Show(this._window.Notifications, "Could not save agent chats", message, NoticeKind.Error, key: "agent-chats");
+        StatusNotifications.Show(this._window.Notifications, "No se pudieron guardar los chats del agente", message, NoticeKind.Error, key: "agent-chats");
 
     private void Window_Closed(object sender, WindowEventArgs args)
     {

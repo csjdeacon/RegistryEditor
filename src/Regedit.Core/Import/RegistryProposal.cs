@@ -64,7 +64,7 @@ public sealed class RegistryProposal
     {
         var destination = RenameTo(target, newName);
         using var key = registry.OpenProposalKey(target, additionalRights: 0, token);
-        var lastWrite = RegistryService.ReadLastWriteTime(key) ?? throw new IOException("Could not check the key's last write time.");
+        var lastWrite = RegistryService.ReadLastWriteTime(key) ?? throw new IOException("No se pudo comprobar la hora de la última escritura de la clave.");
         var sourceKeyPath = RegistryKeyIdentity.Path(key);
         if (DestinationExists(registry, target, destination, token))
         {
@@ -462,7 +462,7 @@ public sealed class RegistryProposal
                         if (destination is not null && target.IsSameLocation(this.Target))
                         {
                             lastWrite = RegistryService.ReadLastWriteTime(key)
-                                        ?? throw new IOException("Could not check the key after editing its value.");
+                                        ?? throw new IOException("No se pudo comprobar la clave después de editar su valor.");
                         }
                     });
             }

@@ -129,7 +129,7 @@ internal sealed partial class WatchSurfaceViewModel : ObservableObject
     internal static string FormatTarget(RegistryLocation? location, string? valueName)
     {
         return location is null
-            ? "Select a registry key first. Live watches support local keys only."
+            ? "Selecciona primero una clave del Registro. Las vigilancias en vivo solo admiten claves locales."
             : (location.Machine ?? Environment.MachineName)
               + " · "
               + location.Address

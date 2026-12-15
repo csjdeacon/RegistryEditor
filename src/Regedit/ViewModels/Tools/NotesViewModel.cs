@@ -78,7 +78,7 @@ internal sealed partial class NotesViewModel : ObservableObject
     public bool HasNote => this.Selected is not null;
 
     public string Title =>
-        this.Selected?.Title ?? (this._followContext ? "Select a registry key" : "Select a note");
+        this.Selected?.Title ?? (this._followContext ? "Selecciona una clave del Registro" : "Selecciona una nota");
 
     public string Path => this.Selected?.Location.Address
                           ?? (this._followContext
@@ -104,7 +104,7 @@ internal sealed partial class NotesViewModel : ObservableObject
         ? this.RegistryContext + "\n" + match
         : this.RegistryContext;
 
-    public string CurrentKeyHelp => this.CurrentLocation is { } location ? Address(location) : "Select a registry tab";
+    public string CurrentKeyHelp => this.CurrentLocation is { } location ? Address(location) : "Selecciona una pestaña del Registro";
 
     public NoteSaveState SaveState => this.Selected switch
     {

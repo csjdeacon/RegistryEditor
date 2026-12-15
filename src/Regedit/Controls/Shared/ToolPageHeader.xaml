@@ -39,9 +39,9 @@
                 x:Name="GlobalMenuButton"
                 AccessKey="F"
                 AutomationProperties.AcceleratorKey="Alt+F"
-                AutomationProperties.Name="Application menu"
+                AutomationProperties.Name="Menú de la aplicación"
                 Style="{StaticResource NavigationButton}"
-                ToolTipService.ToolTip="Application menu (Alt+F)">
+                ToolTipService.ToolTip="Menú de la aplicación (Alt+F)">
                 <FontIcon FontSize="16" Glyph="&#xE700;" />
             </Button>
         </StackPanel>

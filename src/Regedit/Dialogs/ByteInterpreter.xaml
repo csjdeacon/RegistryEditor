@@ -19,7 +19,7 @@
             <NumberBox
                 x:Name="OffsetBox"
                 AutomationProperties.AutomationId="InspectorByteOffset"
-                AutomationProperties.Name="Byte offset (zero based)"
+                AutomationProperties.Name="Desplazamiento de bytes (base cero)"
                 Header="Offset (0-based)"
                 Maximum="{x:Bind ViewModel.MaximumOffset}"
                 Minimum="0"
@@ -28,7 +28,7 @@
             <NumberBox
                 Grid.Column="1"
                 AutomationProperties.AutomationId="InspectorByteCount"
-                Header="Byte count"
+                Header="Cantidad de bytes"
                 Maximum="{x:Bind ViewModel.MaximumLength}"
                 Minimum="0"
                 Style="{StaticResource RangeInputStyle}"
@@ -42,13 +42,13 @@
             <ComboBox
                 HorizontalAlignment="Stretch"
                 AutomationProperties.AutomationId="InspectorByteFormat"
-                Header="Format"
+                Header="Formato"
                 SelectedIndex="{x:Bind ViewModel.FormatIndex, Mode=TwoWay}">
                 <ComboBoxItem Content="Hexadecimal" />
                 <ComboBoxItem Content="UTF-8 (strict)" />
                 <ComboBoxItem Content="UTF-16 little-endian (strict)" />
                 <ComboBoxItem Content="UTF-16 big-endian (strict)" />
-                <ComboBoxItem Content="ASCII (strict)" />
+                <ComboBoxItem Content="ASCII (estricto)" />
                 <ComboBoxItem Content="Windows GUID (mixed-endian)" />
                 <ComboBoxItem Content="RFC 4122 GUID (network order)" />
                 <ComboBoxItem Content="Unix seconds (signed 64-bit, little-endian)" />
@@ -60,7 +60,7 @@
                 VerticalAlignment="Bottom"
                 AutomationProperties.AutomationId="InterpretBytes"
                 Command="{x:Bind ViewModel.InterpretCommand}"
-                Content="Interpret"
+                Content="Interpretar"
                 Style="{StaticResource AccentButtonStyle}" />
         </Grid>
         <shared:HexView
@@ -89,9 +89,9 @@
                 Grid.Column="1"
                 Margin="0,22,0,0"
                 VerticalAlignment="Top"
-                AutomationProperties.Name="Copy interpretation"
+                AutomationProperties.Name="Copiar interpretación"
                 Click="CopyResult_Click"
-                Content="Copy" />
+                Content="Copiar" />
         </Grid>
     </StackPanel>
 </UserControl>

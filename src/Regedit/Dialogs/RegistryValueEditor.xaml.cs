@@ -62,7 +62,7 @@ public sealed partial class RegistryValueEditor : UserControl
         }
         catch (Exception ex)
         {
-            this.ViewModel.Error = "Could not paste text: " + ex.Message;
+            this.ViewModel.Error = "No se pudo pegar el texto: " + ex.Message;
         }
     }
 

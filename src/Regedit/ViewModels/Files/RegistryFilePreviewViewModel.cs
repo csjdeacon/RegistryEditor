@@ -287,7 +287,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
     internal bool IsForProposal(RegistryProposal proposal) => ReferenceEquals(this._proposal, proposal);
 
     internal Task OpenProposalAsync() => this.RunAsync(
-        "Couldn't open the registry proposal", async () =>
+        "No se pudo abrir la propuesta del Registro", async () =>
         {
             if (this.HasFileLayout)
             {
@@ -304,7 +304,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
     internal Task OpenAsync(string file)
     {
         return this.RunAsync(
-            "Couldn't open the registry file", async () =>
+            "No se pudo abrir el archivo del Registro", async () =>
             {
                 if (await this.ConfirmChangesAsync())
                 {
@@ -371,7 +371,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
         {
             if (revision == this._revision && !this.IsClosed)
             {
-                this.ReportFailure(ex, "Couldn't read the registry file");
+                this.ReportFailure(ex, "No se pudo leer el archivo del Registro");
             }
         }
         finally
@@ -639,7 +639,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
 
         var approved = false;
         await this.RunAsync(
-            "Couldn't close the file", async () =>
+            "No se pudo cerrar el archivo", async () =>
             {
                 if (await this.ConfirmChangesAsync())
                 {
@@ -729,7 +729,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
     private Task OpenAsync()
     {
         return this.RunAsync(
-            "Couldn't open the registry file", async () =>
+            "No se pudo abrir el archivo del Registro", async () =>
             {
                 if (!this.IsProposal && await this.ConfirmChangesAsync() && await this._dialogs.PickOpenAsync() is { } file)
                 {
@@ -742,7 +742,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
     private Task ReloadAsync()
     {
         return this.RunAsync(
-            "Couldn't reload the registry file", async () =>
+            "No se pudo volver a cargar el archivo del Registro", async () =>
             {
                 if (this._buffer is not null && await this.ConfirmChangesAsync())
                 {
@@ -754,20 +754,20 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(HasFile))]
     private Task SaveAsync()
     {
-        return this.RunAsync("Couldn't save the registry file", async () => await this.SaveFileAsync(false));
+        return this.RunAsync("No se pudo guardar el archivo del Registro", async () => await this.SaveFileAsync(false));
     }
 
     [RelayCommand(CanExecute = nameof(HasFile))]
     private Task SaveAsAsync()
     {
-        return this.RunAsync("Couldn't save the registry file", async () => await this.SaveFileAsync(true));
+        return this.RunAsync("No se pudo guardar el archivo del Registro", async () => await this.SaveFileAsync(true));
     }
 
     [RelayCommand(CanExecute = nameof(CanImport))]
     private Task ImportAsync()
     {
         return this.RunAsync(
-            this.IsProposal ? "Couldn't apply the registry proposal" : "Couldn't import the registry file", async () =>
+            this.IsProposal ? "No se pudo aplicar la propuesta del Registro" : "No se pudo importar el archivo del Registro", async () =>
             {
                 if (this._proposal is { } proposal && this._applyProposal is { } apply)
                 {
@@ -910,7 +910,7 @@ internal sealed partial class RegistryFilePreviewViewModel : ObservableObject
         }
     }
 
-    internal void ReportFailure(Exception ex, string title = "Couldn't update the file preview")
+    internal void ReportFailure(Exception ex, string title = "No se pudo actualizar la vista previa del archivo")
     {
         this._logger.LogFailure(LogLevel.Warning, "Registry file preview", ex);
         this.ShowNotice(title, ex.Message, NoticeKind.Error);

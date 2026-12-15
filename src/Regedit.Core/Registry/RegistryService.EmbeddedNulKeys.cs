@@ -84,7 +84,7 @@ public sealed partial class RegistryService
         var access = (uint)RegistryRights.EnumerateSubKeys | (uint)scope.View;
         using var hive = OpenRoot(scope);
         using var root = hive.OpenSubKey(string.Empty, RegistryRights.EnumerateSubKeys)
-                         ?? throw new UnauthorizedAccessException("Could not read the registry hive.");
+                         ?? throw new UnauthorizedAccessException("No se pudo leer el subárbol del Registro.");
         using var branch = scope.SubKey.Length == 0 ? null : OpenBranch();
         return FindEmbeddedNulKeys(branch ?? root.Handle, scope.Address, scope.View, token, limit);
 

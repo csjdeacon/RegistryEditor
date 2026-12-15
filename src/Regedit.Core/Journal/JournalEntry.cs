@@ -30,9 +30,9 @@ public sealed record JournalEntry(
 
     public string Path => this.Before.FirstOrDefault()?.Scope.Location.Address ?? this.ActivityLocation?.Address ?? string.Empty;
 
-    public string Status => this.After is null ? "Incomplete; inspect the registry before continuing" :
-        this.Error is not null ? "Failed or partially applied: " + this.Error :
-        this.Activity is not null ? "Recorded activity; automatic revert unavailable" : "Completed";
+    public string Status => this.After is null ? "Incompleta; inspecciona el Registro antes de continuar" :
+        this.Error is not null ? "Error o aplicación parcial: " + this.Error :
+        this.Activity is not null ? "Actividad registrada; reversión automática no disponible" : "Completada";
 
     [JsonIgnore]
     public bool HasChanges => this.After is { } after
@@ -50,20 +50,20 @@ public sealed record JournalEntry(
     {
         if (this.Activity is not null || this.OperationKind == JournalOperation.Activity)
         {
-            return "This external Windows operation is recorded as activity. Its prior data is not available for automatic revert.";
+            return "Esta operación externa de Windows se registró como actividad. Sus datos anteriores no están disponibles para la reversión automática.";
         }
 
         if (this.After is null || this.Error is not null)
         {
-            return "Incomplete or partially failed operations require manual review.";
+            return "Las operaciones incompletas o con errores parciales requieren revisión manual.";
         }
 
         if (this.OperationKind == JournalOperation.Unknown || !Enum.IsDefined(this.OperationKind))
         {
-            return "This journal operation is unknown. Inspect the recorded change before continuing.";
+            return "Esta operación del diario es desconocida. Inspecciona el cambio registrado antes de continuar.";
         }
 
-        return reverted.Contains(this.Id) ? "This edit was already reverted." : null;
+        return reverted.Contains(this.Id) ? "Esta edición ya se revirtió." : null;
     }
 
     public static HashSet<Guid> GetRevertedIds(IReadOnlyList<JournalEntry> history)

@@ -104,7 +104,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <TextBlock Style="{StaticResource MetadataLabel}" Text="Type" />
+            <TextBlock Style="{StaticResource MetadataLabel}" Text="Tipo" />
             <Grid Grid.Column="1" HorizontalAlignment="Right" ColumnSpacing="6">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -155,7 +155,7 @@
                 Grid.Row="1"
                 Margin="0,4,0,0"
                 Style="{StaticResource MetadataLabel}"
-                Text="Size"
+                Text="Tamaño"
                 Visibility="{x:Bind ViewModel.HasStoredValue}" />
             <TextBlock
                 Grid.Row="1"
@@ -169,7 +169,7 @@
                 Grid.Row="2"
                 Margin="0,4,0,0"
                 Style="{StaticResource MetadataLabel}"
-                Text="Key last modified"
+                Text="Última modificación de la clave"
                 Visibility="{x:Bind ViewModel.HasLastWriteTime}" />
             <TextBlock
                 Grid.Row="2"
@@ -208,15 +208,15 @@
             <TextBlock
                 x:Name="KeyPathLabel"
                 Style="{StaticResource ReadoutLabel}"
-                Text="Key path" />
+                Text="Ruta de la clave" />
             <Button
                 Grid.Column="1"
-                AutomationProperties.Name="Copy key path"
+                AutomationProperties.Name="Copiar ruta de la clave"
                 Click="CopyReadout_Click"
                 Loaded="CopyReadout_Loaded"
                 Style="{StaticResource CopyReadoutButton}"
                 Tag="{x:Bind ViewModel.KeyPath}"
-                ToolTipService.ToolTip="Copy key path">
+                ToolTipService.ToolTip="Copiar ruta de la clave">
                 <FontIcon FontSize="14" Glyph="&#xE62F;" />
             </Button>
             <TextBox
@@ -240,15 +240,15 @@
                 <TextBlock
                     x:Name="DecimalLabel"
                     Style="{StaticResource ReadoutLabel}"
-                    Text="Decimal (unsigned)" />
+                    Text="Decimal (sin signo)" />
                 <Button
                     Grid.Column="1"
-                    AutomationProperties.Name="Copy decimal (unsigned)"
+                    AutomationProperties.Name="Copiar decimal (sin signo)"
                     Click="CopyReadout_Click"
                     Loaded="CopyReadout_Loaded"
                     Style="{StaticResource CopyReadoutButton}"
                     Tag="{x:Bind ViewModel.Number.Decimal}"
-                    ToolTipService.ToolTip="Copy decimal (unsigned)">
+                    ToolTipService.ToolTip="Copiar decimal (sin signo)">
                     <FontIcon FontSize="14" Glyph="&#xE8C8;" />
                 </Button>
                 <TextBox
@@ -273,12 +273,12 @@
                     Text="Hexadecimal" />
                 <Button
                     Grid.Column="1"
-                    AutomationProperties.Name="Copy hexadecimal"
+                    AutomationProperties.Name="Copiar hexadecimal"
                     Click="CopyReadout_Click"
                     Loaded="CopyReadout_Loaded"
                     Style="{StaticResource CopyReadoutButton}"
                     Tag="{x:Bind ViewModel.Number.Hexadecimal}"
-                    ToolTipService.ToolTip="Copy hexadecimal">
+                    ToolTipService.ToolTip="Copiar hexadecimal">
                     <FontIcon FontSize="14" Glyph="&#xE8C8;" />
                 </Button>
                 <TextBox
@@ -300,15 +300,15 @@
                 <TextBlock
                     x:Name="BitsLabel"
                     Style="{StaticResource ReadoutLabel}"
-                    Text="Bits (most significant first)" />
+                    Text="Bits (el más significativo primero)" />
                 <Button
                     Grid.Column="1"
-                    AutomationProperties.Name="Copy bits (most significant first)"
+                    AutomationProperties.Name="Copiar bits (el más significativo primero)"
                     Click="CopyReadout_Click"
                     Loaded="CopyReadout_Loaded"
                     Style="{StaticResource CopyReadoutButton}"
                     Tag="{x:Bind ViewModel.Number.Bits}"
-                    ToolTipService.ToolTip="Copy bits (most significant first)">
+                    ToolTipService.ToolTip="Copiar bits (el más significativo primero)">
                     <FontIcon FontSize="14" Glyph="&#xE8C8;" />
                 </Button>
                 <TextBox
@@ -411,12 +411,12 @@
             </Button>
             <Button
                 AutomationProperties.AutomationId="OpenByteInterpreter"
-                AutomationProperties.Name="Interpret bytes"
+                AutomationProperties.Name="Interpretar bytes"
                 Click="OpenByteInterpreter_Click"
-                ToolTipService.ToolTip="Interpret a range of bytes">
+                ToolTipService.ToolTip="Interpretar un rango de bytes">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <FontIcon VerticalAlignment="Center" FontSize="16" Glyph="&#xE8AB;" />
-                    <TextBlock VerticalAlignment="Center" Text="Interpret" />
+                    <TextBlock VerticalAlignment="Center" Text="Interpretar" />
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -460,7 +460,7 @@
                 <HyperlinkButton
                     x:Name="AddValueNote"
                     Command="{x:Bind Notes.AddValueNoteCommand}"
-                    Content="Add note for this value"
+                    Content="Agregar nota para este valor"
                     Style="{StaticResource NoteLinkStyle}"
                     Visibility="{x:Bind Notes.CanAddValueNote, Mode=OneWay, FallbackValue=Collapsed}" />
             </StackPanel>
@@ -470,13 +470,13 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource ReadoutLabel}" Text="Key note" />
+                    <TextBlock Style="{StaticResource ReadoutLabel}" Text="Nota de la clave" />
                     <Button
                         x:Name="EditKeyNote"
                         Grid.Column="1"
-                        AutomationProperties.Name="Edit key note"
+                        AutomationProperties.Name="Editar nota de la clave"
                         Command="{x:Bind Notes.EditKeyCommand}"
-                        Content="Edit"
+                        Content="Editar"
                         Style="{StaticResource NoteEditStyle}" />
                 </Grid>
                 <TextBlock x:Name="KeyNoteExcerpt" Style="{StaticResource NoteExcerptStyle}" Text="{x:Bind Notes.KeyExcerpt, Mode=OneWay}" />

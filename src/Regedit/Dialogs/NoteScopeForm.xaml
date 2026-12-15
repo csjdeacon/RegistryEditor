@@ -14,7 +14,7 @@
         </ComboBox>
         <TextBox
             AutomationProperties.AutomationId="NoteRuleBranch"
-            Header="Key or branch"
+            Header="Clave o rama"
             Text="{x:Bind ViewModel.Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         <Expander
             HorizontalAlignment="Stretch"
@@ -30,8 +30,8 @@
                     SelectedIndex="{x:Bind ViewModel.TypeIndex, Mode=TwoWay}" />
                 <TextBox
                     AutomationProperties.AutomationId="NoteScopeByteLength"
-                    Header="Byte length"
-                    PlaceholderText="Any length"
+                    Header="Longitud en bytes"
+                    PlaceholderText="Cualquier longitud"
                     Text="{x:Bind ViewModel.ByteLength, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </StackPanel>
         </Expander>

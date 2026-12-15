@@ -46,36 +46,36 @@ public sealed partial class SettingsPage : Page
 
         this.Unloaded += (_, _) => this.CancelDeferredFocus();
         this.AddShortcutGroup(
-            "Tabs and navigation", ("Open the application menu", "Alt+F"), ("Open Settings", "Ctrl+,"),
-            ("Open Keyboard shortcuts", "Ctrl+/"), ("Open Help and about", "F1"), ("New tab", "Ctrl+T"),
-            ("Reopen closed tab", "Ctrl+Shift+T"), ("Close tab", "Ctrl+W"), ("Next / previous tab", "Ctrl+Tab / Ctrl+Shift+Tab"),
-            ("Focus the address bar", "Ctrl+L / Alt+D"), ("Open the command palette from a registry tab", "Ctrl+Shift+P"),
-            ("Open the command palette from the omnibox", ">"), ("Back / forward", "Alt+Left / Alt+Right"),
-            ("Back in the list / select the parent in the tree", "Backspace"), ("Open the parent key", "Alt+Up"),
-            ("Switch between HKLM and HKCU", "Ctrl+Shift+H"), ("Sync tree to current key", "Alt+Shift+L"),
-            ("Refresh the current key", "F5"), ("Cycle through visible panes", "F6"), ("Show toolbar key hints", "Alt"));
+            "Pestañas y navegación", ("Abrir el menú de la aplicación", "Alt+F"), ("Abrir Configuración", "Ctrl+,"),
+            ("Abrir Atajos de teclado", "Ctrl+/"), ("Abrir Ayuda y acerca de", "F1"), ("Nueva pestaña", "Ctrl+T"),
+            ("Reabrir pestaña cerrada", "Ctrl+Shift+T"), ("Cerrar pestaña", "Ctrl+W"), ("Pestaña siguiente / anterior", "Ctrl+Tab / Ctrl+Shift+Tab"),
+            ("Enfocar la barra de direcciones", "Ctrl+L / Alt+D"), ("Abrir la paleta de comandos desde una pestaña del Registro", "Ctrl+Shift+P"),
+            ("Abrir la paleta de comandos desde el omnibox", ">"), ("Atrás / Adelante", "Alt+Left / Alt+Right"),
+            ("Atrás en la lista / seleccionar el elemento primario en el árbol", "Backspace"), ("Abrir la clave principal", "Alt+Up"),
+            ("Cambiar entre HKLM y HKCU", "Ctrl+Shift+H"), ("Sincronizar árbol con la clave actual", "Alt+Shift+L"),
+            ("Actualizar la clave actual", "F5"), ("Alternar entre los paneles visibles", "F6"), ("Mostrar sugerencias de teclas de la barra de herramientas", "Alt"));
         this.AddShortcutGroup(
-            "Search and filtering", ("Search the registry", "Ctrl+F"), ("Open advanced search", "Ctrl+Shift+F"),
-            ("Search from the omnibox", "?"), ("Find the next match", "F3"), ("Filter the current key", "Ctrl+Alt+F"),
-            ("Filter by typing in the registry list", "Start typing"));
+            "Búsqueda y filtrado", ("Buscar en el Registro", "Ctrl+F"), ("Abrir búsqueda avanzada", "Ctrl+Shift+F"),
+            ("Buscar desde el omnibox", "?"), ("Buscar la siguiente coincidencia", "F3"), ("Filtrar la clave actual", "Ctrl+Alt+F"),
+            ("Filtrar escribiendo en la lista del Registro", "Start typing"));
         this.AddShortcutGroup(
-            "Selection and editing", ("Copy the key path", "Ctrl+Shift+C"),
-            ("Undo / redo this tab's last registry edit", "Ctrl+Z / Ctrl+Y"), ("Inspect the selected value", "Ctrl+I"),
-            ("Show or close the detail panel", "Alt+P"), ("Open the New menu in the registry list", "Ctrl+N"),
-            ("Copy the selected key or value", "Ctrl+C"), ("Paste keys or values", "Ctrl+V"),
-            ("Rename the selected registry item or favorite", "F2"), ("Delete selected registry items or remove favorites", "Delete"));
+            "Selección y edición", ("Copiar la ruta de la clave", "Ctrl+Shift+C"),
+            ("Deshacer / rehacer la última edición del Registro en esta pestaña", "Ctrl+Z / Ctrl+Y"), ("Inspeccionar el valor seleccionado", "Ctrl+I"),
+            ("Mostrar o cerrar el panel de detalles", "Alt+P"), ("Abrir el menú Nuevo en la lista del Registro", "Ctrl+N"),
+            ("Copiar la clave o el valor seleccionado", "Ctrl+C"), ("Pegar claves o valores", "Ctrl+V"),
+            ("Cambiar el nombre del elemento del Registro o favorito seleccionado", "F2"), ("Eliminar elementos del Registro seleccionados o quitar favoritos", "Eliminar"));
         this.AddShortcutGroup(
-            "Tools and favorites", ("Open / close the right sidebar", "F9"), ("Open / close the bottom panel", "Ctrl+J"),
-            ("Show or hide the Favorites bar", "Ctrl+Shift+B"), ("Open Favorites in the sidebar", "Ctrl+Shift+O"),
-            ("Open a PowerShell terminal", "Ctrl+;"), ("Add or remove the selected key or current location in Favorites", "Ctrl+D"),
-            ("Save the current note in Notes", "Ctrl+S"));
+            "Herramientas y favoritos", ("Abrir / cerrar la barra lateral derecha", "F9"), ("Abrir / cerrar el panel inferior", "Ctrl+J"),
+            ("Mostrar u ocultar la barra de favoritos", "Ctrl+Shift+B"), ("Abrir Favoritos en la barra lateral", "Ctrl+Shift+O"),
+            ("Abrir una terminal de PowerShell", "Ctrl+;"), ("Agregar o quitar la clave seleccionada o la ubicación actual en Favoritos", "Ctrl+D"),
+            ("Guardar la nota actual en Notas", "Ctrl+S"));
         this.AddShortcutGroup(
-            "Registry file editor", ("Open the File menu", "Alt+F"), ("Open / save a registry file", "Ctrl+O / Ctrl+S"),
-            ("Save as", "Ctrl+Shift+S"), ("Editor / split / preview / all changes", "Alt+1 / Alt+2 / Alt+3 / Alt+4"),
-            ("Open editor settings", "Ctrl+,"), ("Close the preview window", "Ctrl+W / Alt+F4"));
+            "Editor de archivos del Registro", ("Abrir el menú Archivo", "Alt+F"), ("Abrir / guardar un archivo del Registro", "Ctrl+O / Ctrl+S"),
+            ("Guardar como", "Ctrl+Shift+S"), ("Editor / dividido / vista previa / todos los cambios", "Alt+1 / Alt+2 / Alt+3 / Alt+4"),
+            ("Abrir configuración del editor", "Ctrl+,"), ("Cerrar la ventana de vista previa", "Ctrl+W / Alt+F4"));
         this.AddShortcutGroup(
-            "Mouse actions", ("Back / forward", "Mouse Back / Forward buttons"),
-            ("Open a location in a background tab", "Middle-click the location"), ("Close a tab", "Middle-click the tab"));
+            "Acciones del mouse", ("Atrás / Adelante", "Mouse Back / Forward buttons"),
+            ("Abrir una ubicación en una pestaña en segundo plano", "Middle-click the location"), ("Cerrar una pestaña", "Middle-click the tab"));
     }
 
     internal void StopTrackingBindings()
@@ -178,7 +178,7 @@ public sealed partial class SettingsPage : Page
         var request = this._focusRequest;
         this.SettingsScroll.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         this.ShortcutsScroll.Visibility = this.ShortcutsBackButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        this.PageHeader.Title = show ? "Keyboard shortcuts" : "Settings";
+        this.PageHeader.Title = show ? "Atajos de teclado" : "Configuración";
         var target = focusTarget ?? (show ? (Control)this.ShortcutsBackButton : this.ThemeSelector);
         if (!target.IsLoaded)
         {

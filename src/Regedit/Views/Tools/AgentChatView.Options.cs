@@ -460,7 +460,7 @@ internal sealed partial class AgentChatView
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or COMException or ArgumentException)
         {
             StatusNotifications.Show(
-                this._window.Notifications, save ? "Could not save conversation" : "Could not copy conversation", ex.Message,
+                this._window.Notifications, save ? "No se pudo guardar la conversación" : "No se pudo copiar la conversación", ex.Message,
                 NoticeKind.Error, key: "agent-chat-export");
         }
     }
@@ -510,7 +510,7 @@ internal sealed partial class AgentChatView
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or COMException)
         {
-            chat.History.Status = "Couldn't save the proposal. " + ex.Message;
+            chat.History.Status = "No se pudo guardar la propuesta. " + ex.Message;
         }
     }
 

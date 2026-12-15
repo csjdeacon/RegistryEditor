@@ -40,7 +40,7 @@ internal sealed class RegistryFileDialogs : IRegistryFileDialogs
     public async Task<RegistryFileSaveChoice> ConfirmChangesAsync(string fileName)
     {
         var dialog = new AppDialog(
-            "Unsaved registry file", $"Save changes to {fileName}?", "Save", defaultButton: ContentDialogButton.Close)
+            "Unsaved registry file", $"Save changes to {fileName}?", "Guardar", defaultButton: ContentDialogButton.Close)
         {
             SecondaryButtonText = "Discard"
         };
@@ -73,7 +73,7 @@ internal sealed class RegistryFileDialogs : IRegistryFileDialogs
         var message = proposal.RenameDestination is { } destination
             ? $"{renameIntro} in the {view} registry view?\n\n{proposal.Target.Address}\n→ {destination.Address}\n\nThe change journal records each change."
             : $"Apply {editCount} {scope} {proposal.Target.Address} ({view})? The change journal records each edit.";
-        var dialog = new AppDialog("Apply registry proposal?", message, "Apply", defaultButton: ContentDialogButton.Close);
+        var dialog = new AppDialog("Apply registry proposal?", message, "Aplicar", defaultButton: ContentDialogButton.Close);
         return await this.ShowAsync(dialog) == ContentDialogResult.Primary;
     }
 

@@ -75,10 +75,10 @@ public sealed partial class MainWindow
     private async Task<bool> ConfirmExperimentalTerminalAsync()
     {
         var dialog = new AppDialog(
-            "Enable experimental terminal?",
-            "The integrated terminal is an experimental feature and may be unstable. Do you want to enable it?",
-            "Enable terminal",
-            "Cancel",
+            "¿Habilitar la terminal experimental?",
+            "La terminal integrada es una función experimental y puede ser inestable. ¿Quieres habilitarla?",
+            "Habilitar terminal",
+            "Cancelar",
             ContentDialogButton.Close);
         return await this.Dialogs.ShowAsync(dialog) == ContentDialogResult.Primary;
     }
@@ -88,17 +88,17 @@ public sealed partial class MainWindow
         var use32Bit = tab.Location.View == RegistryView.Registry32 || !Environment.Is64BitOperatingSystem;
         var shellName = tab.UseWindowsPowerShell ? "Windows PowerShell 5.1" : "PowerShell 7";
         string? version = null;
-        var error = "Windows PowerShell 5.1 could not be found.";
+        var error = "No se pudo encontrar Windows PowerShell 5.1.";
         var executable = tab.UseWindowsPowerShell
             ? PowerShellDiscovery.FindWindowsPowerShell(use32Bit)
             : PowerShellDiscovery.FindPowerShell7(this.Settings.PowerShellPath, use32Bit, out error, out version);
-        var shellDetails = executable ?? "No executable selected.";
+        var shellDetails = executable ?? "No se seleccionó ningún ejecutable.";
         if (version is { Length: > 0 })
         {
-            shellDetails = $"Version {version}{Environment.NewLine}{shellDetails}";
+            shellDetails = $"Versión {version}{Environment.NewLine}{shellDetails}";
         }
 
-        shellDetails += $"{Environment.NewLine}{Environment.NewLine}Starting key{Environment.NewLine}{tab.Location.Address}";
+        shellDetails += $"{Environment.NewLine}{Environment.NewLine}Clave inicial{Environment.NewLine}{tab.Location.Address}";
 
         string? commandLine = null;
         PowerShellLocationFeed? locationFeed = null;
@@ -129,8 +129,8 @@ public sealed partial class MainWindow
         FrameworkElement CreateRecoveryActions()
         {
             var actions = new StackPanel { Spacing = 8, Orientation = Orientation.Horizontal };
-            actions.Children.Add(CreateButton("Retry", () => Restart(false)));
-            actions.Children.Add(CreateButton("Terminal settings", () =>
+            actions.Children.Add(CreateButton("Reintentar", () => Restart(false)));
+            actions.Children.Add(CreateButton("Configuración de terminal", () =>
             {
                 this.ViewModel.OpenSettingsCommand.Execute(null);
                 (this.ActiveTabContent.Content as SettingsPage)?.ShowTerminalSettings();
@@ -138,7 +138,7 @@ public sealed partial class MainWindow
             if (!tab.UseWindowsPowerShell && this.Settings.OfferWindowsPowerShellFallback &&
                 PowerShellDiscovery.FindWindowsPowerShell(use32Bit) is not null)
             {
-                actions.Children.Add(CreateButton("Use Windows PowerShell 5.1", () => Restart(true)));
+                actions.Children.Add(CreateButton("Usar Windows PowerShell 5.1", () => Restart(true)));
             }
 
             return actions;
@@ -182,14 +182,14 @@ public sealed partial class MainWindow
             if (await request is { } error && !this.ViewModel.IsClosing &&
                 ReferenceEquals(this.BottomContent.Content, terminal))
             {
-                this.ShowApplicationNotice("Could not open key in PowerShell", error, NoticeKind.Error);
+                this.ShowApplicationNotice("No se pudo abrir la clave en PowerShell", error, NoticeKind.Error);
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException)
         {
             if (!this.ViewModel.IsClosing)
             {
-                this.ShowApplicationNotice("Could not open key in PowerShell", error.Message, NoticeKind.Error);
+                this.ShowApplicationNotice("No se pudo abrir la clave en PowerShell", error.Message, NoticeKind.Error);
             }
         }
     }
@@ -221,7 +221,7 @@ public sealed partial class MainWindow
             this.Logger.LogFailure(LogLevel.Warning, "Navigate to PowerShell registry location", error);
             if (manual)
             {
-                this.ShowApplicationNotice("Could not show PowerShell key in browser", error.Message, NoticeKind.Error);
+                this.ShowApplicationNotice("No se pudo mostrar la clave de PowerShell en el explorador", error.Message, NoticeKind.Error);
             }
         }
     }
@@ -235,7 +235,7 @@ public sealed partial class MainWindow
             var preview = new TextBox
             {
                 Text = script,
-                Header = "Generated script",
+                Header = "Script generado",
                 FontFamily = new FontFamily("Consolas"),
                 IsReadOnly = true,
                 AcceptsReturn = true,
@@ -245,7 +245,7 @@ public sealed partial class MainWindow
             AutomationProperties.SetAutomationId(preview, "PowerShellScriptPreview");
             ScrollViewer.SetHorizontalScrollBarVisibility(preview, ScrollBarVisibility.Auto);
             var dialog = new AppDialog(
-                "Review PowerShell script",
+                "Revisar script de PowerShell",
                 new StackPanel
                 {
                     Spacing = 12,
@@ -261,8 +261,8 @@ public sealed partial class MainWindow
                         preview
                     }
                 },
-                "Run in PowerShell",
-                "Cancel",
+                "Ejecutar en PowerShell",
+                "Cancelar",
                 ContentDialogButton.Close);
             if (await this.Dialogs.ShowAsync(dialog) == ContentDialogResult.Primary)
             {
@@ -273,7 +273,7 @@ public sealed partial class MainWindow
         catch (Exception ex)
         {
             this.Logger.LogFailure(LogLevel.Warning, "Review PowerShell script", ex);
-            this.ShowApplicationNotice("Could not open PowerShell script", ex.Message, NoticeKind.Error);
+            this.ShowApplicationNotice("No se pudo abrir el script de PowerShell", ex.Message, NoticeKind.Error);
         }
     }
 

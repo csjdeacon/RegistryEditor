@@ -67,7 +67,7 @@ public sealed partial class BrowserPage
                 Icon = new FontIcon { Glyph = RegistryTreePane.TreeGlyph(entry.Location) }
             };
             item.Click += async (_, _) => await this.GuardAsync(
-                "Couldn't open the registry key", "Navigation canceled",
+                "No se pudo abrir la clave del Registro", "Navegación cancelada",
                 () => this.ViewModel.NavigateHistoryAsync(entry.Index, entry.Location));
             menu.Items.Add(item);
         }
@@ -112,7 +112,7 @@ public sealed partial class BrowserPage
                     if (inList)
                     {
                         await this.GuardAsync(
-                            "Couldn't complete the registry action", "Registry action canceled",
+                            "No se pudo completar la acción del Registro", "Acción del Registro cancelada",
                             () => this.EntryList.KeepPlaceAsync(() => command.ExecuteAsync(null)));
                     }
                     else
@@ -166,7 +166,7 @@ public sealed partial class BrowserPage
         }
         else if (back && IsInside(FocusManager.GetFocusedElement(this.XamlRoot) as DependencyObject, this.TreePane))
         {
-            await this.GuardAsync("Couldn't open the parent key", "Navigation canceled", this.TreePane.NavigateParentAsync);
+            await this.GuardAsync("No se pudo abrir la clave primaria", "Navegación cancelada", this.TreePane.NavigateParentAsync);
         }
         else if (args.Key == VirtualKey.Up)
         {

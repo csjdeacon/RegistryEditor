@@ -20,7 +20,7 @@ internal static class JumpListEntries
 
     internal static JumpListEntry[] Create(IEnumerable<Favorite> favorites, IReadOnlySet<string> hiddenFavorites)
     {
-        return new[] { new JumpListEntry("New window", "Computer"), new JumpListEntry("New administrator window", AdministratorArgument) }
+        return new[] { new JumpListEntry("Nueva ventana", "Computer"), new JumpListEntry("New administrator window", AdministratorArgument) }
             .Concat(
                 favorites.Where(favorite => !hiddenFavorites.Contains(favorite.Id)).Select(favorite => new JumpListEntry(
                     favorite.Name + (favorite.Is32Bit ? " (32-bit)" : string.Empty),

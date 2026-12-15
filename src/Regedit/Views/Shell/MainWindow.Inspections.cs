@@ -24,7 +24,7 @@ public sealed partial class MainWindow
         {
             var history = await store.ReadAsync();
             var form = new RecentInspectionsView(store, history);
-            var dialog = new DialogLayout("Recently inspected", form, "Open value", "Close")
+            var dialog = new DialogLayout("Recently inspected", form, "Open value", "Cerrar")
             {
                 OnOpened = form.FocusInitial,
                 CanAccept = form.Selected is not null

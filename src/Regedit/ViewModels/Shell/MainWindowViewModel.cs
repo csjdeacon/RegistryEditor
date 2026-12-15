@@ -527,6 +527,18 @@ internal sealed partial class MainWindowViewModel : ObservableObject
         tab.ScanCommand.Execute(tab.CurrentTarget);
     }
 
+    internal void OpenContextMenuEditor()
+    {
+        if (this.IsClosing)
+        {
+            return;
+        }
+
+        var tab = this.Tabs.OfType<ContextMenuEditorTab>().FirstOrDefault()
+                   ?? new ContextMenuEditorTab { IsAdministrator = ContextMenuEditorTab.IsAdministratorProcess() };
+        this.SelectTab(tab);
+    }
+
     internal void OpenToolTab(ToolKind tool, bool fromPanel = false)
     {
         this.SelectTab(this.Tabs.OfType<ToolTab>().FirstOrDefault(tab => tab.Tool == tool) ?? new ToolTab(tool));
@@ -1135,7 +1147,7 @@ internal sealed partial class MainWindowViewModel : ObservableObject
             while (this.Notes.Any(note => note.IsDirty))
             {
                 var error = this.Notes.FirstOrDefault(note => note.SaveError is not null)?.SaveError;
-                var choice = await confirmDirtyNotes(error is null ? null : "Could not save notes: " + error);
+                var choice = await confirmDirtyNotes(error is null ? null : "No se pudieron guardar las notas: " + error);
                 if (choice == NoteCloseChoice.Cancel)
                 {
                     return false;

@@ -108,7 +108,7 @@ internal sealed partial class WorkspacesViewModel : InvestigationViewModel
         }
         catch (Exception ex)
         {
-            this.Report("Could not save workspace", ex.Message, NoticeKind.Error);
+            this.Report("No se pudo guardar el área de trabajo", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -168,7 +168,7 @@ internal sealed partial class WorkspacesViewModel : InvestigationViewModel
         {
             if (open == this._open)
             {
-                this.Report("Could not open workspace", ex.Message, NoticeKind.Error);
+                this.Report("No se pudo abrir el área de trabajo", ex.Message, NoticeKind.Error);
             }
         }
     }
@@ -185,7 +185,7 @@ internal sealed partial class WorkspacesViewModel : InvestigationViewModel
         }
         catch (Exception ex)
         {
-            this.Report("Could not remove workspaces", ex.Message, NoticeKind.Error);
+            this.Report("No se pudieron quitar las áreas de trabajo", ex.Message, NoticeKind.Error);
         }
     }
 

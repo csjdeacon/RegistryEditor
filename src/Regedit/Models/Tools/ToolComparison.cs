@@ -40,7 +40,7 @@ public sealed record ToolComparison(
         {
             if (value is null)
             {
-                return "Value absent";
+                return "El valor no existe";
             }
 
             if (index == value.Data.Length)

@@ -83,7 +83,7 @@ public sealed partial class SettingsPage
         catch (Exception ex) when (IsAgentSettingsError(ex))
         {
             await dialogs.ShowAsync(
-                new AppDialog("Could not remove the agent", ex.Message, close: "Close", defaultButton: ContentDialogButton.Close));
+                new AppDialog("No se pudo quitar el agente", ex.Message, close: "Close", defaultButton: ContentDialogButton.Close));
         }
     }
 
@@ -103,7 +103,7 @@ public sealed partial class SettingsPage
         catch (Exception ex) when (IsAgentSettingsError(ex))
         {
             await dialogs.ShowAsync(
-                new AppDialog("Could not read agent settings", ex.Message, close: "Close", defaultButton: ContentDialogButton.Close));
+                new AppDialog("No se pudo leer la configuración del agente", ex.Message, close: "Close", defaultButton: ContentDialogButton.Close));
             return;
         }
 

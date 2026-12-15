@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="JPSoftworks.Regedit.Views.Shell.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,7 +6,7 @@
     xmlns:notifications="using:JPSoftworks.Notifications.WinUI"
     xmlns:shared="using:JPSoftworks.Regedit.Controls.Shared"
     xmlns:vm="using:JPSoftworks.Regedit.ViewModels.Shell"
-    Title="Registry Editor">
+    Title="Editor del Registro">
     <Grid
         x:Name="Shell"
         AllowDrop="True"
@@ -20,7 +20,7 @@
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.NewTabCommand}"
                     KeyboardAcceleratorTextOverride="Ctrl+T"
-                    Text="New tab">
+                    Text="Nueva pestaña">
                     <MenuFlyoutItem.Icon>
                         <FontIcon FontFamily="/Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular" Glyph="&#xEBE9;" />
                     </MenuFlyoutItem.Icon>
@@ -29,14 +29,14 @@
                     Command="{x:Bind ViewModel.CloseCurrentTabCommand}"
                     Icon="Cancel"
                     KeyboardAcceleratorTextOverride="Ctrl+W"
-                    Text="Close tab" />
+                    Text="Cerrar pestaña" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.ReopenClosedTabCommand}"
                     Icon="Undo"
                     KeyboardAcceleratorTextOverride="Ctrl+Shift+T"
-                    Text="Reopen closed tab" />
+                    Text="Reabrir pestaña cerrada" />
                 <MenuFlyoutSeparator />
-                <MenuFlyoutSubItem x:Name="ApplicationTools" Text="Tools">
+                <MenuFlyoutSubItem x:Name="ApplicationTools" Text="Herramientas">
                     <MenuFlyoutSubItem.Icon>
                         <FontIcon
                             FontFamily="/Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular"
@@ -48,22 +48,22 @@
                 <MenuFlyoutItem
                     Command="{x:Bind RegistryMenu.ImportCommand}"
                     Icon="OpenFile"
-                    Text="Import registry file…" />
+                    Text="Importar archivo del Registro…" />
                 <MenuFlyoutItem
                     Command="{x:Bind RegistryMenu.ExportAllCommand}"
                     Icon="Save"
-                    Text="Export entire registry…" />
-                <MenuFlyoutSubItem Icon="World" Text="Network registry">
+                    Text="Exportar todo el Registro…" />
+                <MenuFlyoutSubItem Icon="World" Text="Registro en red">
                     <MenuFlyoutItem
                         Command="{x:Bind RegistryMenu.ConnectCommand}"
                         Icon="Link"
-                        Text="Connect network registry…" />
+                        Text="Conectar al Registro en red…" />
                     <MenuFlyoutItem
                         Command="{x:Bind ViewModel.DisconnectCommand}"
                         Icon="DisconnectDrive"
-                        Text="Disconnect network registry" />
+                        Text="Desconectar del Registro en red" />
                 </MenuFlyoutSubItem>
-                <MenuFlyoutItem Command="{x:Bind RegistryMenu.ElevateCommand}" Text="Open as administrator">
+                <MenuFlyoutItem Command="{x:Bind RegistryMenu.ElevateCommand}" Text="Abrir como administrador">
                     <MenuFlyoutItem.Icon>
                         <FontIcon Glyph="&#xEA18;" />
                     </MenuFlyoutItem.Icon>
@@ -73,24 +73,24 @@
                     AutomationProperties.AutomationId="RecentNotifications"
                     Click="NotificationHistory_Click"
                     Icon="Message"
-                    Text="Recent notifications" />
+                    Text="Notificaciones recientes" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.OpenSettingsCommand}"
                     Icon="Setting"
                     KeyboardAcceleratorTextOverride="Ctrl+,"
-                    Text="Settings" />
+                    Text="Configuración" />
                 <MenuFlyoutItem
                     Command="{x:Bind ViewModel.OpenShortcutsCommand}"
                     Icon="Keyboard"
                     KeyboardAcceleratorTextOverride="Ctrl+/"
-                    Text="Keyboard shortcuts" />
+                    Text="Atajos de teclado" />
                 <MenuFlyoutItem
                     Click="HelpAndAbout_Click"
                     Icon="Help"
                     KeyboardAcceleratorTextOverride="F1"
-                    Text="Help and about" />
+                    Text="Ayuda y acerca de" />
                 <MenuFlyoutSeparator />
-                <MenuFlyoutItem Command="{x:Bind ViewModel.ExitCommand}" Text="Close application" />
+                <MenuFlyoutItem Command="{x:Bind ViewModel.ExitCommand}" Text="Cerrar la aplicación" />
             </MenuFlyout>
         </FlyoutBase.AttachedFlyout>
         <Grid.Resources>
@@ -180,7 +180,7 @@
             x:Name="Tabs"
             VerticalAlignment="Stretch"
             AddTabButtonClick="AddTab_Click"
-            AutomationProperties.Name="Registry tabs"
+            AutomationProperties.Name="Pestañas del Registro"
             CanReorderTabs="True"
             CloseButtonOverlayMode="Always"
             SelectionChanged="Tabs_SelectionChanged"
@@ -218,20 +218,20 @@
                             Width="16"
                             Height="16"
                             VerticalAlignment="Center"
-                            AutomationProperties.Name="Modern Registry Editor"
+                            AutomationProperties.Name="Editor del Registro Moderno"
                             Source="ms-appx:///Assets/TitleBarIcon.png"
-                            ToolTipService.ToolTip="Modern Registry Editor" />
+                            ToolTipService.ToolTip="Editor del Registro Moderno" />
                     </Border>
                     <FontIcon
                         x:Name="AdministratorShield"
                         Width="24"
                         VerticalAlignment="Center"
                         AutomationProperties.AccessibilityView="Content"
-                        AutomationProperties.Name="Running as administrator"
+                        AutomationProperties.Name="Ejecutándose como administrador"
                         FontSize="16"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Glyph="&#xEA18;"
-                        ToolTipService.ToolTip="Running as administrator"
+                        ToolTipService.ToolTip="Ejecutándose como administrador"
                         Visibility="Collapsed" />
                     <Button
                         VerticalAlignment="Center"
@@ -404,7 +404,7 @@
                             <Button
                                 x:Name="ExpandToolButton"
                                 Grid.Column="2"
-                                AutomationProperties.Name="Open tool in tab"
+                                AutomationProperties.Name="Abrir herramienta en una pestaña"
                                 Click="OpenToolTab_Click"
                                 Style="{StaticResource ToolHeaderButton}"
                                 ToolTipService.ToolTip="Open in tab">
@@ -425,10 +425,10 @@
                             <Button
                                 x:Name="CloseToolButton"
                                 Grid.Column="4"
-                                AutomationProperties.Name="Close tool panel"
+                                AutomationProperties.Name="Cerrar panel de herramientas"
                                 Click="CloseTools_Click"
                                 Style="{StaticResource ToolHeaderButton}"
-                                ToolTipService.ToolTip="Close tool panel (Esc)">
+                                ToolTipService.ToolTip="Cerrar panel de herramientas (Esc)">
                                 <FontIcon FontSize="16" Glyph="&#xE711;" />
                             </Button>
                         </Grid>
@@ -489,11 +489,11 @@
                             Command="{x:Bind ViewModel.OpenToolCommand}"
                             CommandParameter="{x:Bind models:ToolKind.Journal}"
                             Icon="Clock"
-                            Text="Change journal" />
+                            Text="Diario de cambios" />
                         <MenuFlyoutItem
                             Command="{x:Bind ViewModel.OpenToolCommand}"
                             CommandParameter="{x:Bind models:ToolKind.Watches}"
-                            Text="Watches">
+                            Text="Vigilancias">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE7B3;" />
                             </MenuFlyoutItem.Icon>
@@ -631,10 +631,10 @@
                                 <FontIcon FontSize="16" Glyph="&#xE8A7;" />
                             </Button>
                             <Button
-                                AutomationProperties.Name="Hide bottom panel"
+                                AutomationProperties.Name="Ocultar panel inferior"
                                 Click="HideBottomPane_Click"
                                 Style="{StaticResource ToolHeaderButton}"
-                                ToolTipService.ToolTip="Hide panel (Esc)">
+                                ToolTipService.ToolTip="Ocultar panel (Esc)">
                                 <FontIcon FontSize="16" Glyph="&#xE711;" />
                             </Button>
                         </StackPanel>

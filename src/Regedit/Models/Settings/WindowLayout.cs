@@ -28,7 +28,7 @@ public sealed record WindowLayout(
 
     internal static string NormalizeSelectedTool(string? tool) => tool switch
     {
-        "Copilot" => "Agent",
+        "Copilot" => "Agente",
         "Agent" or "Watches" or "Journal" or "Notes" => tool,
         _ => "Favorites"
     };

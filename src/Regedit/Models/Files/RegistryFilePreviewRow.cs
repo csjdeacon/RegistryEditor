@@ -18,11 +18,11 @@ public sealed partial record RegistryFilePreviewRow(
 {
     public string? PreviousData { get; init; }
 
-    public bool IsDeletion => this.Operation.StartsWith("Delete", StringComparison.Ordinal);
+    public bool IsDeletion => this.Operation.StartsWith("Eliminar", StringComparison.Ordinal);
 
-    public string Glyph => this.Operation == "Delete key" ? "\uE65B" : this.IsDeletion ? "\uE74D" : this.Entry.Glyph;
+    public string Glyph => this.Operation == "Eliminar clave" ? "\uE65B" : this.IsDeletion ? "\uE74D" : this.Entry.Glyph;
 
-    public string DeletionFontFamily => this.Operation == "Delete key"
+    public string DeletionFontFamily => this.Operation == "Eliminar clave"
         ? "/Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular"
         : "Segoe Fluent Icons";
 

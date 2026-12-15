@@ -70,20 +70,20 @@ public sealed partial class RegistryUsagePage : Page
         this.Subkeys.Columns.Add(NumberColumn("Values", "Values", 72, row => row.ValueCount));
         this.Subkeys.Columns.Add(new ListColumn
         {
-            Id = "Status", Header = "Status", MinWidth = 104, DefaultWidth = 112,
+            Id = "Status", Header = "Estado", MinWidth = 104, DefaultWidth = 112,
             CellTemplate = (DataTemplate)this.Resources["UsageStatusCell"]
         });
         this.Subkeys.ItemAutomationName = item => item switch
         {
-            RegistryUsageEntry row when this.ViewModel.IsParentRow(row) => ".., Parent key",
-            RegistryUsageEntry { KeyCount: 0 } row => $"{row.Location.Name}, unavailable. {RowStatusHelp(row.KeyCount, row.SkippedBranches)}",
-            RegistryUsageEntry row => $"{row.Location.Name}, {RegistryUsageTab.FormatCount(row.ValueDataBytes, "byte")}"
-                                      + $", {RegistryUsageTab.FormatCount(row.KeyCount, "key")}, {RegistryUsageTab.FormatCount(row.ValueCount, "value")}"
-                                      + (row.SkippedBranches > 0 ? $", partial results. {RowStatusHelp(row.KeyCount, row.SkippedBranches)}" : string.Empty),
+            RegistryUsageEntry row when this.ViewModel.IsParentRow(row) => ".., Clave primaria",
+            RegistryUsageEntry { KeyCount: 0 } row => $"{row.Location.Name}, no disponible. {RowStatusHelp(row.KeyCount, row.SkippedBranches)}",
+            RegistryUsageEntry row => $"{row.Location.Name}, {RegistryUsageTab.FormatCount(row.ValueDataBytes, "byte", "bytes")}"
+                                      + $", {RegistryUsageTab.FormatCount(row.KeyCount, "clave", "claves")}, {RegistryUsageTab.FormatCount(row.ValueCount, "valor", "valores")}"
+                                      + (row.SkippedBranches > 0 ? $", resultados parciales. {RowStatusHelp(row.KeyCount, row.SkippedBranches)}" : string.Empty),
             _ => null
         };
         var list = this.ResultsList;
-        AutomationProperties.SetName(list, "Subkeys by value data size");
+        AutomationProperties.SetName(list, "Subclaves por tamaño de datos de valores");
         AutomationProperties.SetAutomationId(list, "RegistryUsageSubkeys");
         list.Loaded += this.ResultsList_FirstLoaded;
         if (viewModel.SelectedSubkey is { } selected)
@@ -189,7 +189,7 @@ public sealed partial class RegistryUsagePage : Page
     internal static string RowStatusText(long keyCount) => keyCount == 0 ? "Unavailable" : "Partial";
 
     internal static string RowStatusHelp(long keyCount, long skippedBranches) => keyCount == 0
-        ? "This subkey could not be opened during the scan. Its contents are excluded from the totals."
+        ? "Esta subclave no se pudo abrir durante el análisis. Su contenido se excluye de los totales."
         : skippedBranches > 0 ? RegistryUsageTab.DescribePartialResults(skippedBranches) : string.Empty;
 
     private static string ScanProgressText(bool isCancellationRequested) =>

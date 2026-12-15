@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <UserControl
     x:Class="JPSoftworks.Regedit.Views.Tools.AgentChatView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -46,7 +46,7 @@
                 VerticalAlignment="Center"
                 AutomationProperties.AutomationId="AgentChatTitle"
                 AutomationProperties.HeadingLevel="Level2"
-                AutomationProperties.HelpText="Edit chat title"
+                AutomationProperties.HelpText="Editar título del chat"
                 Click="ChatTitle_Click"
                 Style="{StaticResource SubtleButtonStyle}">
                 <TextBlock
@@ -63,7 +63,7 @@
                 Padding="2,5,4,0"
                 VerticalAlignment="Center"
                 AutomationProperties.AutomationId="InlineAgentChatName"
-                AutomationProperties.Name="Chat name"
+                AutomationProperties.Name="Nombre del chat"
                 FontSize="16"
                 FontWeight="SemiBold"
                 KeyDown="ChatTitleInput_KeyDown"
@@ -99,9 +99,9 @@
                 Grid.Column="3"
                 MinHeight="32"
                 AutomationProperties.AutomationId="AgentChatActions"
-                AutomationProperties.Name="Chat actions"
+                AutomationProperties.Name="Acciones del chat"
                 Style="{StaticResource ChatActionButtonStyle}"
-                ToolTipService.ToolTip="Chat actions"
+                ToolTipService.ToolTip="Acciones del chat"
                 Visibility="Collapsed">
                 <FontIcon FontSize="14" Glyph="&#xE712;" />
                 <Button.Flyout>
@@ -119,7 +119,7 @@
                             x:Name="SourceTabItem"
                             AutomationProperties.AutomationId="AgentSourceTab"
                             Click="SourceTab_Click"
-                            Text="Go to source tab"
+                            Text="Ir a la pestaña de origen"
                             Visibility="Collapsed" />
                         <MenuFlyoutSubItem
                             x:Name="ProposalsMenu"
@@ -138,7 +138,7 @@
                     <TextBlock
                         x:Name="ProviderLabel"
                         HorizontalAlignment="Center"
-                        Text="Agent" />
+                        Text="Agente" />
                     <DropDownButton
                         x:Name="ProviderPicker"
                         MinWidth="152"
@@ -147,7 +147,7 @@
                         HorizontalContentAlignment="Stretch"
                         AutomationProperties.AutomationId="AgentProviderPicker"
                         AutomationProperties.LabeledBy="{x:Bind ProviderLabel}"
-                        AutomationProperties.Name="Chat agent">
+                        AutomationProperties.Name="Agente del chat">
                         <TextBlock x:Name="ProviderPickerLabel" TextTrimming="CharacterEllipsis" />
                         <DropDownButton.Flyout>
                             <MenuFlyout
@@ -309,13 +309,13 @@
                         Padding="0"
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="AgentContext"
-                        AutomationProperties.Name="Add context"
+                        AutomationProperties.Name="Agregar contexto"
                         Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                         BorderThickness="0"
                         CornerRadius="14"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource SubtleButtonStyle}"
-                        ToolTipService.ToolTip="Add or manage context">
+                        ToolTipService.ToolTip="Agregar o administrar contexto">
                         <FontIcon FontSize="13" Glyph="&#xE710;" />
                         <Button.Flyout>
                             <MenuFlyout
@@ -334,7 +334,7 @@
                         VerticalAlignment="Center"
                         HorizontalContentAlignment="Stretch"
                         AutomationProperties.AutomationId="AgentOptions"
-                        AutomationProperties.Name="Agent session options"
+                        AutomationProperties.Name="Opciones de sesión del agente"
                         CornerRadius="14"
                         FontSize="12"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -384,9 +384,9 @@
                                             x:Name="ModelPicker"
                                             HorizontalAlignment="Stretch"
                                             AutomationProperties.AutomationId="AgentModel"
-                                            AutomationProperties.Name="Agent model"
+                                            AutomationProperties.Name="Modelo del agente"
                                             Header="Model"
-                                            PlaceholderText="Choose a model"
+                                            PlaceholderText="Elegir un modelo"
                                             SelectionChanged="ModelPicker_Changed">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate x:DataType="services:AgentChoice">
@@ -400,7 +400,7 @@
                                             AutomationProperties.AutomationId="AgentEffort"
                                             AutomationProperties.Name="Reasoning effort"
                                             Header="Reasoning effort"
-                                            PlaceholderText="Choose an effort level"
+                                            PlaceholderText="Elegir un nivel de esfuerzo"
                                             SelectionChanged="EffortPicker_Changed"
                                             Visibility="Collapsed" />
                                     </StackPanel>
@@ -411,12 +411,12 @@
                                         BorderThickness="1"
                                         CornerRadius="{ThemeResource ControlCornerRadius}">
                                         <StackPanel Spacing="6">
-                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Context window" />
+                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Ventana de contexto" />
                                             <StackPanel
                                                 x:Name="ContextMeter"
                                                 Spacing="4"
                                                 Visibility="Collapsed">
-                                                <ProgressBar x:Name="ContextUsageBar" AutomationProperties.Name="Context window used" />
+                                                <ProgressBar x:Name="ContextUsageBar" AutomationProperties.Name="Ventana de contexto usada" />
                                                 <TextBlock
                                                     x:Name="ContextUsageText"
                                                     AutomationProperties.AutomationId="AgentContextUsage"
@@ -429,12 +429,12 @@
                                             <TextBlock
                                                 x:Name="ContextUnavailableText"
                                                 Style="{StaticResource ChatCaptionStyle}"
-                                                Text="Context usage unavailable" />
+                                                Text="Uso de contexto no disponible" />
                                             <Button
                                                 x:Name="ContextReportButton"
                                                 AutomationProperties.AutomationId="CheckAgentContextUsage"
                                                 Click="ContextReport_Click"
-                                                Content="Check context usage"
+                                                Content="Comprobar uso de contexto"
                                                 Visibility="Collapsed" />
                                             <ScrollViewer
                                                 x:Name="ContextReportScroll"
@@ -460,7 +460,7 @@
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="ConnectAgent"
                         Click="Connect_Click"
-                        Content="Connect"
+                        Content="Conectar"
                         Style="{StaticResource SubtleButtonStyle}"
                         Visibility="Collapsed" />
                 </Grid>
@@ -479,10 +479,10 @@
                     MinHeight="32"
                     Padding="6,4"
                     AutomationProperties.AutomationId="BackToAgentChat"
-                    AutomationProperties.Name="Back to chat"
+                    AutomationProperties.Name="Volver al chat"
                     Click="BackToChat_Click"
                     Style="{StaticResource SubtleButtonStyle}"
-                    ToolTipService.ToolTip="Back to chat">
+                    ToolTipService.ToolTip="Volver al chat">
                     <FontIcon FontSize="15" Glyph="&#xE72B;" />
                 </Button>
                 <TextBlock
@@ -506,12 +506,12 @@
                                 x:Name="DeleteOlderChatsItem"
                                 AutomationProperties.AutomationId="DeleteOlderAgentChats"
                                 Click="DeleteOlderChats_Click"
-                                Text="Delete chats older than 3 days…" />
+                                Text="Eliminar chats de más de 3 días…" />
                             <MenuFlyoutItem
                                 x:Name="DeleteAllChatsItem"
                                 AutomationProperties.AutomationId="DeleteAllAgentChats"
                                 Click="DeleteAllChats_Click"
-                                Text="Delete all chats…" />
+                                Text="Eliminar todos los chats…" />
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>

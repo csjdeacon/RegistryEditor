@@ -31,9 +31,9 @@ internal static class NotificationText
         ["ProgressFormat"] = "{0:P0} complete",
         ["ProgressWithMessageFormat"] = "{0} · {1:P0} complete",
         ["SeverityNeutral"] = "",
-        ["SeverityInformation"] = "Information",
+        ["SeverityInformation"] = "Información",
         ["SeveritySuccess"] = "Success",
-        ["SeverityWarning"] = "Warning",
+        ["SeverityWarning"] = "Advertencia",
         ["SeverityError"] = "Error",
     };
 

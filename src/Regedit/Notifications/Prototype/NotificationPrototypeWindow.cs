@@ -130,7 +130,7 @@ internal sealed partial class NotificationPrototypeWindow : Window
         AddButton("Delayed info", "PrototypeInfo", () => _ = this.ShowInformationAsync());
         AddButton("Success", "PrototypeSuccess", () => this.Show("Changes saved", NotificationSeverity.Success));
         AddButton("Warning", "PrototypeWarning", () => this.Show("Connection needs attention", NotificationSeverity.Warning));
-        AddButton("Error", "PrototypeError", () => this.Show("Could not complete the operation", NotificationSeverity.Error));
+        AddButton("Error", "PrototypeError", () => this.Show("No se pudo completar la operación", NotificationSeverity.Error));
         AddButton("Progress", "PrototypeProgress", () => _ = this.RunProgressAsync());
         AddButton(
             "Action", "PrototypeAction", () => this._session.Show(

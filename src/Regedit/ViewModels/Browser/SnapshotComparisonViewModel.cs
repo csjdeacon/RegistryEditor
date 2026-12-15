@@ -78,7 +78,7 @@ internal sealed partial class SnapshotComparisonViewModel(RegistryComparison com
         }
         catch (Exception ex)
         {
-            this.Notice?.Invoke("Could not export", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo exportar", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -104,7 +104,7 @@ internal sealed partial class SnapshotComparisonViewModel(RegistryComparison com
         }
         catch (Exception ex)
         {
-            this.Notice?.Invoke("Could not copy script", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo copiar el script", ex.Message, NoticeKind.Error);
         }
     }
 

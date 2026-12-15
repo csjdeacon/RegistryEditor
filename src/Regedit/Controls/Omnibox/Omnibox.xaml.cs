@@ -1618,7 +1618,7 @@ public sealed partial class Omnibox : UserControl
                 return;
             }
 
-            menu.NoResultsText = $"Could not load locations: {ex.Message}";
+            menu.NoResultsText = $"No se pudieron cargar las ubicaciones: {ex.Message}";
         }
         finally
         {

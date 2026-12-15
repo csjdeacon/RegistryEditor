@@ -78,7 +78,7 @@ public sealed partial class BrowserPage : Page
         this.EntryList.NoteRequested += this.OpenNoteMarker;
         this.EntryList.RenameRejected += error =>
         {
-            this.ShowError(error, "Couldn't rename the item");
+            this.ShowError(error, "No se pudo cambiar el nombre del elemento");
             this._keepRenameRejectionNotice = true;
         };
         this.TreePane.OpenInBackground += this._window.ViewModel.OpenInBackground;
@@ -128,7 +128,7 @@ public sealed partial class BrowserPage : Page
             "Compare remote snapshot?", $"Connect to {root.Machine} using your Windows credentials and read {root.Path}?",
             "Connect and compare");
         viewModel.Snapshots.ComparisonRequested += comparison => this.GuardAsync(
-            "Couldn't open the comparison", "Opening the comparison was canceled", async () =>
+            "No se pudo abrir la comparación", "Se canceló la apertura de la comparación", async () =>
             {
                 var content = new SnapshotComparisonView(
                     new SnapshotComparisonViewModel(
@@ -164,7 +164,7 @@ public sealed partial class BrowserPage : Page
         viewModel.EditPromptRequested += this.ShowEditPromptAsync;
         viewModel.ConfirmHistoryChange = (title, message) => this.ConfirmAsync(title, message, "Check and apply");
         viewModel.HistoryJournalRequested += id => this.GuardAsync(
-            "Couldn't open the Journal", "Opening the Journal was canceled", () => this._window.ShowHistoryJournalAsync(id));
+            "No se pudo abrir el Diario", "Se canceló la apertura del Diario", () => this._window.ShowHistoryJournalAsync(id));
         viewModel.HistoryNotice += (title, message, needsReview) =>
         {
             this.ShowMessage(
@@ -186,7 +186,7 @@ public sealed partial class BrowserPage : Page
         this.TreePane.LoadFailed += ex =>
         {
             this._window.Logger.LogFailure(LogLevel.Warning, "Load registry tree", ex);
-            this.ShowError(ex.Message, "Couldn't load the registry tree");
+            this.ShowError(ex.Message, "No se pudo cargar el árbol del Registro");
         };
         this.EntryList.FilterTyped += character =>
         {
@@ -400,7 +400,7 @@ public sealed partial class BrowserPage : Page
 
         if (this.Settings.LoadError is { } error)
         {
-            this.ShowError(error, "Couldn't load settings");
+            this.ShowError(error, "No se pudo cargar la configuración");
         }
     }
 
@@ -472,14 +472,14 @@ public sealed partial class BrowserPage : Page
         }
 
         this.AddressBar.SetLocation(location.Address, breadcrumbs);
-        this.QuickSearch.PlaceholderText = location.IsComputer ? "Search all hives" : $"Search {location.Name} and subkeys";
+        this.QuickSearch.PlaceholderText = location.IsComputer ? "Buscar en todos los subárboles" : $"Buscar en {location.Name} y subclaves";
         ToolTipService.SetToolTip(this.QuickSearch, $"{location.Address} · {this.ViewModel.Connection}");
     }
 
     private async void Address_NavigationRequested(object? sender, OmniboxNavigationRequestedEventArgs args)
     {
         await this.GuardAsync(
-            "Couldn't open the registry key", "Navigation canceled",
+            "No se pudo abrir la clave del Registro", "Navegación cancelada",
             async () =>
             {
                 var target = RegistryLocation.Parse(args.Address, this.ViewModel.Location.View);
@@ -628,7 +628,7 @@ public sealed partial class BrowserPage : Page
         item.Text = target?.Hive == RegistryHive.CurrentUser ? "Go to HKCU" : "Go to HKLM";
     }
 
-    private void ShowError(string message, string title = "Couldn't complete the operation")
+    private void ShowError(string message, string title = "No se pudo completar la operación")
     {
         this.ShowMessage(title, message, NoticeKind.Error);
     }
@@ -912,7 +912,7 @@ public sealed partial class BrowserPage : Page
         }
         catch (Exception ex)
         {
-            this.ShowError(ex.Message, "Couldn't copy to the clipboard");
+            this.ShowError(ex.Message, "No se pudo copiar al Portapapeles");
         }
     }
 
@@ -958,7 +958,7 @@ public sealed partial class BrowserPage : Page
     private async void EntryFavorite_Click(object sender, RoutedEventArgs args)
     {
         await this.GuardAsync(
-            "Couldn't update favorites", "Favorite update canceled",
+            "No se pudo actualizar favoritos", "Actualización de favoritos cancelada",
             () => this.ViewModel.SelectedEntry?.Key is { } location
                 ? this.ViewModel.ToggleFavoriteCommand.ExecuteAsync(location)
                 : Task.CompletedTask);
@@ -967,7 +967,7 @@ public sealed partial class BrowserPage : Page
     private async void TreeFavorite_Click(object sender, RoutedEventArgs args)
     {
         await this.GuardAsync(
-            "Couldn't update favorites", "Favorite update canceled",
+            "No se pudo actualizar favoritos", "Actualización de favoritos cancelada",
             () => this._treeContextLocation is { } location
                 ? this.ViewModel.ToggleFavoriteCommand.ExecuteAsync(location)
                 : Task.CompletedTask);

@@ -51,7 +51,7 @@ public sealed class NoteDraft : ObservableObject
     };
 
     public string Kind => this.Target.MatchRule is not null ? "Match rule" :
-        this.ValueName is null ? "Key note" : "Value note";
+        this.ValueName is null ? "Nota de la clave" : "Value note";
 
     internal string RuleSummary => this.Target.MatchRule is { } rule
         ? this.Location.Name + " and subkeys" + rule.Describe()

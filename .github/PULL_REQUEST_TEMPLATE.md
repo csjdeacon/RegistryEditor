@@ -1,8 +1,8 @@
-## Summary
+## Resumen
 
-<!-- Describe what changed and why. -->
+<!-- Describe qué cambió y por qué. -->
 
-## Checklist
+## Lista de comprobación
 
-- [ ] Closes #<!-- issue number -->
-- [ ] Tested
+- [ ] Cierra #<!-- número de incidencia -->
+- [ ] Probado

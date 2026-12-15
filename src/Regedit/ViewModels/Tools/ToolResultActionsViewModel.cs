@@ -86,25 +86,25 @@ internal sealed partial class ToolResultActionsViewModel(Action<string> copy) : 
     {
         this.Copy(
             () => format(this.SelectedChanges()), "Script copied", "Review it before running. Copying does not change the registry.",
-            "Could not copy script");
+            "No se pudo copiar el script");
     }
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
     private void CopyPaths()
     {
-        this.Copy(() => ResultText.Paths(this.Selected), null, null, "Could not copy results");
+        this.Copy(() => ResultText.Paths(this.Selected), null, null, "No se pudieron copiar los resultados");
     }
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
     private void CopyResults()
     {
-        this.Copy(() => ResultText.Table(this.Selected, row => row.TableSubject), null, null, "Could not copy results");
+        this.Copy(() => ResultText.Table(this.Selected, row => row.TableSubject), null, null, "No se pudieron copiar los resultados");
     }
 
     [RelayCommand]
     private void CopyExactBytes(RegistryValue value)
     {
-        this.Copy(() => ResultText.Hex(value), "Exact bytes copied", ResultText.BytesCopied(value), "Could not copy exact bytes");
+        this.Copy(() => ResultText.Hex(value), "Bytes exactos copiados", ResultText.BytesCopied(value), "No se pudieron copiar los bytes exactos");
     }
 
     private void Copy(Func<string> text, string? successTitle, string? successMessage, string failureTitle)

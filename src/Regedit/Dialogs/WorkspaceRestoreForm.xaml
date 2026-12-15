@@ -23,7 +23,7 @@
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>
-        <TextBlock Text="Add workspace and Open in new window keep your current tabs. Replace closes browser and search tabs after all targets are prepared. Tool tabs, note drafts and existing watches stay available." TextWrapping="Wrap" />
+        <TextBlock Text="Agregar área de trabajo y Abrir en una ventana nueva conservan tus pestañas actuales. Reemplazar cierra las pestañas del navegador y de búsqueda después de preparar todos los destinos. Las pestañas de herramientas, los borradores de notas y las vigilancias existentes siguen disponibles." TextWrapping="Wrap" />
         <CheckBox
             x:Name="ReplaceInput"
             AutomationProperties.AutomationId="WorkspaceReplaceTabs"

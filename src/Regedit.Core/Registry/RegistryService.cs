@@ -96,7 +96,7 @@ public sealed partial class RegistryService
         this.Mutate(
             JournalOperation.RenameKey, [
                 new JournalScope(location),
-                new JournalScope((location.Parent ?? throw new InvalidOperationException("Cannot rename a root hive.")).Child(name))
+                new JournalScope((location.Parent ?? throw new InvalidOperationException("No se puede cambiar el nombre de un subárbol raíz.")).Child(name))
             ], rename, cancellationToken);
     }
 
@@ -196,7 +196,7 @@ public sealed partial class RegistryService
         const RegistryRights rights = RegistryRights.QueryValues | RegistryRights.EnumerateSubKeys;
         using var hive = OpenRoot(location);
         RegistryKey? parent = hive.OpenSubKey(string.Empty, rights)
-                              ?? throw new UnauthorizedAccessException("Could not read the registry hive.");
+                              ?? throw new UnauthorizedAccessException("No se pudo leer el subárbol del Registro.");
         try
         {
             // Opening one component at a time prevents an intermediate registry link from redirecting the read.
@@ -284,7 +284,7 @@ public sealed partial class RegistryService
                 {
                     // A predefined hive handle can reopen the hive for writing when Handle is requested.
                     using var localRoot = location.Machine is null
-                        ? hive.OpenSubKey(string.Empty, read) ?? throw new UnauthorizedAccessException("Could not read the registry hive.")
+                        ? hive.OpenSubKey(string.Empty, read) ?? throw new UnauthorizedAccessException("No se pudo leer el subárbol del Registro.")
                         : null;
                     token.ThrowIfCancellationRequested();
                     var error = RegistryNative.OpenKey(
@@ -322,7 +322,7 @@ public sealed partial class RegistryService
         using var hive = OpenRoot(location);
         // Handle on a predefined RegistryKey reopens the hive for writing, even for a read-only query.
         using var root = hive.OpenSubKey(string.Empty, RegistryRights.QueryValues)
-                         ?? throw new IOException("Could not open the registry hive for reading.");
+                         ?? throw new IOException("No se pudo abrir el subárbol del Registro para lectura.");
         var localChild = location.Machine is null && location.SubKey.Length != 0;
         var access = (uint)RegistryRights.QueryValues | (uint)location.View;
         // Opening the local link itself keeps its counts and timestamp independent of the target.
@@ -824,7 +824,7 @@ public sealed partial class RegistryService
             start.ArgumentList.Add(argument);
         }
 
-        using var process = Process.Start(start) ?? throw new IOException("Could not start the Windows registry utility.");
+        using var process = Process.Start(start) ?? throw new IOException("No se pudo iniciar la utilidad de Registro de Windows.");
         var stdout = process.StandardOutput.ReadToEndAsync();
         var stderr = process.StandardError.ReadToEndAsync();
         await process.WaitForExitAsync();

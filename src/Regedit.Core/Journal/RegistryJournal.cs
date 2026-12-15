@@ -850,7 +850,7 @@ public sealed class RegistryJournal
         foreach (var key in before.Snapshot.Keys.OrderBy(key => key.Path.Count(c => c == '\\')).ThenBy(key => key.Path.Length))
         {
             var target = At(location, key.Path);
-            this._registry.CreateKey(target.Parent ?? throw new InvalidOperationException("Cannot restore a root hive."), target.Name);
+            this._registry.CreateKey(target.Parent ?? throw new InvalidOperationException("No se puede restaurar un subárbol raíz."), target.Name);
             foreach (var value in key.Values)
             {
                 this._registry.Write(target, value, null);

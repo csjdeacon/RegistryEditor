@@ -42,7 +42,7 @@ internal sealed class RegistryDialogs(MainWindow window) : IRegistryBranchDialog
             hint:
             "Uses your Windows credentials first. If sign-in fails or access is denied, Windows asks you to sign in with another account. The remote computer must allow Remote Registry connections.");
         return this.ShowFormAsync(
-            "Connect network registry", form, "Connect", () =>
+            "Connect network registry", form, "Conectar", () =>
             {
                 var computer = form.Value;
                 return NetworkRegistryConnection.ConnectAsync(window.Handle, computer, () => connect(computer));

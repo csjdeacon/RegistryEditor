@@ -32,7 +32,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <HyperlinkButton x:Name="PART_HistoryDismissAll" Content="Clear custom history" />
+            <HyperlinkButton x:Name="PART_HistoryDismissAll" Content="Borrar historial personalizado" />
             <ListView
                 x:Name="PART_HistoryList"
                 Grid.Row="1"
@@ -46,7 +46,7 @@
                 <TextBlock x:Name="PART_HistoryTitle" />
                 <TextBlock x:Name="PART_HistoryMessage" />
                 <StackPanel x:Name="PART_HistoryActions" Orientation="Horizontal" />
-                <HyperlinkButton x:Name="PART_HistoryDismiss" Content="Close this message" />
+                <HyperlinkButton x:Name="PART_HistoryDismiss" Content="Cerrar este mensaje" />
             </StackPanel>
         </Border>
     </DataTemplate>

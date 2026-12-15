@@ -50,7 +50,7 @@
                         Grid.Column="1"
                         AccessKey="N"
                         AutomationProperties.AutomationId="SearchValueNames"
-                        Content="Value names"
+                        Content="Nombres de valores"
                         IsChecked="{x:Bind ViewModel.Values, Mode=TwoWay}" />
                     <CheckBox
                         Grid.Row="1"

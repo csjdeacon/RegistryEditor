@@ -239,7 +239,7 @@ internal sealed partial class SearchResultsViewModel : InvestigationViewModel
             var coverage = anomalies ? this.DescribeAnomalyCoverage(result) : $"{result.SkippedKeys:N0} inaccessible keys skipped";
             var coverageStatus = coverage.Length == 0 ? string.Empty : coverage + " · ";
             this.Description = $"{result.Matches.Length:N0} matches · {coverageStatus}{journalStatus}{timestampStatus}{scope}";
-            this.EmptyTitle = anomalies ? "No anomalies found" : "No matches found";
+            this.EmptyTitle = anomalies ? "No se encontraron anomalías" : "No se encontraron coincidencias";
             this.EmptyDescription = anomalies
                 ? coverage
                 : this.Search.Options.Activity is SearchActivity.Inspected or SearchActivity.Either

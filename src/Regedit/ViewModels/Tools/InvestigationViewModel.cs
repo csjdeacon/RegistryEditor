@@ -50,7 +50,7 @@ internal abstract partial class InvestigationViewModel : WindowTab
     public virtual string DisplayEmptyTitle => this.Query.Length == 0 ? this.EmptyTitle : "No matching items";
 
     public virtual string DisplayEmptyDescription =>
-        this.Query.Length == 0 ? this.EmptyDescription : "Try another name, registry path or text.";
+        this.Query.Length == 0 ? this.EmptyDescription : "Prueba con otro nombre, ruta del Registro o texto.";
 
     public bool IsEmpty => this.DisplayRows.Count == 0;
 
@@ -123,19 +123,19 @@ internal abstract partial class InvestigationViewModel : WindowTab
     [RelayCommand(CanExecute = nameof(HasSelection))]
     private void CopyPaths()
     {
-        this.CopyText(ResultText.Paths(this.Selected), null, null, "Could not copy results");
+        this.CopyText(ResultText.Paths(this.Selected), null, null, "No se pudieron copiar los resultados");
     }
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
     private void CopyResults()
     {
-        this.CopyText(ResultText.Table(this.Selected, row => row.Title), null, null, "Could not copy results");
+        this.CopyText(ResultText.Table(this.Selected, row => row.Title), null, null, "No se pudieron copiar los resultados");
     }
 
     [RelayCommand]
     private void CopyExactBytes(RegistryValue value)
     {
-        this.CopyText(ResultText.Hex(value), "Exact bytes copied", ResultText.BytesCopied(value), "Could not copy exact bytes");
+        this.CopyText(ResultText.Hex(value), "Bytes exactos copiados", ResultText.BytesCopied(value), "No se pudieron copiar los bytes exactos");
     }
 
     protected void CopyText(string text, string? successTitle, string? successMessage, string failureTitle)

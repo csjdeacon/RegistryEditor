@@ -197,7 +197,7 @@ public sealed partial class ToolToolbar : UserControl
         this.ColumnsChoice.IsChecked = this.ShowColumns;
         this.RowsChoice.IsChecked = !this.ShowColumns;
         this.ViewIcon.Glyph = this._viewIcon.Glyph = this.ShowColumns ? "\U000F0764" : "\uE03E";
-        var name = this.ShowColumns ? "Columns" : "Stacked rows";
+        var name = this.ShowColumns ? "Columnas" : "Stacked rows";
         AutomationProperties.SetName(this.ViewButton, "List presentation: " + name);
         ToolTipService.SetToolTip(this.ViewButton, name);
         this.PresentationChanged?.Invoke(this, EventArgs.Empty);

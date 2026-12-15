@@ -189,7 +189,7 @@ public sealed partial class BrowserViewModel
                 }
                 else
                 {
-                    this.HistoryNotice?.Invoke("Cannot " + verb.ToLowerInvariant(), ex.Message, true);
+                    this.HistoryNotice?.Invoke("No se puede " + verb.ToLowerInvariant(), ex.Message, true);
                 }
 
                 return;
@@ -234,7 +234,7 @@ public sealed partial class BrowserViewModel
         {
             this.EditFailed?.Invoke(ex);
             this.HistoryNotice?.Invoke(
-                "Couldn't refresh the view", "The registry has changed. Review the Journal to confirm the result.\n" + ex.Message, true);
+                "No se pudo actualizar la vista", "El Registro ha cambiado. Revisa el Diario para confirmar el resultado.\n" + ex.Message, true);
             return false;
         }
     }

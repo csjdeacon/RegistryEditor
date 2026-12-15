@@ -25,9 +25,9 @@ public sealed partial class RegistryEditDialog : UserControl
             case RegistryNamePrompt name:
                 var (title, subject, header, primary) = name.Operation switch
                 {
-                    RegistryNameOperation.CreateKey => ("New key", null, "Key name", "Create"),
-                    RegistryNameOperation.Rename => ("Rename", null, "New name", "Rename"),
-                    RegistryNameOperation.Paste => ("Paste into", name.PasteDestination, "Name of the copy", "Paste"),
+                    RegistryNameOperation.CreateKey => ("Nueva clave", null, "Nombre de la clave", "Create"),
+                    RegistryNameOperation.Rename => ("Cambiar nombre", null, "New name", "Cambiar nombre"),
+                    RegistryNameOperation.Paste => ("Paste into", name.PasteDestination, "Name of the copy", "Pegar"),
                     RegistryNameOperation.DuplicateValue => ("Duplicate value", null, "Name of the copy", "Duplicate"),
                     _ => throw new ArgumentOutOfRangeException(nameof(prompt))
                 };
@@ -53,7 +53,7 @@ public sealed partial class RegistryEditDialog : UserControl
                 this.ValueEditorHost.Content = content;
                 this.ValueEditorHost.Visibility = Visibility.Visible;
                 this._layout = new DialogLayout(
-                    editor.Title, this, editor.IsCreating ? "Create" : "Save",
+                    editor.Title, this, editor.IsCreating ? "Create" : "Guardar",
                     subject: editor.IsCreating ? null : editor.DisplayName, subtitle: editor.TypeName, help: ValueTypeHelp)
                 {
                     OnOpened = content.FocusEditor,
@@ -71,7 +71,7 @@ public sealed partial class RegistryEditDialog : UserControl
             case RegistryDeletePrompt delete:
                 this.DeleteMessage.Text = delete.Message;
                 this.DeleteMessage.Visibility = Visibility.Visible;
-                this._layout = new DialogLayout(delete.Title, this, "Delete", defaultButton: ContentDialogButton.Close, warning: true);
+                this._layout = new DialogLayout(delete.Title, this, "Eliminar", defaultButton: ContentDialogButton.Close, warning: true);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(prompt));

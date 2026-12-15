@@ -30,9 +30,9 @@ internal sealed partial class ValueInspectorViewModel : ObservableObject
 
     public string Name => this._entry.Name;
 
-    public string NameLabel => this.HasNavigationIcon ? "Key name" : "Value name";
+    public string NameLabel => this.HasNavigationIcon ? "Nombre de la clave" : "Nombre del valor";
 
-    public string CopyNameLabel => this.HasNavigationIcon ? "Copy key name" : "Copy value name";
+    public string CopyNameLabel => this.HasNavigationIcon ? "Copy key name" : "Copiar nombre del valor";
 
     public bool HasText => this._entry.HasStringIcon || this._entry.HasLinkIcon;
 

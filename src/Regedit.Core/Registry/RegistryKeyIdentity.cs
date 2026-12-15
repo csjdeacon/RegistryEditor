@@ -112,7 +112,7 @@ internal static class RegistryKeyIdentity
 
             if (status is not (bufferTooSmall or bufferOverflow) || length < sizeof(int))
             {
-                throw new IOException($"Could not identify the registry key (NTSTATUS 0x{status:X8}).");
+                throw new IOException($"No se pudo identificar la clave del Registro (NTSTATUS 0x{status:X8}).");
             }
 
             buffer = new byte[length];

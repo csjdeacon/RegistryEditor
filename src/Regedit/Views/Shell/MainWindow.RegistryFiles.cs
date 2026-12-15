@@ -127,7 +127,7 @@ public sealed partial class MainWindow
             this.Logger.LogFailure(LogLevel.Warning, "Open dropped registry file", ex);
             if (openPreview)
             {
-                this.ShowApplicationNotice("Couldn't open registry file", ex.Message, NoticeKind.Error);
+                this.ShowApplicationNotice("No se pudo abrir el archivo del Registro", ex.Message, NoticeKind.Error);
             }
         }
         finally

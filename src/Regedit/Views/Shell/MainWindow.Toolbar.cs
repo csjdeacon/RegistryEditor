@@ -29,58 +29,58 @@ public sealed partial class MainWindow
         this.ToolbarCommands =
         [
             (ToolbarButtons.Favorites,
-                new ToolCommand("Favorites", Symbol.Favorite)
+                new ToolCommand("Favoritos", Symbol.Favorite)
                 {
                     IconSource = new FontIconSource { Glyph = "\uE728", FontSize = 16 },
                     AutomationId = "ToolbarFavorites",
-                    ToolTip = "Show Favorites",
+                    ToolTip = "Mostrar Favoritos",
                     Command = new RelayCommand(this.ShowFavorites),
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Favorites)
                 }),
             (ToolbarButtons.Notes,
-                new ToolCommand("Notes", Symbol.Edit)
+                new ToolCommand("Notas", Symbol.Edit)
                 {
                     IconSource = new FontIconSource
                     {
                         FontFamily = new FontFamily(ToolPresentation.FluentSystemIconsFontFamily), Glyph = "\uF56B"
                     },
                     AutomationId = "ToolbarNotes",
-                    ToolTip = "Open Notes in the right sidebar",
+                    ToolTip = "Abrir Notas en la barra lateral derecha",
                     Command = new RelayCommand(() => this.ShowTools(ToolKind.Notes, true)),
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Notes)
                 }),
             (ToolbarButtons.Watches,
-                new ToolCommand("Watches", Symbol.View)
+                new ToolCommand("Vigilancias", Symbol.View)
                 {
                     IconSource = new FontIconSource { Glyph = "\uE7B3" },
                     AutomationId = "ToolbarWatches",
-                    ToolTip = "Open Watches in the bottom panel",
+                    ToolTip = "Abrir Vigilancias en el panel inferior",
                     Command = this.ViewModel.OpenToolCommand,
                     CommandParameter = ToolKind.Watches,
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Watches)
                 }),
             (ToolbarButtons.Journal,
-                new ToolCommand("Change journal", Symbol.Clock)
+                new ToolCommand("Diario de cambios", Symbol.Clock)
                 {
                     AutomationId = "ToolbarJournal",
-                    ToolTip = "Open the change journal in the bottom panel",
+                    ToolTip = "Abrir el diario de cambios en el panel inferior",
                     Command = this.ViewModel.OpenToolCommand,
                     CommandParameter = ToolKind.Journal,
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Journal)
                 }),
             (ToolbarButtons.SavedSearches,
-                new ToolCommand("Saved searches", Symbol.Find)
+                new ToolCommand("Búsquedas guardadas", Symbol.Find)
                 {
                     AutomationId = "ToolbarSavedSearches",
-                    ToolTip = "Open saved searches",
+                    ToolTip = "Abrir búsquedas guardadas",
                     Command = this.ViewModel.OpenSavedSearchesCommand,
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.SavedSearches)
                 }),
             (ToolbarButtons.Workspaces,
-                new ToolCommand("Workspaces", Symbol.Folder)
+                new ToolCommand("Áreas de trabajo", Symbol.Folder)
                 {
                     AutomationId = "ToolbarWorkspaces",
-                    ToolTip = "Open workspaces",
+                    ToolTip = "Abrir áreas de trabajo",
                     Command = this.ViewModel.OpenWorkspacesCommand,
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Workspaces)
                 }),
@@ -89,25 +89,25 @@ public sealed partial class MainWindow
                 {
                     IconSourceFactory = static () => ToolRowResources.AgentChatToolIcon,
                     AutomationId = "ToolbarAgentChat",
-                    ToolTip = "Open Agent chat in the right sidebar",
+                    ToolTip = "Abrir el chat del agente en la barra lateral derecha",
                     Command = new RelayCommand(() => this.ShowTools(ToolKind.Agent, true)),
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.AgentChat)
                 }),
             (ToolbarButtons.Sidebar,
-                new ToolCommand("Right sidebar", Symbol.DockRight)
+                new ToolCommand("Barra lateral derecha", Symbol.DockRight)
                 {
                     AutomationId = "ToolbarSidebar",
-                    ToolTip = "Show or hide the right sidebar (F9)",
+                    ToolTip = "Mostrar u ocultar la barra lateral derecha (F9)",
                     IsToggle = true,
                     ShortcutText = "F9",
                     Command = new RelayCommand(() => this.ToggleTools()),
                     Attach = control => this.AttachToolbarButton(control, ToolbarButtons.Sidebar)
                 }),
             (ToolbarButtons.BottomPanel,
-                new ToolCommand("Bottom panel", Symbol.DockBottom)
+                new ToolCommand("Panel inferior", Symbol.DockBottom)
                 {
                     AutomationId = "ToolbarBottomPanel",
-                    ToolTip = "Show or hide the bottom panel (Ctrl+J)",
+                    ToolTip = "Mostrar u ocultar el panel inferior (Ctrl+J)",
                     IsToggle = true,
                     ShortcutText = "Ctrl+J",
                     Command = new RelayCommand(this.ToggleBottomPane),
@@ -125,7 +125,7 @@ public sealed partial class MainWindow
             if (button == ToolbarButtons.Favorites)
             {
                 command.Flyout = this.Settings.OpenFavoritesMenu ? this._favoritesMenu : null;
-                command.ToolTip = this.Settings.OpenFavoritesMenu ? "Show favorites menu" : "Show Favorites";
+                command.ToolTip = this.Settings.OpenFavoritesMenu ? "Mostrar menú de Favoritos" : "Mostrar Favoritos";
             }
             else if (button == ToolbarButtons.AgentChat)
             {
@@ -160,7 +160,7 @@ public sealed partial class MainWindow
             {
                 var usage = new MenuFlyoutItem
                 {
-                    Text = "Registry Usage",
+                    Text = "Uso del Registro",
                     Icon = new FontIcon { Glyph = "\uEB05" },
                     IsEnabled = this.ViewModel.ContextLocation is { IsComputer: false }
                 };
@@ -174,10 +174,19 @@ public sealed partial class MainWindow
 
                 if (this.ViewModel.InspectionHistory is not null)
                 {
-                    var inspections = new MenuFlyoutItem { Text = "Recently inspected…", Icon = new SymbolIcon(Symbol.Clock) };
+                    var inspections = new MenuFlyoutItem { Text = "Inspeccionados recientemente…", Icon = new SymbolIcon(Symbol.Clock) };
                     inspections.Click += async (_, _) => await this.ShowRecentInspectionsAsync();
                     items.Add(inspections);
                 }
+
+                var contextMenuEditor = new MenuFlyoutItem
+                {
+                    Text = "Editor de menús contextuales…",
+                    Icon = new FontIcon { Glyph = "\uE8A7" }
+                };
+                AutomationProperties.SetAutomationId(contextMenuEditor, "ToolsContextMenuEditor");
+                contextMenuEditor.Click += (_, _) => this.RunAfterMenuCloses(menu, () => this.ViewModel.OpenContextMenuEditor());
+                items.Add(contextMenuEditor);
 
                 items.Add(this.CreatePowerShellMenuItem());
             }
@@ -214,7 +223,7 @@ public sealed partial class MainWindow
         }
 
         items.Add(new MenuFlyoutSeparator());
-        var customize = new MenuFlyoutItem { Text = "Customize toolbar…", Icon = new SymbolIcon(Symbol.Setting) };
+        var customize = new MenuFlyoutItem { Text = "Personalizar barra de herramientas…", Icon = new SymbolIcon(Symbol.Setting) };
         customize.Click += (_, _) => this.CustomizeToolbar();
         items.Add(customize);
     }
@@ -255,12 +264,12 @@ public sealed partial class MainWindow
     internal MenuFlyout CreateToolbarContextMenu(ToolbarButtons button = ToolbarButtons.None)
     {
         var menu = new MenuFlyout { Placement = FlyoutPlacementMode.BottomEdgeAlignedLeft };
-        var customize = new MenuFlyoutItem { Text = "Customize", Icon = new SymbolIcon(Symbol.Setting) };
+        var customize = new MenuFlyoutItem { Text = "Personalizar", Icon = new SymbolIcon(Symbol.Setting) };
         customize.Click += (_, _) => this.CustomizeToolbar();
         menu.Items.Add(customize);
         if (button != ToolbarButtons.None)
         {
-            var hide = new MenuFlyoutItem { Text = "Hide from toolbar", Icon = new FontIcon { Glyph = SymbolGlyphs.Get(Symbol.Cancel) } };
+            var hide = new MenuFlyoutItem { Text = "Ocultar de la barra de herramientas", Icon = new FontIcon { Glyph = SymbolGlyphs.Get(Symbol.Cancel) } };
             hide.Click += (_, _) =>
             {
                 this.Preferences.HideToolbarButtonCommand.Execute(button);

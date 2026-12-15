@@ -1,91 +1,91 @@
-# Changelog
+# Registro de cambios
 
 ## 0.3.0 - 2026-12-12
 
-### Added
+### Agregado
 
-- *Agent chat (preview)* can explain a key, compare registry views, or run the anomaly scanner. Press Ctrl+Shift+J or type `@agent` followed by a question in the address bar. Connect GitHub Copilot, Codex, Claude Code, or a custom Agent Client Protocol (ACP) agent in Settings.
-- *Chat context* follows the current key. Pin it, drag in another key, attach a text file, or opt in to sharing registry notes. By default, the agent must ask before reading outside the current scope.
-- *Change proposals* let you review edits to existing values and a key rename together. Check the original and proposed values, confirm the destination path, and choose whether to apply the changes. You can save value-only proposals as `.reg` files.
-- *Saved chats* keep drafts and proposals across windows and restarts. Return to the source tab, rename a chat, or copy or save the conversation as Markdown.
-- *All changes* groups entries by key in the registry file preview. Press Alt+4 to see changes across the file. Switch back to the preview tree to inspect one key at a time.
+- *Chat del agente (versión preliminar)* puede explicar una clave, comparar vistas del Registro o ejecutar el analizador de anomalías. Pulsa Ctrl+Mayús+J o escribe `@agent` seguido de una pregunta en la barra de direcciones. Conecta GitHub Copilot, Codex, Claude Code o un agente personalizado del Protocolo de Cliente Agente (ACP) en Configuración.
+- *Contexto del chat* sigue la clave actual. Fíjala, arrastra otra clave, adjunta un archivo de texto o activa la opción de compartir notas del Registro. Por defecto, el agente debe preguntar antes de leer fuera del ámbito actual.
+- *Propuestas de cambio* permiten revisar juntas las ediciones de valores existentes y el cambio de nombre de una clave. Comprueba los valores originales y propuestos, confirma la ruta de destino y elige si aplicar los cambios. Puedes guardar las propuestas solo de valores como archivos `.reg`.
+- *Chats guardados* conservan borradores y propuestas entre ventanas y reinicios. Vuelve a la pestaña de origen, cambia el nombre de un chat o copia o guarda la conversación como Markdown.
+- *Todos los cambios* agrupa las entradas por clave en la vista previa del archivo del Registro. Pulsa Alt+4 para ver los cambios de todo el archivo. Vuelve al árbol de vista previa para inspeccionar una clave cada vez.
 
-### Fixed
+### Corregido
 
-- *Change Journal* keeps Undo on the key it checked, even if another key takes its place at the same path.
-- *Key rename proposals* detect changes to the source key’s values or immediate subkey names even when the last-write timestamp stays the same.
-- *Taskbar grouping* keeps modal dialogs with the main window. Registry file previews stay independently accessible and group with Registry Editor.
-- *Debug builds* compile with XAML binding diagnostics enabled for the registry tree and list.
+- *Diario de cambios* mantiene Deshacer en la clave que comprobó, aunque otra clave ocupe la misma ruta.
+- *Propuestas de cambio de nombre de clave* detectan cambios en los valores de la clave de origen o en los nombres de sus subclaves inmediatas aunque la marca de tiempo de última escritura sea la misma.
+- *Agrupación en la barra de tareas* mantiene los diálogos modales con la ventana principal. Las vistas previas de archivos del Registro siguen siendo accesibles por separado y se agrupan con el Editor del Registro.
+- *Compilaciones de depuración* se compilan con diagnósticos de enlace XAML habilitados para el árbol y la lista del Registro.
 
 ## 0.2.0 - 2026-12-02
 
-### Added
+### Agregado
 
-- *Registry file preview* shows a `.reg` file’s instructions alongside its highlighted source. Open or drop a file, edit it, and jump from a problem to its line. Save the file or import it into the selected 32-bit or 64-bit view. The preview also shows follow-up reminders supplied by the file.
-- *Tab tear-out* lets you drag registry tabs into new or existing windows. The Move tab to menu works with registry tabs and supported tool pages. Open a saved workspace in its own window and access the same Favorites across windows.
-- *Omnibox shortcuts* let you switch tabs, find favorites and recent locations, search the registry, or run commands. Type `?` for search or `>` for commands. Breadcrumb menus can also filter hives, ancestors, and child keys by name.
-- *Advanced search* can filter by key last-write date, values you edited, or values you explicitly inspected. Inspection history is opt-in. Combine key names, value names, data, and notes in a query, copy the query from results, or save it for reuse.
-- *Find anomalies* scans a branch or all hives for malformed value data, unusual key and value names, broken registry links, and VirtualStore copies. Start a read-only scan from the registry browser or omnibox.
-- *Registry Usage* ranks subkeys by stored value bytes and shows recursive key and value counts. Drill down to a subkey and use Back, Forward, or Up to explore the results.
-- *Value notes* can apply to an individual value or to values with the same name across a branch. Shared notes can also match type and byte length. The inspector shows matching notes, and the Notes organizer searches names, paths, and note text.
-- *Binary editing* uses synchronized hex and ASCII panes with byte-level Undo and Redo, insert and overwrite paste, and Go to offset. The raw-byte viewer and byte interpreter use the same control.
-- *PowerShell integration* is experimental and off by default. Regedit asks for confirmation the first time you enable the terminal. With PowerShell 7, open a shell at a local registry key, send the current key in either direction, or let the browser follow the shell. Review generated scripts before running them. Windows PowerShell 5.1 is available as an optional fallback.
-- *Favorites shortcuts* let you open bookmarks and browse folders from an optional bar or toolbar dropdown. Switch open folder menus on hover, organize favorites by drag and drop, and pin or unpin toolbar shortcuts directly from Tools.
-- *Rectangle selection* lets you select registry rows by dragging across them. You can also use row checkboxes or Select All. Drag selected entry names to copy their paths as text. The status bar shows how many rows match a filter, and the status bar, inline preview, and detail pane show selection counts.
-- *Close confirmation* is optional. When enabled, it asks before closing a window with multiple tabs, including tabs in the bottom panel.
+- *Vista previa de archivos del Registro* muestra las instrucciones de un archivo `.reg` junto a su código resaltado. Abre o arrastra un archivo, edítalo y salta de un problema a su línea. Guarda el archivo o impórtalo en la vista de 32 o 64 bits seleccionada. La vista previa también muestra los recordatorios de seguimiento proporcionados por el archivo.
+- *Extraer pestaña* permite arrastrar pestañas del Registro a ventanas nuevas o existentes. El menú Mover pestaña a funciona con pestañas del Registro y páginas de herramientas compatibles. Abre un área de trabajo guardada en su propia ventana y accede a los mismos Favoritos desde distintas ventanas.
+- *Atajos del omnibox* permiten cambiar de pestaña, encontrar favoritos y ubicaciones recientes, buscar en el Registro o ejecutar comandos. Escribe `?` para buscar o `>` para ejecutar comandos. Los menús de migas de pan también pueden filtrar hives, antecesores y claves secundarias por nombre.
+- *Búsqueda avanzada* puede filtrar por fecha de última escritura de la clave, valores que editaste o valores que inspeccionaste explícitamente. El historial de inspecciones es opcional. Combina nombres de claves, nombres de valores, datos y notas en una consulta, copia la consulta desde los resultados o guárdala para reutilizarla.
+- *Buscar anomalías* examina una rama o todos los hives en busca de datos de valores mal formados, nombres inusuales de claves y valores, vínculos rotos del Registro y copias de VirtualStore. Inicia un examen de solo lectura desde el navegador del Registro o el omnibox.
+- *Uso del Registro* clasifica las subclaves según los bytes de valor almacenados y muestra recuentos recursivos de claves y valores. Profundiza en una subclave y usa Atrás, Adelante o Subir para explorar los resultados.
+- *Notas de valores* pueden aplicarse a un valor individual o a valores con el mismo nombre en una rama. Las notas compartidas también pueden coincidir por tipo y longitud de bytes. El inspector muestra las notas coincidentes y el organizador de Notas busca nombres, rutas y texto de notas.
+- *Edición binaria* usa paneles hexadecimales y ASCII sincronizados con Deshacer y Rehacer a nivel de byte, inserción y sobrescritura al pegar, e Ir al desplazamiento. El visor de bytes sin procesar y el intérprete de bytes usan el mismo control.
+- *Integración con PowerShell* es experimental y está desactivada por defecto. Regedit pide confirmación la primera vez que habilitas la terminal. Con PowerShell 7, abre un shell en una clave local del Registro, envía la clave actual en cualquier dirección o haz que el navegador siga al shell. Revisa los scripts generados antes de ejecutarlos. Windows PowerShell 5.1 está disponible como alternativa opcional.
+- *Atajos de Favoritos* permiten abrir marcadores y examinar carpetas desde una barra opcional o un menú desplegable de la barra de herramientas. Cambia entre menús de carpetas abiertos al pasar el cursor, organiza favoritos arrastrando y sueltalos, y ancla o desancla accesos directos de la barra de herramientas directamente desde Herramientas.
+- *Selección rectangular* permite seleccionar filas del Registro arrastrando sobre ellas. También puedes usar casillas de verificación o Seleccionar todo. Arrastra los nombres de las entradas seleccionadas para copiar sus rutas como texto. La barra de estado muestra cuántas filas coinciden con un filtro, y la barra de estado, la vista previa en línea y el panel de detalles muestran los recuentos de selección.
+- *Confirmación de cierre* es opcional. Cuando está habilitada, pregunta antes de cerrar una ventana con varias pestañas, incluidas las pestañas del panel inferior.
 
-### Changed
+### Cambiado
 
-- *In-app notifications* show operation progress, cancellation, and follow-up actions over the workspace. Reopen earlier messages from Recent notifications.
-- *Registry exports* and snapshot patches use quoted strings, `dword:` values, and wrapped hex lines like Windows Registry Editor. Values that cannot be represented losslessly as text retain their exact bytes in hex.
-- *Forward button visibility* now defaults to When available, which shows the button when the tab has forward history. Choose Always or Never in Settings. Existing visibility preferences are preserved.
-- *Omnibox suggestions* rank exact and prefix matches first and show favorites, recent locations, and hives when the field is empty. The separate search box is optional, and Ctrl+F opens omnibox search when it is hidden.
-- *Search results* keep up to 16 MiB of full value data per search alongside compact previews. Choose Inspect current value to read the latest value from the registry.
-- *Large registry lists* do less work while scrolling, selecting rows, and navigating. Moving on cancels pending reads, and closing browser tabs releases their list and tree data.
-- *Registry dialogs* have clearer layouts.
-- *The app icon* is easier to distinguish at caption and taskbar sizes.
-- *Runtime updates* bring the self-contained app to .NET 11 and Windows App SDK 2.6.5.
+- *Notificaciones dentro de la aplicación* muestran el progreso de las operaciones, la cancelación y las acciones de seguimiento sobre el área de trabajo. Vuelve a abrir mensajes anteriores desde Notificaciones recientes.
+- *Exportaciones del Registro* y parches de instantáneas usan cadenas entre comillas, valores `dword:` y líneas hexadecimales ajustadas como el Editor del Registro de Windows. Los valores que no pueden representarse sin pérdida como texto conservan sus bytes exactos en hexadecimal.
+- *Visibilidad del botón Adelante* ahora usa por defecto Cuando esté disponible, que muestra el botón cuando la pestaña tiene historial hacia adelante. Elige Siempre o Nunca en Configuración. Se conservan las preferencias existentes de visibilidad.
+- *Sugerencias del omnibox* priorizan las coincidencias exactas y por prefijo, y muestran favoritos, ubicaciones recientes y hives cuando el campo está vacío. El cuadro de búsqueda independiente es opcional y Ctrl+F abre la búsqueda del omnibox cuando está oculto.
+- *Resultados de búsqueda* conservan hasta 16 MiB de datos completos de valores por búsqueda junto a vistas previas compactas. Elige Inspeccionar valor actual para leer el valor más reciente del Registro.
+- *Listas grandes del Registro* hacen menos trabajo al desplazarse, seleccionar filas y navegar. Al avanzar se cancelan las lecturas pendientes, y al cerrar pestañas del navegador se liberan sus datos de lista y árbol.
+- *Diálogos del Registro* tienen diseños más claros.
+- *El icono de la aplicación* es más fácil de distinguir en tamaños de título y barra de tareas.
+- *Actualizaciones del entorno de ejecución* llevan la aplicación autónoma a .NET 11 y Windows App SDK 2.6.5.
 
-### Fixed
+### Corregido
 
-- *Snapshot comparison* returns control to the window after it finishes.
-- *Toolbar menus* show submenu arrows in overflow again, and the Tools menu opens without crashing in Native AOT builds.
-- *Keyboard focus* stays in the registry list after address-bar navigation and Undo or Redo. Returning through history restores the selected row.
-- *Favorites folder selection* now follows the folder you click in the organizer and sidebar.
-- *Status bar buttons* respond to clicks again.
-- *Registry list scrolling* keeps the vertical scrollbar at the edge of wide lists. Fast scrolling in light and dark themes no longer flashes the list background.
-- *The tab strip* keeps overflowing tabs clear of the window caption buttons.
+- *Comparación de instantáneas* devuelve el control a la ventana cuando termina.
+- *Menús de la barra de herramientas* muestran de nuevo flechas de submenú en el desbordamiento, y el menú Herramientas se abre sin fallar en compilaciones Native AOT.
+- *Foco del teclado* permanece en la lista del Registro después de navegar desde la barra de direcciones y de Deshacer o Rehacer. Volver por el historial restaura la fila seleccionada.
+- *Selección de carpetas en Favoritos* ahora sigue la carpeta que haces clic en el organizador y en la barra lateral.
+- *Botones de la barra de estado* responden de nuevo a los clics.
+- *Desplazamiento de la lista del Registro* mantiene la barra vertical en el borde de las listas anchas. El desplazamiento rápido en temas claro y oscuro ya no hace parpadear el fondo de la lista.
+- *La tira de pestañas* mantiene las pestañas desbordadas lejos de los botones de título de la ventana.
 
 ## 0.1.0 - 2026-11-16
 
-Initial release of Modern Registry Editor.
+Versión inicial del Editor del Registro Moderno.
 
-### Added
+### Agregado
 
-- Native Windows registry editor with 32-bit and 64-bit registry views, a lazy-loading tree, breadcrumbs, address suggestions, and independent navigation history for each tab.
-- Tab reordering and duplication, tab context menus, reopening closed registry tabs, middle-click navigation, and session restoration.
-- Flexible registry path input and **Copy path as…** for PowerShell drive paths, provider paths, and `.reg` headers. Switch between matching local HKCU and HKLM paths or follow supported registry links.
-- Sortable, filterable lists with resizable, reorderable, and selectable columns, including key last-modified times, child counts, notes, and link targets. Remembered layouts, optional parent rows, and automatic or manual tree synchronization.
-- Create, copy, delete, and rename keys and values, including inline rename and value duplication that preserves the type and exact bytes.
-- String, multi-string, DWORD, QWORD, and raw-byte editors, including uncommon registry types. Hex and ASCII views, decimal and hexadecimal numeric readouts, optional input conversions, and explicit multiline string editing.
-- Per-tab Undo and Redo with Ctrl+Z and Ctrl+Y, conflict checks, and links to blocked edits in the journal. Text fields retain their own editing shortcuts.
-- Progressive registry searches with value-type filters, cancellation that retains matches, named saved searches, result filtering, and F3 navigation through the active result set.
-- Resizable value inspector beside or below the registry list, with full text, hex and ASCII data, numeric interpretations, GUIDs, and timestamps. Reveal supported local file paths in File Explorer.
-- Branch snapshots, comparison of saved snapshots with the live registry, and export of selected differences as `.reg` patches.
-- Persistent change journal with before-and-after data, conflict-checked revert, archive filters, and raw-byte comparison.
-- Live watches for local keys and individual values, with timestamped before-and-after data, pause viewing, follow latest, stop, and restart controls.
-- Copy selected snapshot differences, journal entries, or watch observations as PowerShell or `reg.exe` scripts.
-- Favorites organized into folders, searchable key notes with automatic saving and retry, and named workspaces containing registry tabs, searches, and watch definitions.
-- Favorites and Notes in a resizable right sidebar, plus a shared bottom panel for Search, Journal, and Watches. Move tools between panels and main tabs without losing their context.
-- Import and export `.reg` files, export the entire registry, save/load/unload native hives, and print a key, branch, or the entire registry.
-- Native Windows permissions dialogs, administrator launch, `regedit2://` links, and taskbar Jump List shortcuts for new windows and favorites.
-- Preview support for remote registry connections, including alternate Windows credentials kept in memory while the connection is in use.
-- Configurable web search for key paths and value names using Bing, Google, DuckDuckGo, or a custom URL. Queries exclude value data and remote computer names and anonymize user SIDs under HKEY_USERS.
-- System, light, and dark appearance with Mica or Acrylic backdrops, customizable toolbar buttons, data fonts, list spacing, address display, and status bar visibility.
-- Keyboard navigation, an in-app shortcut reference, Help and About, Fluent icons, and teal cube-pyramid app artwork.
-- Local diagnostic logs, recovery backups for unreadable settings, and separate user and developer documentation.
+- Editor nativo del Registro de Windows con vistas de 32 y 64 bits, árbol de carga diferida, migas de pan, sugerencias de dirección e historial de navegación independiente para cada pestaña.
+- Reordenación y duplicación de pestañas, menús contextuales de pestañas, reapertura de pestañas cerradas del Registro, navegación con clic central y restauración de sesión.
+- Entrada flexible de rutas del Registro y **Copiar ruta como…** para rutas de unidades de PowerShell, rutas del proveedor y encabezados `.reg`. Cambia entre rutas locales coincidentes de HKCU y HKLM o sigue vínculos del Registro compatibles.
+- Listas ordenables y filtrables con columnas redimensionables, reordenables y seleccionables, incluidas horas de última modificación de claves, recuentos de elementos secundarios, notas y destinos de vínculos. Diseños recordados, filas principales opcionales y sincronización automática o manual del árbol.
+- Crear, copiar, eliminar y renombrar claves y valores, incluido el cambio de nombre en línea y la duplicación de valores que conserva el tipo y los bytes exactos.
+- Editores de cadena, cadena múltiple, DWORD, QWORD y bytes sin procesar, incluidos tipos de Registro poco comunes. Vistas hexadecimal y ASCII, lecturas numéricas decimales y hexadecimales, conversiones de entrada opcionales y edición explícita de cadenas multilínea.
+- Deshacer y Rehacer por pestaña con Ctrl+Z y Ctrl+Y, comprobaciones de conflictos y vínculos a ediciones bloqueadas en el diario. Los campos de texto conservan sus propios atajos de edición.
+- Búsquedas progresivas en el Registro con filtros por tipo de valor, cancelación que conserva coincidencias, búsquedas guardadas con nombre, filtrado de resultados y navegación con F3 por el conjunto de resultados activo.
+- Inspector de valores redimensionable junto a o debajo de la lista del Registro, con texto completo, datos hexadecimales y ASCII, interpretaciones numéricas, GUID y marcas de tiempo. Muestra rutas de archivos locales compatibles en el Explorador de archivos.
+- Instantáneas de ramas, comparación de instantáneas guardadas con el Registro activo y exportación de diferencias seleccionadas como parches `.reg`.
+- Diario de cambios persistente con datos anteriores y posteriores, reversión con comprobación de conflictos, filtros de archivo y comparación de bytes sin procesar.
+- Vigilancias activas de claves locales y valores individuales, con datos anteriores y posteriores con marca de tiempo, pausa de la vista, seguimiento del más reciente, detención y reinicio.
+- Copiar diferencias de instantáneas, entradas del diario u observaciones de vigilancias como scripts de PowerShell o `reg.exe`.
+- Favoritos organizados en carpetas, notas de claves buscables con guardado automático y reintento, y áreas de trabajo con nombre que contienen pestañas del Registro, búsquedas y definiciones de vigilancias.
+- Favoritos y Notas en una barra lateral derecha redimensionable, además de un panel inferior compartido para Búsqueda, Diario y Vigilancias. Mueve herramientas entre paneles y pestañas principales sin perder su contexto.
+- Importar y exportar archivos `.reg`, exportar todo el Registro, guardar, cargar y descargar hives nativos e imprimir una clave, una rama o todo el Registro.
+- Diálogos nativos de permisos de Windows, inicio como administrador, vínculos `regedit2://` y accesos directos de Jump List en la barra de tareas para ventanas nuevas y favoritos.
+- Compatibilidad preliminar con conexiones remotas al Registro, incluidas credenciales alternativas de Windows conservadas en memoria mientras dura la conexión.
+- Búsqueda web configurable para rutas de claves y nombres de valores con Bing, Google, DuckDuckGo o una URL personalizada. Las consultas excluyen datos de valores y nombres de equipos remotos y anonimizan los SID de usuario bajo HKEY_USERS.
+- Apariencia del sistema, clara y oscura con fondos Mica o Acrílico, botones de barra de herramientas personalizables, fuentes de datos, espaciado de lista, visualización de direcciones y visibilidad de la barra de estado.
+- Navegación por teclado, referencia de atajos dentro de la aplicación, Ayuda y acerca de, iconos Fluent y arte de aplicación de cubo-pirámide verde azulado.
+- Registros de diagnóstico locales, copias de seguridad de recuperación para configuración ilegible y documentación separada para usuarios y desarrolladores.
 
-### Packaging
+### Empaquetado
 
-- Self-contained Native AOT release build profiles for x64 and ARM64, with portable ZIP archives and separate debug symbols.
-- Inno Setup installer tooling for per-user or per-machine installation, protocol registration, upgrades, and uninstall that retains user settings, with production signing support.
+- Perfiles de compilación de versión autónoma Native AOT para x64 y ARM64, con archivos ZIP portátiles y símbolos de depuración separados.
+- Herramientas de instalador Inno Setup para instalación por usuario o por equipo, registro de protocolo, actualizaciones y desinstalación que conserva la configuración del usuario, con compatibilidad con firma de producción.

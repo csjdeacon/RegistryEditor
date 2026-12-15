@@ -1,69 +1,69 @@
 <div align="center">
 
 <img src="./art/logo.svg" alt="" width="96" height="96">
-<h1>Modern Registry Editor</h1>
+<h1>Editor del Registro Moderno</h1>
 
-Browse the Windows registry in tabs, undo edits, and watch keys change in real time.
+Explora el Registro de Windows en pestañas, deshace cambios y observa cómo cambian las claves en tiempo real.
 
-[Download for Windows](https://github.com/jiripolasek/RegistryEditor/releases/latest) · [User guide](docs/user/Guide.md) · [Project website](https://registryeditor.jiripolasek.com/)
+[Descargar para Windows](https://github.com/jiripolasek/RegistryEditor/releases/latest) · [Guía del usuario](docs/user/Guide.md) · [Sitio web del proyecto](https://registryeditor.jiripolasek.com/)
 
 </div>
 
-![Modern Registry Editor showing the selected BatchSize DWORD and its value in the preview pane](./art/screenshot_03.png)
+![Editor del Registro Moderno mostrando el valor DWORD BatchSize seleccionado y su valor en el panel de vista previa](./art/screenshot_03.png)
 
-## Features
+## Características
 
-### Browse and edit
+### Explorar y editar
 
-- *Browse in tabs* and drag them between windows. Save tabs, searches, and watches as a workspace.
-- *Search* names, value data, and notes. Filter by value type or the date a key last changed.
-- *Edit values* as text, numbers, or raw bytes. Preview `.reg` files before importing them.
+- *Explora en pestañas* y arrástralas entre ventanas. Guarda pestañas, búsquedas y vigilancias como un área de trabajo.
+- *Busca* nombres, datos de valores y notas. Filtra por tipo de valor o por la fecha en que se modificó una clave por última vez.
+- *Edita valores* como texto, números o bytes sin procesar. Previsualiza archivos `.reg` antes de importarlos.
 
-### Investigate
+### Investigar
 
-- *[Agent chat (preview)](docs/user/Guide.md#agent-chat-preview)* lets you ask about the current key with GitHub Copilot, Codex, Claude Code, or a custom ACP agent. Review proposed edits before applying them.
-- *Find anomalies* scans a branch for broken registry links and malformed values.
-- *Registry Usage* ranks subkeys by how much value data they store.
-- *Track changes* with live watches on local keys. Compare a branch with a saved snapshot or revert an edit from the journal.
+- *[Chat del agente (versión preliminar)](docs/user/Guide.md#agent-chat-preview)* te permite preguntar por la clave actual con GitHub Copilot, Codex, Claude Code o un agente ACP personalizado. Revisa los cambios propuestos antes de aplicarlos.
+- *Buscar anomalías* examina una rama en busca de vínculos rotos del Registro y valores mal formados.
+- *Uso del Registro* clasifica las subclaves según la cantidad de datos de valores que almacenan.
+- *Rastrea cambios* con vigilancias activas sobre claves locales. Compara una rama con una instantánea guardada o revierte una edición desde el diario.
 
-### Manage and automate
+### Administrar y automatizar
 
-- *Manage key permissions* in the Windows security dialog, including ownership and auditing. Reopen a local key as administrator when needed.
-- *Remote registry (preview).* Browse `HKLM` or `HKU` on another computer in the 32-bit or 64-bit view.
-- *Back up a branch* as a hive file that preserves permissions. Load it under a temporary key for inspection, then unload it.
-- *Script changes* by copying selected snapshot differences as PowerShell or `reg.exe` commands. Open the experimental PowerShell 7 terminal at a local key.
+- *Administra permisos de claves* en el diálogo de seguridad de Windows, incluidos propiedad y auditoría. Vuelve a abrir una clave local como administrador cuando sea necesario.
+- *Registro remoto (versión preliminar).* Explora `HKLM` o `HKU` en otro equipo en la vista de 32 o 64 bits.
+- *Copia una rama* como un archivo hive que conserva los permisos. Cárgalo bajo una clave temporal para inspeccionarlo y descárgalo después.
+- *Crea scripts de cambios* copiando las diferencias seleccionadas de una instantánea como comandos de PowerShell o `reg.exe`. Abre la terminal experimental de PowerShell 7 en una clave local.
 
-[User guide](docs/user/Guide.md) · [What’s new in 0.3.0](CHANGELOG.md#030---2026-12-12) · [Keyboard shortcuts](docs/user/Guide.md#keyboard)
+[Guía del usuario](docs/user/Guide.md) · [Novedades de 0.3.0](CHANGELOG.md#030---2026-12-12) · [Atajos de teclado](docs/user/Guide.md#keyboard)
 
-## Installation
+## Instalación
 
-Download the latest [release](https://github.com/jiripolasek/RegistryEditor/releases/latest). Installers and portable ZIPs are available for x64 and ARM64.
+Descarga la última [versión](https://github.com/jiripolasek/RegistryEditor/releases/latest). Hay instaladores y archivos ZIP portátiles para x64 y ARM64.
 
-For the portable version, extract the ZIP and run `regedit2.exe`. Current installers are unsigned.
+Para la versión portátil, extrae el ZIP y ejecuta `regedit2.exe`. Los instaladores actuales no están firmados.
 
-See [Development](docs/dev/readme.md) to build and run from source.
+Consulta [Desarrollo](docs/dev/readme.md) para compilar y ejecutar desde el código fuente.
 
-## Usage
+## Uso
 
-Open a registry location with the address bar, or pass a path to the executable:
+Abre una ubicación del Registro con la barra de direcciones o pasa una ruta al ejecutable:
 
 ```powershell
 .\regedit2.exe 'HKCU\Software\Microsoft'
 .\regedit2.exe 'HKLM\SOFTWARE' --32
 ```
 
-After the first launch, `regedit2://` links can open local registry locations. See [paths and links](docs/user/Guide.md#open-a-registry-path-or-link) for syntax and remote connections.
+Tras el primer inicio, los vínculos `regedit2://` pueden abrir ubicaciones locales del Registro. Consulta [rutas y vínculos](docs/user/Guide.md#open-a-registry-path-or-link) para conocer la sintaxis y las conexiones remotas.
 
-Direct registry edits apply immediately. Agent proposals require your review and confirmation. See [data and permissions](docs/user/Guide.md#data-and-permissions) for backup, import, and recovery behavior.
+Las ediciones directas del Registro se aplican de inmediato. Las propuestas del agente requieren tu revisión y confirmación. Consulta [datos y permisos](docs/user/Guide.md#data-and-permissions) para entender la copia de seguridad, la importación y la recuperación.
 
-## Development
+## Desarrollo
 
-[Development guide](docs/dev/readme.md)
+[Guía de desarrollo](docs/dev/readme.md)
 
-## Licence
+## Licencia
 
-[Apache License 2.0](LICENSE.txt)
+[Licencia Apache 2.0](LICENSE.txt)
 
-## Author
+## Autor
 
 [Jiří Polášek](https://jiripolasek.com)

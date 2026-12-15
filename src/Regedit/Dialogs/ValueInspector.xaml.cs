@@ -48,7 +48,7 @@ public sealed partial class ValueInspector : UserControl
         {
             openByteDialog = null;
             var inspector = new ValueInspector(viewModel, dialogs);
-            var dialog = new AppDialog("Value inspector", inspector, "Close", string.Empty);
+            var dialog = new AppDialog("Value inspector", inspector, "Cerrar", string.Empty);
             configure?.Invoke(inspector, dialog);
             inspector._requestByteDialog = open =>
             {
@@ -90,7 +90,7 @@ public sealed partial class ValueInspector : UserControl
     {
         var view = new ByteInterpreter(this.ViewModel);
         var layout = new DialogLayout(
-            "Interpret bytes", view, close: "Close", subject: this.ViewModel.Name, subtitle: this.ViewModel.Heading,
+            "Interpret bytes", view, close: "Cerrar", subject: this.ViewModel.Name, subtitle: this.ViewModel.Heading,
             defaultButton: ContentDialogButton.None) { OnOpened = view.FocusOffset };
         return this._dialogs.ShowWindowAsync(layout, new((int)HexView.DialogWidth + 64, 704));
     }
@@ -137,7 +137,7 @@ public sealed partial class ValueInspector : UserControl
         AutomationProperties.SetName(view, "Raw bytes");
         view.Loaded += (_, _) => HighlightBytes(this.ViewModel, view);
         var layout = new DialogLayout(
-            "Raw bytes", view, close: "Close", subject: this.ViewModel.Name, subtitle: this.ViewModel.Heading, fillBody: true);
+            "Raw bytes", view, close: "Cerrar", subject: this.ViewModel.Name, subtitle: this.ViewModel.Heading, fillBody: true);
         return this._dialogs.ShowWindowAsync(layout, new((int)HexView.DialogWidth + 16, 588));
     }
 

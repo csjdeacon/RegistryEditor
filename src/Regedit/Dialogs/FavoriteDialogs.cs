@@ -63,7 +63,7 @@ internal sealed class FavoriteDialogs : IFavoriteDialogs
         var message
             = $"Remove {favorites:N0} favorites and {folders:N0} folders, including their contents? Registry keys will remain unchanged.";
         return await this._dialogs.ShowAsync(
-                   new AppDialog("Remove favorites?", message, "Remove", defaultButton: ContentDialogButton.Close))
+                   new AppDialog("¿Quitar favoritos?", message, "Quitar", defaultButton: ContentDialogButton.Close))
                == ContentDialogResult.Primary;
     }
 }

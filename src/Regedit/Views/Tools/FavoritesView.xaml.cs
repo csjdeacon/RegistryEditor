@@ -256,7 +256,7 @@ public sealed partial class FavoritesView : UserControl, IToolSurface
     private void ShowError()
     {
         this._errorNotice = StatusNotifications.UpdateError(
-            this._notifications, this._errorNotice, "Could not complete the action", this.ViewModel.Error, this._errorKey);
+            this._notifications, this._errorNotice, "No se pudo completar la acción", this.ViewModel.Error, this._errorKey);
     }
 
     private static bool TryExecute(ICommand? command)
@@ -335,12 +335,12 @@ public sealed partial class FavoritesView : UserControl, IToolSurface
         this.RootFavorites.Visibility = this.ViewModel.FolderId is not null || searching ? Visibility.Visible : Visibility.Collapsed;
         this.Empty.Visibility = rows == 0 ? Visibility.Visible : Visibility.Collapsed;
         this.TreeEmpty.Visibility = this.ViewModel.Root.Children.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        this.EmptyTitle.Text = searching ? "No matches" : "No favorites yet";
+        this.EmptyTitle.Text = searching ? "No hay coincidencias" : "Aún no hay favoritos";
         this.TreeEmptyTitle.Text = this.ViewModel.Compact ? this.EmptyTitle.Text : "No folders";
         this.TreeEmptyDescription.Text = !this.ViewModel.Compact ? "Create a folder to organize favorites." :
-            searching ? "Try another name or saved location." : "Add the current key or create a folder to get started.";
+            searching ? "Prueba con otro nombre o ubicación guardada." : "Agrega la clave actual o crea una carpeta para empezar.";
         this.EmptyDescription.Text = searching
-            ? "Try another name or registry path."
+            ? "Prueba con otro nombre o ruta del Registro."
             : "Add a favorite or create a folder to organize saved locations.";
         if (!searching && rows == 0 && (this.ViewModel.Store.Favorites.Count > 0 || this.ViewModel.Store.Folders.Count > 0))
         {

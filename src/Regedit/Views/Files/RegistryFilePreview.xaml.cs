@@ -73,7 +73,7 @@ public sealed partial class RegistryFilePreview : UserControl
             new ListColumn
             {
                 Id = "name",
-                Header = "Name",
+                Header = "Nombre",
                 DefaultWidth = 140,
                 MinWidth = 120,
                 CellTemplate = (DataTemplate)this.Resources["FileNameCell"],
@@ -83,7 +83,7 @@ public sealed partial class RegistryFilePreview : UserControl
             new ListColumn
             {
                 Id = "key",
-                Header = "Key",
+                Header = "Clave",
                 DefaultVisible = false,
                 DefaultWidth = 240,
                 CellText = row => row is RegistryFilePreviewRow change ? this.ViewModel.KeyColumnText(change) : null
@@ -94,9 +94,9 @@ public sealed partial class RegistryFilePreview : UserControl
                 Id = "operation", Header = "Operation", DefaultWidth = 110, CellText = row => (row as RegistryFilePreviewRow)?.Operation
             });
         this.Values.Columns.Add(
-            new ListColumn { Id = "type", Header = "Type", DefaultWidth = 100, CellText = row => (row as RegistryFilePreviewRow)?.Type });
+            new ListColumn { Id = "type", Header = "Tipo", DefaultWidth = 100, CellText = row => (row as RegistryFilePreviewRow)?.Type });
         this.Values.Columns.Add(
-            new ListColumn { Id = "data", Header = "Data", MinWidth = 120, CellText = row => (row as RegistryFilePreviewRow)?.Data });
+            new ListColumn { Id = "data", Header = "Datos", MinWidth = 120, CellText = row => (row as RegistryFilePreviewRow)?.Data });
         this.Values.Columns.Add(
             new ListColumn
             {
@@ -121,7 +121,7 @@ public sealed partial class RegistryFilePreview : UserControl
         if (model.IsProposal && this.Values.FindColumn("data") is { } dataColumn)
         {
             AutomationProperties.SetName(this.Values, "Registry proposal changes");
-            dataColumn.Header = "New value";
+            dataColumn.Header = "Nuevo valor";
             this.Values.Columns.Insert(
                 this.Values.Columns.IndexOf(dataColumn),
                 new ListColumn
@@ -142,7 +142,7 @@ public sealed partial class RegistryFilePreview : UserControl
             this.PreviewOnlyMode.AccessKey = "1";
             AutomationProperties.SetName(this.PreviewOnlyMode, "By key");
             ToolTipService.SetToolTip(this.PreviewOnlyMode, "Show changes on the selected key");
-            this.AllChangesMode.Content = "All changes";
+            this.AllChangesMode.Content = "Todos los cambios";
             this.AllChangesMode.AccessKey = "2";
             if (this.Values.FindColumn("line") is { } lineColumn)
             {

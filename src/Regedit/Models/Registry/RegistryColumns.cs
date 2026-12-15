@@ -32,7 +32,7 @@ internal static class RegistryColumns
     {
         return column switch
         {
-            RegistrySortColumn.LastWrite => "Key last modified",
+            RegistrySortColumn.LastWrite => "Última modificación de la clave",
             RegistrySortColumn.LinkTarget => "Link target",
             RegistrySortColumn.Size => "Size (bytes)",
             _ => column.ToString()

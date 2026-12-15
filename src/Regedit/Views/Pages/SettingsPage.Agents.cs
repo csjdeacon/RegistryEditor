@@ -52,16 +52,16 @@ public sealed partial class SettingsPage
             IsReadOnly = true,
             Text = this.ViewModel.AgentChatShortcutLabel
         };
-        AutomationProperties.SetName(recorder, "Agent chat shortcut");
+        AutomationProperties.SetName(recorder, "Atajo del chat del agente");
         AutomationProperties.SetAutomationId(recorder, "RecordAgentChatShortcut");
         var status = new InfoBar { IsClosable = false, Severity = InfoBarSeverity.Warning };
         var dialog = new ContentDialog
         {
-            Title = "Open Agent chat shortcut",
+            Title = "Atajo para abrir el chat del agente",
             Content = new StackPanel { Spacing = 8, Children = { recorder, status } },
-            PrimaryButtonText = "Save",
-            SecondaryButtonText = "Reset to default",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = "Guardar",
+            SecondaryButtonText = "Restablecer al valor predeterminado",
+            CloseButtonText = "Cancelar",
             IsPrimaryButtonEnabled = false,
             IsSecondaryButtonEnabled = saved is not null
         };
@@ -80,7 +80,7 @@ public sealed partial class SettingsPage
             args.Handled = true;
             var shortcut = new AgentChatShortcut((ConsoleKey)args.Key, RegistryKeyboardShortcuts.Modifiers);
             var error = RegistryKeyboardShortcuts.IsWindowsDown || RegistryKeyboardShortcuts.IsAltGraphDown
-                ? "Try a function key, or hold Ctrl with a letter or number."
+                ? "Prueba una tecla de función o mantén pulsado Ctrl con una letra o un número."
                 : shortcut.ValidationError();
             status.Message = error ?? string.Empty;
             status.IsOpen = error is not null;
@@ -105,10 +105,10 @@ public sealed partial class SettingsPage
 
     private StackPanel CreateRegistryAccessSettings(AgentChatStore store)
     {
-        const string title = "Registry access";
+        const string title = "Acceso al Registro";
         var picker = new ComboBox
         {
-            ItemsSource = new[] { "Ask before expanding", "Stay within context", "Allow all local registry reads" }
+            ItemsSource = new[] { "Ask before expanding", "Mantenerse dentro del contexto", "Permitir todas las lecturas locales del Registro" }
         };
         this._registryAccessPicker = picker;
         AutomationProperties.SetName(picker, title);
@@ -164,8 +164,8 @@ public sealed partial class SettingsPage
 
         void UpdateDescription() =>
             card.Description = saved == AgentRegistryAccess.AllowAllLocalReads
-                ? "All agents can read accessible local keys in both registry views. Only you can apply proposed changes after review."
-                : "Shared by all agents. Registry access is read-only. Only you can apply proposed changes after review.";
+                ? "Todos los agentes pueden leer las claves locales accesibles en ambas vistas del Registro. Solo tú puedes aplicar los cambios propuestos después de revisarlos."
+                : "Compartido por todos los agentes. El acceso al Registro es de solo lectura. Solo tú puedes aplicar los cambios propuestos después de revisarlos.";
 
         void ShowError(Exception ex)
         {
@@ -176,16 +176,16 @@ public sealed partial class SettingsPage
 
     private static SettingsCard CreateAgentInstructionsSettings(AgentChatStore store)
     {
-        const string title = "Custom instructions";
+        const string title = "Instrucciones personalizadas";
         var editor = CreateInstructionsEditor("AgentInstructions");
-        var save = new Button { Content = "Save instructions", IsEnabled = false };
+        var save = new Button { Content = "Guardar instrucciones", IsEnabled = false };
         var status = new InfoBar { IsClosable = false };
         AutomationProperties.SetName(editor, title);
         AutomationProperties.SetAutomationId(save, "SaveAgentInstructions");
         var card = new SettingsCard
         {
             Header = title,
-            Description = "Included with chat messages to all agents.",
+            Description = "Se incluyen con los mensajes de chat a todos los agentes.",
             ContentAlignment = ContentAlignment.Vertical,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Content = new StackPanel { Spacing = 8, Children = { editor, save, status } }
@@ -226,7 +226,7 @@ public sealed partial class SettingsPage
                 store.SaveInstructions(instructions);
                 saved = instructions;
                 save.IsEnabled = false;
-                ShowStatus("Instructions saved.", InfoBarSeverity.Success);
+                ShowStatus("Instrucciones guardadas.", InfoBarSeverity.Success);
             }
             catch (Exception ex) when (IsAgentSettingsError(ex))
             {
@@ -252,11 +252,11 @@ public sealed partial class SettingsPage
         AutomationProperties.SetAutomationId(expander, id);
         var executable = new TextBox
         {
-            Header = provider.Id == AgentProvider.Copilot ? "CLI executable path" : "ACP adapter path",
-            PlaceholderText = "Detect automatically",
+            Header = provider.Id == AgentProvider.Copilot ? "Ruta del ejecutable de la CLI" : "Ruta del adaptador ACP",
+            PlaceholderText = "Detectar automáticamente",
             MaxLength = 1024
         };
-        var model = new TextBox { Header = "Default model ID", PlaceholderText = "Provider default", MaxLength = 128 };
+        var model = new TextBox { Header = "ID de modelo predeterminado", PlaceholderText = "Predeterminado del proveedor", MaxLength = 128 };
         var effort = new TextBox { Header = "Default reasoning effort ID", PlaceholderText = "Model default", MaxLength = 64 };
         var instructions = CreateInstructionsEditor(id + "Instructions", header: "Additional instructions");
         var useByok = new CheckBox { Content = "Bring your own key (BYOK)" };
@@ -290,7 +290,7 @@ public sealed partial class SettingsPage
         {
             Spacing = 8, Visibility = Visibility.Collapsed, Children = { apiUrl, apiFormat, apiModel, password }
         };
-        var save = new Button { Content = "Save", IsEnabled = false };
+        var save = new Button { Content = "Guardar", IsEnabled = false };
         var status = new InfoBar { IsClosable = false };
         AgentProviderSettings? saved = null;
         AutomationProperties.SetAutomationId(executable, id + "Path");
@@ -490,7 +490,7 @@ public sealed partial class SettingsPage
         {
             saved = settings;
             executable.Text = settings.Executable ?? string.Empty;
-            model.PlaceholderText = settings.LastModelId is { } last ? $"Last used: {last}" : "Provider default";
+            model.PlaceholderText = settings.LastModelId is { } last ? $"Last used: {last}" : "Predeterminado del proveedor";
             model.Text = settings.Model ?? string.Empty;
             effort.Text = settings.Effort ?? string.Empty;
             instructions.Text = settings.Instructions ?? string.Empty;

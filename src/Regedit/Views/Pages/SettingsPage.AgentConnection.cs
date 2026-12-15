@@ -22,7 +22,7 @@ public sealed partial class SettingsPage
         TextBox? apiEndpoint = null,
         PasswordBox? apiKey = null)
     {
-        var test = new Button { Content = "Test connection" };
+        var test = new Button { Content = "Probar conexión" };
         var status = new InfoBar { IsClosable = false };
         AutomationProperties.SetAutomationId(test, id + "TestConnection");
         AutomationProperties.SetName(test, $"Test connection to {provider.Name}");
@@ -40,7 +40,7 @@ public sealed partial class SettingsPage
             using var request = new CancellationTokenSource();
             active = request;
             test.IsEnabled = false;
-            Show("Testing connection…", "Checking the CLI, credentials, and model.", InfoBarSeverity.Informational);
+            Show("Testing connection…", "Comprobando la CLI, las credenciales y el modelo.", InfoBarSeverity.Informational);
             try
             {
                 var settings = readSettings();
@@ -58,7 +58,7 @@ public sealed partial class SettingsPage
             {
                 if (!request.IsCancellationRequested)
                 {
-                    Show("Check agent settings", ex.Message, InfoBarSeverity.Error);
+                    Show("Comprobar la configuración del agente", ex.Message, InfoBarSeverity.Error);
                 }
             }
             finally
@@ -98,14 +98,14 @@ public sealed partial class SettingsPage
             };
             Button? action = result.Issue switch
             {
-                AgentConnectionIssue.Executable => FocusField("Edit executable path", executable),
-                AgentConnectionIssue.Authentication when byok && apiKey is not null => FocusField("Edit API key", apiKey),
+                AgentConnectionIssue.Executable => FocusField("Editar ruta del ejecutable", executable),
+                AgentConnectionIssue.Authentication when byok && apiKey is not null => FocusField("Editar clave de API", apiKey),
                 AgentConnectionIssue.Authentication when login is not null => ActionButton(
                     "Copy sign-in command", () => ClipboardText.Set(login)),
                 AgentConnectionIssue.ApiEndpoint or AgentConnectionIssue.Reply when byok && apiEndpoint is not null => FocusField(
                     "Edit API endpoint", apiEndpoint),
                 AgentConnectionIssue.Model when result.Choices is { Length: > 0 } choices => ChooseModel(choices, modelField),
-                AgentConnectionIssue.Model => FocusField("Edit model ID", modelField),
+                AgentConnectionIssue.Model => FocusField("Editar ID del modelo", modelField),
                 _ => null
             };
             if (result.Issue == AgentConnectionIssue.Authentication && !byok && login is not null)
@@ -132,7 +132,7 @@ public sealed partial class SettingsPage
                 menu.Items.Add(item);
             }
 
-            return new DropDownButton { Content = "Choose model", Flyout = menu };
+            return new DropDownButton { Content = "Elegir modelo", Flyout = menu };
         }
 
         Button FocusField(string label, Control target) => ActionButton(

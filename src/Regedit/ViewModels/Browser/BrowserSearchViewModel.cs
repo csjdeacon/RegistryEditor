@@ -63,7 +63,7 @@ internal sealed partial class BrowserSearchViewModel(Func<RegistryLocation> loca
         }
         catch (ArgumentException ex)
         {
-            this.Notice?.Invoke("Could not start search", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo iniciar la búsqueda", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -94,7 +94,7 @@ internal sealed partial class BrowserSearchViewModel(Func<RegistryLocation> loca
         }
         catch (Exception ex)
         {
-            this.Notice?.Invoke("Could not start search", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo iniciar la búsqueda", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -117,7 +117,7 @@ internal sealed partial class BrowserSearchViewModel(Func<RegistryLocation> loca
         }
         catch (Exception ex)
         {
-            this.Notice?.Invoke("Could not start anomaly scan", ex.Message, NoticeKind.Error);
+            this.Notice?.Invoke("No se pudo iniciar el análisis de anomalías", ex.Message, NoticeKind.Error);
         }
     }
 
@@ -133,8 +133,8 @@ internal sealed partial class BrowserSearchViewModel(Func<RegistryLocation> loca
     {
         if (!this._closed)
         {
-            this.ReportStatus("Could not open search result.");
-            this.Notice?.Invoke("Could not open search result", error.Message, NoticeKind.Error);
+            this.ReportStatus("No se pudo abrir el resultado de búsqueda.");
+            this.Notice?.Invoke("No se pudo abrir el resultado de búsqueda", error.Message, NoticeKind.Error);
         }
     }
 

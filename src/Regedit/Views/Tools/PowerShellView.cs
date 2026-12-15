@@ -91,10 +91,10 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
         this._isScript = run is not null;
         if (locationFeed is not null)
         {
-            this._followPowerShell = new ToolCommand("Follow PowerShell", Symbol.Link)
+            this._followPowerShell = new ToolCommand("Seguir PowerShell", Symbol.Link)
             {
                 AutomationId = "FollowPowerShell",
-                ToolTip = "Follow the registry location in this PowerShell tab.",
+                ToolTip = "Sigue la ubicación del Registro en esta pestaña de PowerShell.",
                 IsToggle = true,
                 IsEnabled = false
             };
@@ -116,17 +116,17 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
             this._registryCommands =
             [
                 this._followPowerShell,
-                new ToolCommand("Show key in browser", Symbol.Up)
+                new ToolCommand("Mostrar clave en el explorador", Symbol.Up)
                 {
                     AutomationId = "ShowPowerShellKeyInBrowser",
-                    ToolTip = "Open the current PowerShell registry key in the browser.",
+                    ToolTip = "Abre la clave actual del Registro de PowerShell en el explorador.",
                     Command = this._showPowerShellKey
                 },
-                new ToolCommand("Show browser key in PowerShell", Symbol.Sync)
+                new ToolCommand("Mostrar clave del explorador en PowerShell", Symbol.Sync)
                 {
                     IconSource = new FontIconSource { Glyph = "\uE74B", FontSize = 16 },
                     AutomationId = "ShowBrowserKeyInPowerShell",
-                    ToolTip = "Set PowerShell's registry location at the next empty prompt.",
+                    ToolTip = "Establece la ubicación del Registro en PowerShell en el siguiente símbolo del sistema vacío.",
                     Command = this._showBrowserKey
                 }
             ];
@@ -139,7 +139,7 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
         this._headerScroll.Content = this._status;
         layout.Children.Add(this._headerScroll);
         this.Content = layout;
-        this._status.Title = $"Starting {shellName}…";
+        this._status.Title = $"Iniciando {shellName}...";
         AutomationProperties.SetAutomationId(this._status, "PowerShellStatus");
         if (commandLine is null)
         {
@@ -233,7 +233,7 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
 #endif
                 if (!this._disposed && !this._startupFailed && run is null)
                 {
-                    this.ShowStatus("PowerShell session ended", message: "Review any errors in the terminal below.");
+                    this.ShowStatus("La sesión de PowerShell ha finalizado", message: "Revisa los errores en la terminal de abajo.");
                     this._status.Content = this._createRecoveryActions();
                 }
             }
@@ -431,7 +431,7 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
                 return;
             }
 
-            this.ShowStatus("Running reviewed PowerShell script…");
+            this.ShowStatus("Ejecutando el script de PowerShell revisado...");
             var result = await run.DeliverAsync(token);
             if (!this._disposed)
             {
@@ -445,7 +445,7 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
         {
             if (!this._disposed)
             {
-                this.ShowStatus("PowerShell could not report a script result", InfoBarSeverity.Error, error.Message);
+                this.ShowStatus("PowerShell no pudo informar del resultado del script", InfoBarSeverity.Error, error.Message);
             }
         }
     }
@@ -462,10 +462,10 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
     private void ShowResult(PowerShellRunResult result)
     {
         this.ShowStatus(
-            result.Succeeded ? "PowerShell script completed" : "PowerShell script failed",
+            result.Succeeded ? "Script de PowerShell completado" : "Error en el script de PowerShell",
             result.Succeeded ? InfoBarSeverity.Success : InfoBarSeverity.Error,
-            result.Succeeded ? null : "Review the error in PowerShell. The script may have applied some changes.");
-        var copy = new Button { Content = "Copy result" };
+            result.Succeeded ? null : "Revisa el error en PowerShell. Es posible que el script haya aplicado algunos cambios.");
+        var copy = new Button { Content = "Copiar resultado" };
         AutomationProperties.SetAutomationId(copy, "PowerShellCopyResult");
         copy.Click += (_, _) =>
         {
@@ -480,11 +480,11 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
             try
             {
                 ClipboardText.Set(text);
-                copy.Content = "Copied";
+                copy.Content = "Copiado";
             }
             catch (Exception error)
             {
-                this._status.Message = $"Could not copy the result. {error.Message}";
+                this._status.Message = $"No se pudo copiar el resultado. {error.Message}";
             }
         };
         this._status.ActionButton = copy;
@@ -500,7 +500,7 @@ internal sealed partial class PowerShellView : UserControl, IDisposable, IPanelV
             Grid.SetRowSpan(this._headerScroll, 2);
         }
 
-        this.ShowStatus(started ? "PowerShell session failed" : "PowerShell could not start", InfoBarSeverity.Error, error);
+        this.ShowStatus(started ? "Error en la sesión de PowerShell" : "No se pudo iniciar PowerShell", InfoBarSeverity.Error, error);
         if (!started || !this._isScript)
         {
             this._status.Content = this._createRecoveryActions();

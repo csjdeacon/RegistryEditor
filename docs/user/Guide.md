@@ -1,14 +1,16 @@
-# User guide
+# Guía del usuario
 
-To explore a key, press Ctrl+L, enter `HKCU\Software\Microsoft`, and press Enter. Select a value and press Ctrl+I to inspect its data. Edits take effect immediately. [Backups, imports, and permissions](#data-and-permissions)
+Para explorar una clave, pulsa Ctrl+L, escribe `HKCU\Software\Microsoft` y pulsa Intro. Selecciona un valor y pulsa Ctrl+I para inspeccionar sus datos. Las ediciones surten efecto de inmediato. [Copias de seguridad, importaciones y permisos](#data-and-permissions)
 
-- [Open a path or link](#open-a-registry-path-or-link) · [Browse and edit](#browse-and-edit) · [Search the registry](#search-the-registry)
-- [Investigate a branch](#investigation-tools) · [Agent chat](#agent-chat-preview) · [Compare snapshots](#snapshots-and-comparison) · [Organize your work](#organize-your-work)
-- [Manage files and access](#data-and-permissions) · [Use PowerShell at a key](#use-powershell-at-a-key) · [Keyboard shortcuts](#keyboard)
+- [Abrir una ruta o un vínculo](#open-a-registry-path-or-link) · [Explorar y editar](#browse-and-edit) · [Buscar en el Registro](#search-the-registry)
+- [Investigar una rama](#investigation-tools) · [Chat del agente](#agent-chat-preview) · [Comparar instantáneas](#snapshots-and-comparison) · [Organizar tu trabajo](#organize-your-work)
+- [Administrar archivos y acceso](#data-and-permissions) · [Usar PowerShell en una clave](#use-powershell-at-a-key) · [Atajos de teclado](#keyboard)
 
-## Open a registry path or link
+<a name="open-a-registry-path-or-link"></a>
 
-Paste a path into the address bar, or pass one to `regedit2.exe` from its directory. A path argument opens a new window. Launching without arguments restores your saved browser tabs in one window.
+## Abrir una ruta o un vínculo del Registro
+
+Pega una ruta en la barra de direcciones o pásala a `regedit2.exe` desde su directorio. Un argumento de ruta abre una ventana nueva. Iniciar sin argumentos restaura las pestañas guardadas del navegador en una sola ventana.
 
 ```powershell
 .\regedit2.exe 'HKCU\Software\Microsoft'
@@ -16,20 +18,20 @@ Paste a path into the address bar, or pass one to `regedit2.exe` from its direct
 .\regedit2.exe '\\SERVER\HKLM\Software'
 ```
 
-The default registry view is 64-bit. Put `--32` before or after a path to open the 32-bit view. Quote paths containing spaces on the command line. The address bar, launch arguments, and favorites accept these forms.
+La vista predeterminada del Registro es de 64 bits. Coloca `--32` antes o después de una ruta para abrir la vista de 32 bits. Cita entre comillas las rutas que contengan espacios en la línea de comandos. La barra de direcciones, los argumentos de inicio y los favoritos aceptan estas formas.
 
-| Form | Example |
+| Forma | Ejemplo |
 | --- | --- |
-| Hive alias or full name | `HKLM\Software`, `Computer\HKEY_LOCAL_MACHINE\SOFTWARE` |
-| PowerShell drive or provider path | `HKLM:\Software`, `Registry::HKEY_LOCAL_MACHINE\Software` |
-| Registry file header | `[HKEY_LOCAL_MACHINE\Software]` |
-| Remote path (preview) | `\\SERVER\HKLM\Software` |
+| Alias o nombre completo de un hive | `HKLM\Software`, `Computer\HKEY_LOCAL_MACHINE\SOFTWARE` |
+| Ruta de unidad o proveedor de PowerShell | `HKLM:\Software`, `Registry::HKEY_LOCAL_MACHINE\Software` |
+| Encabezado de archivo del Registro | `[HKEY_LOCAL_MACHINE\Software]` |
+| Ruta remota (versión preliminar) | `\\SERVER\HKLM\Software` |
 
-The fully qualified `Microsoft.PowerShell.Core\Registry::` prefix also works. Pasted paths can have matching single or double quotes. Spaces at the end of a key name, including a name made entirely of spaces, are significant. Padding outside quotes or a `.reg` header is ignored.
+El prefijo completo `Microsoft.PowerShell.Core\Registry::` también funciona. Las rutas pegadas pueden tener comillas simples o dobles coincidentes. Los espacios al final de un nombre de clave, incluido un nombre formado completamente por espacios, son significativos. El relleno fuera de las comillas o de un encabezado `.reg` se ignora.
 
-### Links from other apps
+### Vínculos desde otras aplicaciones
 
-Run the executable once from the location where you intend to keep it. This registers `regedit2://` links for your Windows account. You can then open a **local** key from Run, a browser, or PowerShell.
+Ejecuta una vez el archivo ejecutable desde la ubicación donde piensas conservarlo. Esto registra los vínculos `regedit2://` para tu cuenta de Windows. Después puedes abrir una clave **local** desde Ejecutar, un navegador o PowerShell.
 
 ```powershell
 Start-Process 'regedit2://HKCU/Software/Microsoft'
@@ -37,255 +39,274 @@ Start-Process 'regedit2://HKEY_LOCAL_MACHINE/SOFTWARE?view=32'
 .\regedit2.exe 'regedit2://HKCU/Software/My%20App'
 ```
 
-Use `regedit2://Computer` for the hive list. Separate path segments with `/` or `\`. Encode literal characters within a key name, for example `%20` for a space, `%23` for `#`, `%3F` for `?`, `%25` for `%`, and `%2F` for a slash. A link opens the key without writing to it. Its `?view=32` or `?view=64` takes precedence over `--32`. For another computer, use a remote path. [Connect to a remote registry](#connect-to-a-remote-registry)
+Usa `regedit2://Computer` para ver la lista de hives. Separa los segmentos de la ruta con `/` o `\`. Codifica los caracteres literales dentro de un nombre de clave; por ejemplo, `%20` para un espacio, `%23` para `#`, `%3F` para `?`, `%25` para `%` y `%2F` para una barra. Un vínculo abre la clave sin escribir en ella. Su parámetro `?view=32` o `?view=64` prevalece sobre `--32`. Para otro equipo, usa una ruta remota. [Conectar a un Registro remoto](#connect-to-a-remote-registry)
 
-### Taskbar Jump List
+### Jump List de la barra de tareas
 
-Right-click the taskbar icon to open a **New window**, request a **New administrator window**, or open a favorite in its saved registry view. Removing a favorite from the Jump List hides that shortcut. The bookmark stays in the app. Delete and add the bookmark again to restore the shortcut. Windows controls how many entries it displays.
+Haz clic derecho en el icono de la barra de tareas para abrir una **ventana nueva**, pedir una **nueva ventana de administrador** o abrir un favorito en su vista del Registro guardada. Quitar un favorito de la Jump List oculta ese acceso directo. El marcador permanece en la aplicación. Elimina y vuelve a agregar el marcador para restaurar el acceso directo. Windows controla cuántas entradas muestra.
 
 <a name="features"></a>
+<a name="browse-and-edit"></a>
 
-## Browse and edit
+## Explorar y editar
 
-### Navigate tabs, windows, and history
+### Navegar por pestañas, ventanas e historial
 
-- Press Ctrl+L to edit the address. Suggestions include open tabs, favorites, and recent locations. Type `?` to search, `>` to run a command, or `*` to find favorites. Breadcrumb menus let you filter child keys, ancestors, and hives by name. To keep the full path visible, enable **Settings > Registry view > Always show address as text**.
-- Each tab has its own history. Right-click **Back** or **Forward** to revisit a location in its original registry view. Alt+Left/Right and the mouse back/forward buttons move through history. Backspace goes back in the list or selects the parent in the tree. **Go to HKCU / Go to HKLM** (Ctrl+Shift+H) opens the same subkey path in the other local hive if it exists.
-- Middle-click a key, value, favorite, note, or search result to open its location in a background tab. Middle-click a tab header to close it. Right-click a tab (Shift+F10) to duplicate a registry tab or close a group of tabs. Ctrl+Shift+T reopens the most recently closed registry tab. Each window remembers up to 20 closed registry tabs.
-- Drag a registry tab onto another tab row to move or reorder it, or onto the desktop to give it its own window. **Move tab to** also works for supported tool pages. Esc cancels a drag. In **Settings > Registry view**, enable **Ask before closing a window with multiple tabs** if you want confirmation. Bottom-panel tabs count toward the total.
+- Pulsa Ctrl+L para editar la dirección. Las sugerencias incluyen pestañas abiertas, favoritos y ubicaciones recientes. Escribe `?` para buscar, `>` para ejecutar un comando o `*` para encontrar favoritos. Los menús de migas de pan permiten filtrar claves secundarias, antecesores y hives por nombre. Para mantener visible la ruta completa, habilita **Configuración > Vista del Registro > Mostrar siempre la dirección como texto**.
+- Cada pestaña tiene su propio historial. Haz clic derecho en **Atrás** o **Adelante** para volver a visitar una ubicación en su vista original del Registro. Alt+Izquierda/Derecha y los botones del mouse hacia atrás y hacia adelante recorren el historial. Retroceso vuelve atrás en la lista o selecciona el elemento principal en el árbol. **Ir a HKCU / Ir a HKLM** (Ctrl+Mayús+H) abre la misma ruta de subclave en el otro hive local, si existe.
+- Haz clic central en una clave, un valor, un favorito, una nota o un resultado de búsqueda para abrir su ubicación en una pestaña en segundo plano. Haz clic central en una pestaña para cerrarla. Haz clic derecho en una pestaña (Mayús+F10) para duplicar una pestaña del Registro o cerrar un grupo de pestañas. Ctrl+Mayús+T vuelve a abrir la pestaña del Registro cerrada más recientemente. Cada ventana recuerda hasta 20 pestañas del Registro cerradas.
+- Arrastra una pestaña del Registro a otra fila de pestañas para moverla o reordenarla, o al escritorio para darle su propia ventana. **Mover pestaña a** también funciona con páginas de herramientas compatibles. Esc cancela un arrastre. En **Configuración > Vista del Registro**, habilita **Preguntar antes de cerrar una ventana con varias pestañas** si quieres una confirmación. Las pestañas del panel inferior cuentan para el total.
 
-Select **Computer** or a server name above the hives to see its available hives. Whole-computer searches, exports, and printouts traverse `HKLM` and `HKU` once in the chosen view. Select an alias such as `HKCU` to work with it directly. Choose a hive or key before editing permissions, capturing a branch, or starting a watch.
+Selecciona **Equipo** o un nombre de servidor sobre los hives para ver los hives disponibles. Las búsquedas, exportaciones e impresiones de todo el equipo recorren `HKLM` y `HKU` una vez en la vista elegida. Selecciona un alias como `HKCU` para trabajar directamente con él. Elige un hive o una clave antes de editar permisos, capturar una rama o iniciar una vigilancia.
 
-### Filter and select rows
+### Filtrar y seleccionar filas
 
-Type with the registry list focused, or press Ctrl+Alt+F, to filter the current key. Esc clears the filter. Navigating to another key resets it. For a search that includes subkeys, use Ctrl+F. [Search the registry](#search-the-registry)
+Escribe con la lista del Registro enfocada o pulsa Ctrl+Alt+F para filtrar la clave actual. Esc borra el filtro. Navegar a otra clave lo reinicia. Para una búsqueda que incluya subclaves, usa Ctrl+F. [Buscar en el Registro](#search-the-registry)
 
-- The list shows values by default. Under **View**, turn on **Show keys in list** to include subkeys alongside values. **Show parent key ..** adds a row for going up one level. **Automatically sync tree** makes the tree follow navigation. **Sync tree to current key** reveals the location once. **Value preview** adds a footer for the selected value.
-- Right-click a column header (Shift+F10) to choose columns or move them left or right. Drag headers to reorder them and dividers to resize them, or focus a divider and press Left/Right. Column selection and order apply across browser tabs. Each tab keeps its own widths and sort direction. Sorting keeps the parent, keys, default value, and named values in separate groups.
-- **Key last modified** is a key timestamp. All values in a key share it. F5 refreshes it. **Children** counts immediate subkeys and stored values, **Size (bytes)** measures value data, and **Link target** shows the destination of a local registry link or the contents of a `REG_LINK` value.
-- Use checkboxes or drag a selection rectangle to select several rows. The status bar shows selected and filtered row counts. Right-click a selected row to act on the selection. Actions in the list’s **See more** menu, such as **Permissions…** and **Export…**, target the current key.
+- La lista muestra valores por defecto. En **Ver**, activa **Mostrar claves en la lista** para incluir subclaves junto con los valores. **Mostrar clave principal ..** agrega una fila para subir un nivel. **Sincronizar árbol automáticamente** hace que el árbol siga la navegación. **Sincronizar árbol con la clave actual** revela la ubicación una vez. **Vista previa del valor** agrega un pie para el valor seleccionado.
+- Haz clic derecho en un encabezado de columna (Mayús+F10) para elegir columnas o moverlas a la izquierda o la derecha. Arrastra encabezados para reordenarlos y divisores para redimensionarlos, o enfoca un divisor y pulsa Izquierda/Derecha. La selección y el orden de columnas se aplican a todas las pestañas del navegador. Cada pestaña conserva sus propios anchos y sentido de ordenación. La ordenación mantiene en grupos separados el elemento principal, las claves, el valor predeterminado y los valores con nombre.
+- **Última modificación de la clave** es una marca de tiempo de la clave. Todos los valores de una clave la comparten. F5 la actualiza. **Elementos secundarios** cuenta las subclaves inmediatas y los valores almacenados, **Tamaño (bytes)** mide los datos de valores y **Destino del vínculo** muestra el destino de un vínculo local del Registro o el contenido de un valor `REG_LINK`.
+- Usa casillas de verificación o arrastra un rectángulo de selección para seleccionar varias filas. La barra de estado muestra los recuentos de filas seleccionadas y filtradas. Haz clic derecho en una fila seleccionada para actuar sobre la selección. Las acciones del menú **Ver más** de la lista, como **Permisos…** y **Exportar…**, se dirigen a la clave actual.
 
-### Create, copy, or edit an item
+### Crear, copiar o editar un elemento
 
-1. Choose **New** (Ctrl+N in the list) to create a key or value. Double-click a value to edit it, press F2 to rename it, or Delete to remove the selection. With no list row selected, F2 and Delete leave the current key alone.
-2. Choose the editor for the data. For `REG_MULTI_SZ`, enter one string per line and omit empty lines. A string or expandable string opens on one line unless it already contains line breaks. Enable **Allow line breaks** for multiline text or paste. Enter submits a single-line field and inserts a line break in a multiline field. DWORD and QWORD editors show decimal and hexadecimal interpretations. **Apply conversion** accepts a recognized numeric literal or matching `.reg` data in the chosen type and base.
-3. Save the edit. The editor checks an existing value against the version you opened before writing, renaming, or deleting it. Another process can still change it between the check and the write.
+1. Elige **Nuevo** (Ctrl+N en la lista) para crear una clave o un valor. Haz doble clic en un valor para editarlo, pulsa F2 para cambiarle el nombre o Suprimir para eliminar la selección. Sin ninguna fila de la lista seleccionada, F2 y Suprimir dejan la clave actual intacta.
+2. Elige el editor para los datos. Para `REG_MULTI_SZ`, escribe una cadena por línea y omite las líneas vacías. Una cadena o una cadena expandible se abre en una sola línea si aún no contiene saltos de línea. Habilita **Permitir saltos de línea** para texto multilínea o pegado. Intro confirma un campo de una línea e inserta un salto de línea en un campo multilínea. Los editores DWORD y QWORD muestran interpretaciones decimales y hexadecimales. **Aplicar conversión** acepta un literal numérico reconocido o datos `.reg` coincidentes en el tipo y la base elegidos.
+3. Guarda la edición. El editor compara un valor existente con la versión que abriste antes de escribirlo, renombrarlo o eliminarlo. Otro proceso todavía puede cambiarlo entre la comprobación y la escritura.
 
-Ctrl+C copies the selected tree key or a single stored item in the list. Ctrl+V pastes into the focused tree key or the current list key and asks for a name. The source and destination must share a computer and registry view. Paste requires a new name and rejects copying a key into itself or a descendant. A failed key copy can leave a partial destination.
+Ctrl+C copia la clave seleccionada en el árbol o un único elemento almacenado en la lista. Ctrl+V pega en la clave del árbol enfocada o en la clave actual de la lista y pide un nombre. El origen y el destino deben compartir equipo y vista del Registro. Pegar requiere un nombre nuevo y rechaza copiar una clave dentro de sí misma o de un descendiente. Una copia de clave fallida puede dejar un destino parcial.
 
-**Duplicate value…** makes a copy in the current key, including a stored default value. It preserves the type and exact bytes and leaves the clipboard available. Ctrl+Shift+C copies only the path. **Copy path as…** also offers a PowerShell drive path for local `HKLM` and `HKCU`, or a PowerShell provider path or registry file header for any local hive. These are literal paths. Select the corresponding registry view in the receiving tool and quote paths as needed.
+**Duplicar valor…** crea una copia en la clave actual, incluido un valor predeterminado almacenado. Conserva el tipo y los bytes exactos y deja el portapapeles disponible. Ctrl+Mayús+C copia solo la ruta. **Copiar ruta como…** también ofrece una ruta de unidad de PowerShell para `HKLM` y `HKCU` locales, o una ruta del proveedor de PowerShell o un encabezado de archivo del Registro para cualquier hive local. Estas son rutas literales. Selecciona la vista del Registro correspondiente en la herramienta receptora y cita las rutas cuando sea necesario.
 
-### Edit raw bytes
+### Editar bytes sin procesar
 
-Any registry value can be opened in the hex editor, including uncommon types and malformed data. Edit in the hex or ASCII pane and use F6 to switch between them. Ctrl+G jumps to an offset and Ctrl+End goes to the end to append.
+Cualquier valor del Registro puede abrirse en el editor hexadecimal, incluidos tipos poco comunes y datos mal formados. Edita en el panel hexadecimal o ASCII y usa F6 para alternar entre ellos. Ctrl+G salta a un desplazamiento y Ctrl+Fin va al final para anexar.
 
-Ctrl+V inserts at the caret or replaces the selection. **Paste overwrite** (Ctrl+Shift+V) preserves the length. You can paste complete hex byte pairs separated by spaces or line breaks. A comma-separated byte list or matching `.reg` hex literal offers **Apply conversion** before changing the bytes. Ctrl+Z and Ctrl+Y undo and redo edits to the draft.
+Ctrl+V inserta en el cursor o reemplaza la selección. **Pegar sobrescribiendo** (Ctrl+Mayús+V) conserva la longitud. Puedes pegar pares de bytes hexadecimales completos separados por espacios o saltos de línea. Una lista de bytes separada por comas o un literal hexadecimal `.reg` coincidente ofrece **Aplicar conversión** antes de cambiar los bytes. Ctrl+Z y Ctrl+Y deshacen y rehacen las ediciones del borrador.
 
-### Undo a registry edit
+### Deshacer una edición del Registro
 
-With the tree, list, or command bar focused, Ctrl+Z and Ctrl+Y undo and redo committed edits made in that tab. Text fields have their own Undo history. Deleting several items is one step. A new edit clears Redo. Duplicated, reopened, and restored tabs start with empty histories.
+Con el árbol, la lista o la barra de comandos enfocada, Ctrl+Z y Ctrl+Y deshacen y rehacen las ediciones confirmadas hechas en esa pestaña. Los campos de texto tienen su propio historial de Deshacer. Eliminar varios elementos es un solo paso. Una nueva edición borra Rehacer. Las pestañas duplicadas, reabiertas y restauradas comienzan con historiales vacíos.
 
-Undo checks the entire action for conflicting edits. If blocked, choose **Show in Journal** to inspect the reason. Key operations ask for confirmation, and a partial failure stops the history chain. Recreating a key restores its owner, group, and access rules. Auditing entries and other metadata require separate recovery. The journal retains recorded edits after a tab closes. [Review or revert an edit](#review-or-revert-an-edit)
+Deshacer comprueba toda la acción en busca de ediciones conflictivas. Si está bloqueado, elige **Mostrar en el diario** para inspeccionar el motivo. Las operaciones con claves piden confirmación y un fallo parcial detiene la cadena del historial. Recrear una clave restaura su propietario, grupo y reglas de acceso. Las entradas de auditoría y otros metadatos requieren una recuperación separada. El diario conserva las ediciones registradas después de cerrar una pestaña. [Revisar o revertir una edición](#review-or-revert-an-edit)
 
-## Search the registry
+<a name="search-the-registry"></a>
 
-Press Ctrl+F and enter a query to search the current key and its subkeys. Use Ctrl+Shift+F for **Advanced search**, where you can choose the scope, fields, value types, activity, and key last-write date. If you hide the separate search box in Settings, Ctrl+F opens search in the address bar. Prefix a query there with `?`, for example `?modified:24h`. In Advanced search, enter value type names or numeric codes separated by commas to limit the scan.
+## Buscar en el Registro
 
-### Read and save results
+Pulsa Ctrl+F y escribe una consulta para buscar en la clave actual y sus subclaves. Usa Ctrl+Mayús+F para **Búsqueda avanzada**, donde puedes elegir el ámbito, los campos, los tipos de valor, la actividad y la fecha de última escritura de la clave. Si ocultas el cuadro de búsqueda independiente en Configuración, Ctrl+F abre la búsqueda en la barra de direcciones. Antepon `?` a una consulta allí, por ejemplo `?modified:24h`. En Búsqueda avanzada, escribe nombres de tipos de valor o códigos numéricos separados por comas para limitar el examen.
 
-Each search opens a results tab in the bottom panel. Matches appear as the scan progresses. The result tab’s filter searches the names, paths, and displayed data already found. Its count shows visible and total matches. **Search scope** shows what was scanned, and the search reports skipped keys. A scan stops at 100,000 matches.
+### Leer y guardar resultados
 
-Press Enter or double-click to visit a match. **Open in new tab** opens it in the foreground, and middle-click opens it in the background. F3 advances through the active result set in its displayed filter order. Searches keep up to 16 MiB of full value data alongside compact previews. **Inspect current value** reads the latest value from the registry.
+Cada búsqueda abre una pestaña de resultados en el panel inferior. Las coincidencias aparecen a medida que avanza el examen. El filtro de la pestaña de resultados busca en los nombres, rutas y datos mostrados ya encontrados. Su recuento muestra las coincidencias visibles y totales. **Ámbito de búsqueda** muestra lo que se examinó, y la búsqueda informa de las claves omitidas. Un examen se detiene en 100.000 coincidencias.
 
-**Cancel search** keeps the matches found so far. **Run search** starts a fresh scan. **Save search** keeps the scope, registry view, query, and filters. Reopen it from **Tools > Saved searches**. Hiding the panel lets scans continue. Closing a search tab cancels its scan.
+Pulsa Intro o haz doble clic para visitar una coincidencia. **Abrir en una pestaña nueva** la abre en primer plano, y el clic central la abre en segundo plano. F3 avanza por el conjunto de resultados activo en el orden del filtro mostrado. Las búsquedas conservan hasta 16 MiB de datos completos de valores junto a vistas previas compactas. **Inspeccionar valor actual** lee el valor más reciente del Registro.
 
-### Filter by activity or date
+**Cancelar búsqueda** conserva las coincidencias encontradas hasta ese momento. **Ejecutar búsqueda** inicia un examen nuevo. **Guardar búsqueda** conserva el ámbito, la vista del Registro, la consulta y los filtros. Vuelve a abrirla desde **Herramientas > Búsquedas guardadas**. Ocultar el panel permite que los exámenes continúen. Cerrar una pestaña de búsqueda cancela su examen.
 
-- Under **Match text in**, select key names, value names, data, or notes. A match in any chosen field counts. A note match opens the corresponding key or value.
-- **My activity** finds values you edited, explicitly inspected, or either. Enable inspection recording in **Tools > Recently inspected** before using the inspected filter. Leave **Find what** empty to search by activity alone.
-- **Key last modified** filters by local time. Choose the last hour, 24 hours, 7 days, 30 days, or a custom range. A date-only search shows keys by default. Value matches use their containing key’s timestamp.
+### Filtrar por actividad o fecha
 
-### Typed query examples
+- En **Coincidir texto en**, selecciona nombres de claves, nombres de valores, datos o notas. Cuenta una coincidencia en cualquiera de los campos elegidos. Una coincidencia en una nota abre la clave o el valor correspondiente.
+- **Mi actividad** encuentra valores que editaste, inspeccionaste explícitamente o ambas cosas. Habilita el registro de inspecciones en **Herramientas > Inspeccionados recientemente** antes de usar el filtro de inspeccionados. Deja **Buscar** vacío para buscar solo por actividad.
+- **Última modificación de la clave** filtra por hora local. Elige la última hora, 24 horas, 7 días, 30 días o un intervalo personalizado. Una búsqueda solo por fecha muestra claves por defecto. Las coincidencias de valores usan la marca de tiempo de la clave que los contiene.
 
-| Query | Finds |
+### Ejemplos de consultas tipadas
+
+| Consulta | Encuentra |
 | --- | --- |
-| `proxy` | Key names, value names, or value data containing `proxy` |
-| `proxy match:names` | Values whose names contain `proxy` |
-| `proxy match:keys,names` | Key names and value names containing `proxy` |
-| `driver timeout match:notes` | Keys and values with saved notes containing `driver timeout` |
-| `proxy match:keys,names,data,notes` | Matches for `proxy` in key names, value names, value data, or saved notes |
-| `activity:edited` | Values you edited in Regedit |
-| `activity:inspected within:12h` | Values you explicitly inspected in the last 12 hours |
-| `activity:either within:7d` | Values you edited or inspected in the last 7 days |
-| `modified:24h` | Keys last modified in the last 24 hours |
-| `modified:2026-11-01..2026-11-22` | Keys last modified from November 1 through November 22, 2026 |
-| `modified:2026-11-01..` | Keys last modified on or after November 1, 2026 |
-| `modified:..2026-11-22` | Keys last modified on or before November 22, 2026 |
-| `proxy activity:either within:7d modified:30d` | Values matching `proxy` that you edited or inspected in the last 7 days, in keys last modified in the last 30 days |
-| `"activity:edited"` | The literal text `activity:edited` in names or data |
+| `proxy` | Nombres de claves, nombres de valores o datos de valores que contengan `proxy` |
+| `proxy match:names` | Valores cuyos nombres contengan `proxy` |
+| `proxy match:keys,names` | Nombres de claves y nombres de valores que contengan `proxy` |
+| `driver timeout match:notes` | Claves y valores con notas guardadas que contengan `driver timeout` |
+| `proxy match:keys,names,data,notes` | Coincidencias de `proxy` en nombres de claves, nombres de valores, datos de valores o notas guardadas |
+| `activity:edited` | Valores que editaste en Regedit |
+| `activity:inspected within:12h` | Valores que inspeccionaste explícitamente en las últimas 12 horas |
+| `activity:either within:7d` | Valores que editaste o inspeccionaste en los últimos 7 días |
+| `modified:24h` | Claves modificadas por última vez en las últimas 24 horas |
+| `modified:2026-11-01..2026-11-22` | Claves modificadas por última vez del 1 al 22 de noviembre de 2026 |
+| `modified:2026-11-01..` | Claves modificadas por última vez el 1 de noviembre de 2026 o después |
+| `modified:..2026-11-22` | Claves modificadas por última vez el 22 de noviembre de 2026 o antes |
+| `proxy activity:either within:7d modified:30d` | Valores que coinciden con `proxy` que editaste o inspeccionaste en los últimos 7 días, en claves modificadas por última vez en los últimos 30 días |
+| `"activity:edited"` | El texto literal `activity:edited` en nombres o datos |
 
-Use `match:` with comma-separated fields and no spaces. The defaults are `keys,names,data`. With `activity:`, use `names`, `data`, or both. Add `within:` in hours (`h`) or days (`d`) to limit the activity window. The relative `modified:` presets are `1h`, `24h`, `7d`, and `30d`. Custom date ranges include both endpoints in local time.
+Usa `match:` con campos separados por comas y sin espacios. Los valores predeterminados son `keys,names,data`. Con `activity:`, usa `names`, `data` o ambos. Agrega `within:` en horas (`h`) o días (`d`) para limitar la ventana de actividad. Los presets relativos de `modified:` son `1h`, `24h`, `7d` y `30d`. Los intervalos de fechas personalizados incluyen ambos extremos en hora local.
 
-### Look up a key on the web
+### Buscar una clave en la web
 
-Right-click a single key or value and choose **Search the web**. The query contains the key path and, for a value, its name (`(Default)` for an unnamed value). The app omits value data and the remote computer name. Under `HKEY_USERS`, it replaces user-SID segments beginning with `S-1-5-21-` with `<SID>`. Well-known hives such as `.DEFAULT` keep their names.
+Haz clic derecho en una clave o un valor individual y elige **Buscar en la web**. La consulta contiene la ruta de la clave y, para un valor, su nombre (`(Predeterminado)` para un valor sin nombre). La aplicación omite los datos del valor y el nombre del equipo remoto. Bajo `HKEY_USERS`, reemplaza los segmentos de SID de usuario que empiezan por `S-1-5-21-` por `<SID>`. Los hives bien conocidos como `.DEFAULT` conservan sus nombres.
 
-**Settings > Web search** offers Bing (the default), Google, DuckDuckGo, and a custom HTTP or HTTPS URL containing `{query}`. The app opens the URL in your default browser with the search terms encoded.
+**Configuración > Búsqueda web** ofrece Bing (el predeterminado), Google, DuckDuckGo y una URL HTTP o HTTPS personalizada que contenga `{query}`. La aplicación abre la URL en tu navegador predeterminado con los términos de búsqueda codificados.
 
-## Investigation tools
+<a name="investigation-tools"></a>
 
-### Find anomalous entries
+## Herramientas de investigación
 
-From the registry browser choose **Find anomalies…**, or type `>` in the address bar and find the command. Choose **Current key and subkeys** or all hives, then **Scan**. The read-only scan reports malformed value data, unusual names, broken registry links, and VirtualStore copies. Checks for embedded NUL characters in key names are available on local branches.
+### Encontrar entradas anómalas
 
-Results open in a search tab. Open a navigable match to inspect it in its original registry view. Entries whose names contain an embedded NUL can be reported even when their paths cannot be opened. Canceling the scan keeps the findings collected so far.
+Desde el navegador del Registro elige **Buscar anomalías…**, o escribe `>` en la barra de direcciones y encuentra el comando. Elige **Clave actual y subclaves** o todos los hives y después **Examinar**. El examen de solo lectura informa de datos de valores mal formados, nombres inusuales, vínculos rotos del Registro y copias de VirtualStore. Las comprobaciones de caracteres NUL insertados en nombres de claves están disponibles en ramas locales.
 
-### Find which subkeys store the most data
+Los resultados se abren en una pestaña de búsqueda. Abre una coincidencia navegable para inspeccionarla en su vista original del Registro. Se pueden notificar entradas cuyos nombres contienen un NUL insertado incluso cuando sus rutas no puedan abrirse. Cancelar el examen conserva los hallazgos recopilados hasta ese momento.
 
-Right-click a key and choose **Registry Usage**. It ranks subkeys by the bytes stored in their values and reports recursive key and value counts. Double-click a subkey to drill down. Use **Back**, **Forward**, or **Up** to navigate the results, **Rescan** to refresh them, or **Open in browser** to visit the displayed branch. The same command on a subkey’s context menu opens that subkey. **Partial totals** indicates that some branches could not be counted.
+### Encontrar qué subclaves almacenan más datos
 
-### Inspect a value
+Haz clic derecho en una clave y elige **Uso del Registro**. Clasifica las subclaves según los bytes almacenados en sus valores e informa de recuentos recursivos de claves y valores. Haz doble clic en una subclave para profundizar. Usa **Atrás**, **Adelante** o **Subir** para navegar los resultados, **Volver a examinar** para actualizarlos o **Abrir en el navegador** para visitar la rama mostrada. El mismo comando en el menú contextual de una subclave abre esa subclave. **Totales parciales** indica que no se pudieron contar algunas ramas.
 
-Select a value in the registry list and press Ctrl+I or choose **Inspect value…**. Alt+P toggles the detail panel. When open, it follows your selection. With the panel closed, Inspect opens a dialog. An unset default value is labeled **(value not set)**.
+### Inspeccionar un valor
 
-- For text, focus **Value data (full contents)** and press Ctrl+A, Ctrl+C to copy it. DWORD and QWORD values show decimal, hexadecimal, and bit representations. A short list preview still lets you copy or export the full value.
-- Choose **Interpret** to read a byte range as text, a number, a Windows or network-order GUID, a Unix timestamp, or FILETIME. Set the offset and count, up to 65,536 bytes per range. **Raw** opens all bytes read-only with that range highlighted.
-- **Reveal in File Explorer** opens a local file or folder named by a `REG_SZ` or `REG_EXPAND_SZ` value. The value must contain a complete drive-qualified path. Surrounding quotes and local environment variables in expandable strings are supported.
-- The panel also shows value notes and matching shared notes. **Open key note** opens a note on the containing key. [Add notes to keys and values](#add-notes-to-keys-and-values)
+Selecciona un valor en la lista del Registro y pulsa Ctrl+I o elige **Inspeccionar valor…**. Alt+P alterna el panel de detalles. Cuando está abierto, sigue tu selección. Con el panel cerrado, Inspeccionar abre un diálogo. Un valor predeterminado sin establecer se etiqueta como **(valor no establecido)**.
 
-### Snapshots and comparison
+- Para texto, enfoca **Datos del valor (contenido completo)** y pulsa Ctrl+A, Ctrl+C para copiarlo. Los valores DWORD y QWORD muestran representaciones decimal, hexadecimal y de bits. Una vista previa corta de una lista permite copiar o exportar el valor completo.
+- Elige **Interpretar** para leer un rango de bytes como texto, un número, un GUID de Windows o de orden de red, una marca de tiempo Unix o FILETIME. Establece el desplazamiento y el recuento, hasta 65.536 bytes por rango. **Sin procesar** abre todos los bytes leídos en solo lectura con ese rango resaltado.
+- **Mostrar en el Explorador de archivos** abre un archivo o una carpeta local cuyo nombre contiene un valor `REG_SZ` o `REG_EXPAND_SZ`. El valor debe contener una ruta completa calificada por unidad. Se admiten comillas circundantes y variables de entorno locales en cadenas expandibles.
+- El panel también muestra notas de valores y notas compartidas coincidentes. **Abrir nota de clave** abre una nota sobre la clave contenedora. [Agregar notas a claves y valores](#add-notes-to-keys-and-values)
 
-To see what a setting changes, capture the branch before changing the setting, then compare it with the live registry.
+<a name="snapshots-and-comparison"></a>
 
-1. Select the key and choose **Snapshots > Capture branch snapshot…**. Save the `.regsnap` file before making the change.
-2. Choose **Compare last capture with registry**, or **Compare saved snapshot with registry…** after restarting the app. Regedit reads the original branch in its recorded registry view.
-3. Select a difference to see the before-and-after types, data, and raw bytes. Under **Selected target**, Ctrl+A, Ctrl+C copies the full address and value name. **Export selected** writes a `.reg` patch. **Reopen last comparison** keeps the result available until the tab closes.
+### Instantáneas y comparación
 
-A snapshot includes empty keys, default values, unknown types, and the original value bytes. It stores the source computer, view, and capture time. Permissions and key timestamps require a different backup. Captures read over time, so pause concurrent writes if you need a stable baseline. Snapshot files contain unencrypted registry data and have a 256 MiB limit.
+Para ver qué cambia una configuración, captura la rama antes de cambiarla y compárala con el Registro activo.
 
-Missing branches appear as deletions. An unreadable branch stops comparison. Esc cancels capture or comparison. Local snapshots belong to their source computer. Opening a remote snapshot asks for confirmation before connecting with Windows credentials.
+1. Selecciona la clave y elige **Instantáneas > Capturar instantánea de la rama…**. Guarda el archivo `.regsnap` antes de hacer el cambio.
+2. Elige **Comparar la última captura con el Registro** o **Comparar instantánea guardada con el Registro…** después de reiniciar la aplicación. Regedit lee la rama original en la vista del Registro registrada.
+3. Selecciona una diferencia para ver los tipos, datos y bytes sin procesar anteriores y posteriores. En **Destino seleccionado**, Ctrl+A, Ctrl+C copia la dirección completa y el nombre del valor. **Exportar selección** escribe un parche `.reg`. **Volver a abrir la última comparación** mantiene el resultado disponible hasta que se cierra la pestaña.
 
-For a deleted key, include all its descendant differences in the patch. Importing that deletion removes the subtree. A `.reg` file has no registry-view selector. Use the `reg.exe import FILE /reg:32` or `/reg:64` instruction included in the exported patch.
+Una instantánea incluye claves vacías, valores predeterminados, tipos desconocidos y los bytes originales de los valores. Almacena el equipo de origen, la vista y la hora de captura. Los permisos y las marcas de tiempo de claves requieren una copia de seguridad distinta. Las capturas se leen a lo largo del tiempo, así que pausa las escrituras simultáneas si necesitas una línea base estable. Los archivos de instantánea contienen datos del Registro sin cifrar y tienen un límite de 256 MiB.
 
-### Watch a key or value
+Las ramas ausentes aparecen como eliminaciones. Una rama ilegible detiene la comparación. Esc cancela la captura o la comparación. Las instantáneas locales pertenecen a su equipo de origen. Abrir una instantánea remota pide confirmación antes de conectarse con credenciales de Windows.
 
-1. On a local key, choose **Watch this branch**. On a value, choose **Watch value**. You can also use **New watch…** in Watches. Check the target and registry view, then start the watch.
-2. Select an observation to compare its timestamp, type, and before-and-after bytes. **Compare raw bytes** shows the first changed offset. Choose **Inspect full value** to examine either side or **Copy exact bytes** to copy it as hex. The same comparison is available in the journal.
-3. **Pause viewing** lets you read earlier observations while capture continues. **Follow latest** returns to the newest change. **Stop watching** keeps the observations. **Restart** takes a new baseline, and **Remove** discards a stopped session.
+Para una clave eliminada, incluye todas las diferencias de sus descendientes en el parche. Importar esa eliminación quita el subárbol. Un archivo `.reg` no tiene selector de vista del Registro. Usa la instrucción `reg.exe import FILE /reg:32` o `/reg:64` incluida en el parche exportado.
 
-Watches belong to the window and continue when you close their panel or tab. Events within a 125 ms sampling interval can coalesce. Windows does not identify which process made the write. A watch ends if the target is deleted, access is lost, or it reaches 10,000 observations.
+### Vigilar una clave o un valor
 
-### Review or revert an edit
+1. En una clave local, elige **Vigilar esta rama**. En un valor, elige **Vigilar valor**. También puedes usar **Nueva vigilancia…** en Vigilancias. Comprueba el destino y la vista del Registro y luego inicia la vigilancia.
+2. Selecciona una observación para comparar su marca de tiempo, tipo y bytes anteriores y posteriores. **Comparar bytes sin procesar** muestra el primer desplazamiento cambiado. Elige **Inspeccionar valor completo** para examinar cualquiera de los lados o **Copiar bytes exactos** para copiarlo como hexadecimal. La misma comparación está disponible en el diario.
+3. **Pausar la vista** te permite leer observaciones anteriores mientras continúa la captura. **Seguir el más reciente** vuelve al cambio más nuevo. **Detener vigilancia** conserva las observaciones. **Reiniciar** toma una nueva línea base y **Eliminar** descarta una sesión detenida.
 
-Open **Tools > Change journal** to see edits made through Regedit. A completed key or value edit shows its original and final state. Select one completed edit and choose **Revert edit…**. Regedit checks the current data and later edits before applying the revert, then records the revert as a new entry. Another program can still write to the registry during a revert.
+Las vigilancias pertenecen a la ventana y continúan cuando cierras su panel o pestaña. Los eventos dentro de un intervalo de muestreo de 125 ms pueden agruparse. Windows no identifica qué proceso hizo la escritura. Una vigilancia termina si se elimina el destino, se pierde el acceso o llega a 10.000 observaciones.
 
-- Follow links on an entry to its original, revert, or blocking edit. **Archive edit** hides an entry from the active list. **Archive all edits** applies across locations and filters. Under **History filters > Archived**, choose **Unarchive edit** to bring it back. Archived entries still participate in conflict checks.
-- Later changes to the same data, permissions changes, imports, and hive operations can block a revert. Local checks recognize aliased hives and shared 32-bit and 64-bit keys. Remote checks can block changes when Windows cannot establish that the keys are independent. If a journal file is damaged, readable entries remain available, but automatic revert requires the complete history.
-- If the journal is busy for three seconds, the waiting edit stops before writing. Retry after the other operation finishes. Each edit has a 64 MiB limit across the before- and after-states. If the known size exceeds that limit, the edit stops before writing. A failure to save the final state after a write leaves an incomplete entry with its original state for inspection.
-- Each journal file is limited to 256 MiB. Standard and administrator windows keep separate histories. [Journal storage and diagnostics](#journal-storage-and-diagnostics)
+<a name="review-or-revert-an-edit"></a>
 
-### Copy changes as a script
+### Revisar o revertir una edición
 
-Select snapshot differences, journal entries, or watch observations and choose **Copy PowerShell** or **Copy reg.exe (.cmd)**. The PowerShell script preserves raw bytes, uncommon types, remote targets, and the registry view. Save the `reg.exe` version as a UTF-8 `.cmd` file. Regedit directs you to PowerShell when `reg.exe` cannot represent the data exactly.
+Abre **Herramientas > Diario de cambios** para ver las ediciones hechas con Regedit. Una edición completada de una clave o un valor muestra su estado original y final. Selecciona una edición completada y elige **Revertir edición…**. Regedit comprueba los datos actuales y las ediciones posteriores antes de aplicar la reversión, y registra la reversión como una entrada nueva. Otro programa todavía puede escribir en el Registro durante una reversión.
 
-Copying a script puts it on the clipboard. Review it before running it. It applies the selected after-state without the journal’s conflict checks.
+- Sigue los vínculos de una entrada a su edición original, de reversión o bloqueante. **Archivar edición** oculta una entrada de la lista activa. **Archivar todas las ediciones** se aplica a todas las ubicaciones y filtros. En **Filtros del historial > Archivadas**, elige **Desarchivar edición** para recuperarla. Las entradas archivadas siguen participando en las comprobaciones de conflictos.
+- Los cambios posteriores en los mismos datos, cambios de permisos, importaciones y operaciones con hives pueden bloquear una reversión. Las comprobaciones locales reconocen hives con alias y claves compartidas de 32 y 64 bits. Las comprobaciones remotas pueden bloquear cambios cuando Windows no puede establecer que las claves son independientes. Si un archivo del diario está dañado, las entradas legibles siguen disponibles, pero la reversión automática requiere el historial completo.
+- Si el diario está ocupado durante tres segundos, la edición en espera se detiene antes de escribir. Vuelve a intentarlo cuando termine la otra operación. Cada edición tiene un límite de 64 MiB entre los estados anterior y posterior. Si el tamaño conocido supera ese límite, la edición se detiene antes de escribir. Un fallo al guardar el estado final después de una escritura deja una entrada incompleta con su estado original para inspección.
+- Cada archivo del diario está limitado a 256 MiB. Las ventanas estándar y de administrador conservan historiales separados. [Almacenamiento y diagnóstico del diario](#journal-storage-and-diagnostics)
 
-## Agent chat (preview)
+<a name="copy-changes-as-a-script"></a>
 
-Open a local key in a standard-access window. Press Ctrl+Shift+J to focus the chat box, or type `@agent What does this key configure?` in the address bar and choose **Send to Agent chat**. Agent chat is unavailable in administrator windows.
+### Copiar cambios como un script
 
-### Connect an agent
+Selecciona diferencias de instantáneas, entradas del diario u observaciones de vigilancias y elige **Copiar PowerShell** o **Copiar reg.exe (.cmd)**. El script de PowerShell conserva bytes sin procesar, tipos poco comunes, destinos remotos y la vista del Registro. Guarda la versión de `reg.exe` como un archivo `.cmd` UTF-8. Regedit te dirige a PowerShell cuando `reg.exe` no puede representar los datos exactamente.
 
-1. Install and sign in to GitHub Copilot CLI, Codex, or Claude Code. Open **Settings > Agents** to check detection or enter an executable path. Codex and Claude Code use an Agent Client Protocol (ACP) adapter. Choose **Set up adapter** in chat if prompted. You can also configure a custom ACP agent.
-2. Choose **Test connection** to check the executable, authentication, and model. This sends a short test prompt and may use your provider’s quota. The built-in agents also offer **Bring your own key (BYOK)** settings for compatible endpoints.
-3. Start a new chat and select an agent. Use the model button below the message to choose a model and, when supported, reasoning effort. If the agent rejects a model, select another and resend the saved draft.
+Copiar un script lo coloca en el portapapeles. Revísalo antes de ejecutarlo. Aplica el estado posterior seleccionado sin las comprobaciones de conflictos del diario.
 
-By default, Enter starts a new line and Ctrl+Enter sends the message. Change this in **Settings > Agents**. You can also save instructions for all agents or for an individual agent.
+<a name="agent-chat-preview"></a>
 
-### Choose what to share
+## Chat del agente (versión preliminar)
 
-The dashed tag above the message follows the current key. Click it to keep a reference when you navigate away. Drag keys from the tree or list, or use **+** to attach a registry key or a text file. Right-click a key tag to change its scope, copy the path, or open the key in another tab.
+Abre una clave local en una ventana con acceso estándar. Pulsa Ctrl+Mayús+J para enfocar el cuadro del chat o escribe `@agent What does this key configure?` en la barra de direcciones y elige **Enviar al chat del agente**. El chat del agente no está disponible en ventanas de administrador.
 
-**Settings > Agents > Registry access** defaults to **Ask before expanding**. If the agent needs more access, check each path and choose **This key** or **This key and its subkeys**. You can allow access once, allow it for the chat, or deny the request. **Stay within context** limits reads to the supplied context. Use **+ > Read entire local registry** for a single chat or **Allow all local registry reads** for all agents. These grants cover accessible local keys in both registry views.
+### Conectar un agente
 
-Use a trusted agent. The selected provider can receive your prompts, attached file contents, and registry data returned by the tools. With a key selected under `HKCU`, turn on **+ > Use registry notes** to let the agent search notes and draft a note for you to review and save. Registry Editor’s access settings govern its own tools. A custom agent runs with your Windows account’s permissions.
+1. Instala e inicia sesión en GitHub Copilot CLI, Codex o Claude Code. Abre **Configuración > Agentes** para comprobar la detección o escribe una ruta de ejecutable. Codex y Claude Code usan un adaptador del Protocolo de Cliente Agente (ACP). Elige **Configurar adaptador** en el chat si se te pide. También puedes configurar un agente ACP personalizado.
+2. Elige **Probar conexión** para comprobar el ejecutable, la autenticación y el modelo. Esto envía una breve solicitud de prueba y puede consumir la cuota de tu proveedor. Los agentes integrados también ofrecen opciones de **Traer tu propia clave (BYOK)** para endpoints compatibles.
+3. Inicia un chat nuevo y selecciona un agente. Usa el botón de modelo bajo el mensaje para elegir un modelo y, cuando sea compatible, el nivel de razonamiento. Si el agente rechaza un modelo, elige otro y vuelve a enviar el borrador guardado.
 
-### Review a proposal
+Por defecto, Intro crea una línea nueva y Ctrl+Intro envía el mensaje. Cambia esto en **Configuración > Agentes**. También puedes guardar instrucciones para todos los agentes o para un agente individual.
 
-For example, select a test key under `HKCU` with a DWORD named `RetryDelayMs` and ask the agent to change it to `3000`. Choose **Review changes** in the reply and compare the old and new data. Closing the preview leaves the registry unchanged. Choose **Apply proposal…** and confirm to write the changes.
+### Elegir qué compartir
 
-Registry Editor’s agent tools can propose up to 16 edits to existing string, expandable string, DWORD, or QWORD values in the selected local `HKCU` branch and view. A proposal can also rename the selected key. Use **By key** to inspect a single key or **All changes** to see edits grouped by path. Value edits run first, followed by the rename. Check both paths and any values that refer to the old path. Renaming a key does not update references automatically.
+La etiqueta discontinua sobre el mensaje sigue la clave actual. Haz clic en ella para conservar una referencia cuando navegues a otra parte. Arrastra claves desde el árbol o la lista, o usa **+** para adjuntar una clave del Registro o un archivo de texto. Haz clic derecho en una etiqueta de clave para cambiar su ámbito, copiar la ruta o abrir la clave en otra pestaña.
 
-If the proposal is out of date, request a fresh one. If an operation fails after some edits have succeeded, check the change journal before retrying. You can save a value-only proposal as a `.reg` file. The file format cannot express a key rename.
+**Configuración > Agentes > Acceso al Registro** usa por defecto **Preguntar antes de ampliar**. Si el agente necesita más acceso, revisa cada ruta y elige **Esta clave** o **Esta clave y sus subclaves**. Puedes permitir el acceso una vez, permitirlo para el chat o denegar la solicitud. **Mantenerse dentro del contexto** limita las lecturas al contexto proporcionado. Usa **+ > Leer todo el Registro local** para un solo chat o **Permitir todas las lecturas locales del Registro** para todos los agentes. Estos permisos cubren las claves locales accesibles en ambas vistas del Registro.
 
-### Reopen or share a chat
+Usa un agente de confianza. El proveedor seleccionado puede recibir tus solicitudes, el contenido de archivos adjuntos y los datos del Registro devueltos por las herramientas. Con una clave seleccionada bajo `HKCU`, activa **+ > Usar notas del Registro** para permitir que el agente busque notas y redacte una para que la revises y guardes. La configuración de acceso del Editor del Registro gobierna sus propias herramientas. Un agente personalizado se ejecuta con los permisos de tu cuenta de Windows.
 
-Use **Chats** to resume a conversation in any window after a restart. Drafts and proposals stay with the chat. The source-tab shortcut works while the original tab is open or restored. Click the title to rename a chat. Use **Copy conversation** or **Save conversation as…** to export Markdown. Review the export for private paths, values, and notes before sharing it.
+### Revisar una propuesta
 
-## Organize your work
+Por ejemplo, selecciona una clave de prueba bajo `HKCU` con un DWORD llamado `RetryDelayMs` y pide al agente que lo cambie a `3000`. Elige **Revisar cambios** en la respuesta y compara los datos antiguos y nuevos. Cerrar la vista previa deja el Registro sin cambios. Elige **Aplicar propuesta…** y confirma para escribir los cambios.
 
-### Favorites and folders
+Las herramientas del agente del Editor del Registro pueden proponer hasta 16 ediciones de valores de cadena, cadena expandible, DWORD o QWORD existentes en la rama y vista local `HKCU` seleccionadas. Una propuesta también puede cambiar el nombre de la clave seleccionada. Usa **Por clave** para inspeccionar una sola clave o **Todos los cambios** para ver las ediciones agrupadas por ruta. Las ediciones de valores se ejecutan primero, seguidas del cambio de nombre. Comprueba ambas rutas y cualquier valor que haga referencia a la ruta anterior. Cambiar el nombre de una clave no actualiza las referencias automáticamente.
 
-Press Ctrl+D or click the address star to bookmark a key. Choose the name, folder, and registry view in **Add favorite…**. In the tree or on a single selected key row, Ctrl+D uses that key. Otherwise it uses the current location. Using it again removes the bookmark. Favorites keep their computer and registry view.
+Si la propuesta está desactualizada, pide una nueva. Si una operación falla después de que algunas ediciones se hayan aplicado correctamente, comprueba el diario de cambios antes de volver a intentarlo. Puedes guardar una propuesta solo de valores como un archivo `.reg`. El formato de archivo no puede expresar un cambio de nombre de clave.
 
-- Open **Tools > Favorites** or press Ctrl+Shift+O. Click a favorite or press Enter to visit it. Pin the sidebar to keep it open while navigating, or use **Open in tab** for the full organizer. Ctrl+Shift+B toggles the optional Favorites bar. Settings also offers a Favorites dropdown on the toolbar.
-- In the organizer, **New folder** and **Add favorite…** use the selected folder. Use **Move to folder…**, drag and drop, or move siblings up and down to organize them. Removing a folder shows how many bookmarks it contains and leaves the registry keys untouched.
-- Ctrl+F in Favorites searches across folders and shows the folder path for each match. F2 renames the selected bookmark. Open **Details**, focus its name or path, then press Ctrl+A, Ctrl+C to copy it in full.
-- In address suggestions, select a favorite and use **More actions** or Shift+F10 to show it in the organizer or remove it. Pressing and holding the row also opens its menu.
+### Volver a abrir o compartir un chat
 
-### Add notes to keys and values
+Usa **Chats** para reanudar una conversación en cualquier ventana después de un reinicio. Los borradores y las propuestas permanecen con el chat. El acceso directo a la pestaña de origen funciona mientras la pestaña original esté abierta o restaurada. Haz clic en el título para cambiar el nombre de un chat. Usa **Copiar conversación** o **Guardar conversación como…** para exportar Markdown. Revisa la exportación para detectar rutas, valores y notas privados antes de compartirla.
 
-Choose **Notes for this key** on a branch, or right-click a value and choose **Add note** or **Edit note**. Selecting a note marker opens its editor. Notes belong to the computer and registry view. The sidebar and the Notes organizer share the current draft.
+<a name="organize-your-work"></a>
 
-Notes save after a one-second pause, when switching notes, and before the window closes. Ctrl+S saves immediately or retries a failed save. **Delete note** asks for confirmation. Clearing the text also removes a saved note, and Undo can restore it while the draft is open.
+## Organizar tu trabajo
 
-To reuse a value note, choose **Show on matching values**, select a branch, and choose **Save scope**. It applies to values with the same name in that branch and its subkeys. You can also require the same registry type or byte length. **Notes organizer** searches by name, path, or note text. From a result, open the target, edit the note, or copy its path.
+### Favoritos y carpetas
 
-### Save and reopen a workspace
+Pulsa Ctrl+D o haz clic en la estrella de la dirección para marcar una clave. Elige el nombre, la carpeta y la vista del Registro en **Agregar favorito…**. En el árbol o en una sola fila de clave seleccionada, Ctrl+D usa esa clave. De lo contrario, usa la ubicación actual. Usarlo de nuevo quita el marcador. Los favoritos conservan su equipo y vista del Registro.
 
-A workspace stores up to 64 tabs, searches, and watch definitions. Open **Tools > Workspaces** to save or reopen one. Saving with an existing name updates that workspace.
+- Abre **Herramientas > Favoritos** o pulsa Ctrl+Mayús+O. Haz clic en un favorito o pulsa Intro para visitarlo. Ancla la barra lateral para mantenerla abierta mientras navegas, o usa **Abrir en pestaña** para ver el organizador completo. Ctrl+Mayús+B alterna la barra de Favoritos opcional. Configuración también ofrece un menú desplegable de Favoritos en la barra de herramientas.
+- En el organizador, **Nueva carpeta** y **Agregar favorito…** usan la carpeta seleccionada. Usa **Mover a carpeta…**, arrastrar y soltar o mover hermanos arriba y abajo para organizarlos. Al quitar una carpeta se muestra cuántos marcadores contiene y las claves del Registro quedan intactas.
+- Ctrl+F en Favoritos busca en todas las carpetas y muestra la ruta de la carpeta de cada coincidencia. F2 cambia el nombre del marcador seleccionado. Abre **Detalles**, enfoca su nombre o ruta y pulsa Ctrl+A, Ctrl+C para copiarlo por completo.
+- En las sugerencias de dirección, selecciona un favorito y usa **Más acciones** o Mayús+F10 para mostrarlo en el organizador o quitarlo. Mantener pulsada la fila también abre su menú.
 
-**Open workspace** lists its targets first. **Add workspace** keeps the tabs you already have. **Open in new window** restores it separately. **Replace browser and search tabs** keeps tool tabs, note drafts, and existing watches. Select **Start saved searches and watches** to run them immediately. Existing watches on the same target are reused. Earlier watch observations stay in their original window.
+<a name="add-notes-to-keys-and-values"></a>
 
-### Arrange tools and appearance
+### Agregar notas a claves y valores
 
-Use **Tools** from the toolbar or application menu. Favorites and Notes open in the right sidebar (F9). Searches, Change journal, and Watches use the bottom panel (Ctrl+J). Each search gets its own tab. Hiding a panel preserves its tabs and their work.
+Elige **Notas para esta clave** en una rama o haz clic derecho en un valor y elige **Agregar nota** o **Editar nota**. Seleccionar un marcador de nota abre su editor. Las notas pertenecen al equipo y a la vista del Registro. La barra lateral y el organizador de Notas comparten el borrador actual.
 
-Resize a panel by dragging its inside edge, or focus the edge and use the arrow keys. **Open in tab** or **Open in main tab** expands the current tool or result set. **Show in panel** returns it with the same selection. Esc dismisses the active panel and returns focus. **Recent notifications** in the application menu reopens progress messages and follow-up actions.
+Las notas se guardan tras una pausa de un segundo, al cambiar de nota y antes de cerrar la ventana. Ctrl+S guarda de inmediato o reintenta un guardado fallido. **Eliminar nota** pide confirmación. Borrar el texto también quita una nota guardada, y Deshacer puede restaurarla mientras el borrador siga abierto.
 
-Right-click the toolbar and choose **Customize** to add or remove one-click tool buttons, or hide an individual shortcut from its context menu. **Settings > Appearance** offers system, light, and dark themes and Mica or Acrylic backdrops. You can change the data font, list spacing, status bar, Forward button visibility, and list toolbar in Settings. The Forward button defaults to **When available**. Hiding the list toolbar keeps type-to-filter and Ctrl+Alt+F available.
+Para reutilizar una nota de valor, elige **Mostrar en valores coincidentes**, selecciona una rama y elige **Guardar ámbito**. Se aplica a valores con el mismo nombre en esa rama y sus subclaves. También puedes exigir el mismo tipo del Registro o la misma longitud de bytes. **Organizador de Notas** busca por nombre, ruta o texto de nota. Desde un resultado, abre el destino, edita la nota o copia su ruta.
 
-## Data and permissions
+### Guardar y volver a abrir un área de trabajo
 
-Edits are written immediately with the permissions of your Windows account. Choose a backup based on what you need to recover.
+Un área de trabajo almacena hasta 64 pestañas, búsquedas y definiciones de vigilancias. Abre **Herramientas > Áreas de trabajo** para guardar una o volver a abrirla. Guardar con un nombre existente actualiza esa área de trabajo.
 
-| To keep | Use |
+**Abrir área de trabajo** muestra primero sus destinos. **Agregar área de trabajo** conserva las pestañas que ya tienes. **Abrir en una ventana nueva** la restaura por separado. **Reemplazar pestañas del navegador y de búsqueda** conserva las pestañas de herramientas, los borradores de notas y las vigilancias existentes. Selecciona **Iniciar búsquedas y vigilancias guardadas** para ejecutarlas de inmediato. Se reutilizan las vigilancias existentes sobre el mismo destino. Las observaciones anteriores de vigilancias permanecen en su ventana original.
+
+### Organizar herramientas y apariencia
+
+Usa **Herramientas** desde la barra de herramientas o el menú de la aplicación. Favoritos y Notas se abren en la barra lateral derecha (F9). Búsquedas, Diario de cambios y Vigilancias usan el panel inferior (Ctrl+J). Cada búsqueda tiene su propia pestaña. Ocultar un panel conserva sus pestañas y su trabajo.
+
+Redimensiona un panel arrastrando su borde interior, o enfoca el borde y usa las flechas. **Abrir en pestaña** o **Abrir en pestaña principal** expande la herramienta o el conjunto de resultados actual. **Mostrar en panel** lo devuelve con la misma selección. Esc descarta el panel activo y devuelve el foco. **Notificaciones recientes** en el menú de la aplicación vuelve a abrir mensajes de progreso y acciones de seguimiento.
+
+Haz clic derecho en la barra de herramientas y elige **Personalizar** para agregar o quitar botones de herramientas de un clic, u ocultar un acceso directo individual desde su menú contextual. **Configuración > Apariencia** ofrece temas del sistema, claro y oscuro y fondos Mica o Acrílico. En Configuración puedes cambiar la fuente de datos, el espaciado de lista, la barra de estado, la visibilidad del botón Adelante y la barra de herramientas de la lista. El botón Adelante usa por defecto **Cuando esté disponible**. Ocultar la barra de herramientas de la lista mantiene disponibles el filtro por escritura y Ctrl+Alt+F.
+
+<a name="data-and-permissions"></a>
+
+## Datos y permisos
+
+Las ediciones se escriben de inmediato con los permisos de tu cuenta de Windows. Elige una copia de seguridad según lo que necesites recuperar.
+
+| Para conservar | Usa |
 | --- | --- |
-| Keys and value data to import later | Export a branch as a `.reg` file |
-| A branch including its security descriptor | Save a native hive file |
-| A baseline for comparing key and value changes | [Capture a `.regsnap` snapshot](#snapshots-and-comparison) |
+| Claves y datos de valores para importar después | Exportar una rama como archivo `.reg` |
+| Una rama incluido su descriptor de seguridad | Guardar un archivo hive nativo |
+| Una línea base para comparar cambios de claves y valores | [Capturar una instantánea `.regsnap`](#snapshots-and-comparison) |
 
-### Export a branch or load a hive
+### Exportar una rama o cargar un hive
 
-- For one branch, right-click the key and choose **Export…**. An unreadable key stops a branch export. **Export entire registry…** skips inaccessible branches, notes them in the file, and reports the count. Branch and hive exports replace the destination only after successfully writing the new file. Use a native hive for key names containing line breaks. The print commands can produce a report for a key, a branch, or the whole registry.
-- To save a hive, select the branch and choose **Hive > Save hive…**. To mount a saved file, select the root of `HKLM` or `HKU`, choose **Load hive…**, and give it an unused name.
-- To detach it, select the mounted key directly under `HKLM` or `HKU` and choose **Unload hive…**. Unloading requires administrator access and flushes changes to the backing file. Hive activity is recorded in the journal and has no automatic revert.
+- Para una sola rama, haz clic derecho en la clave y elige **Exportar…**. Una clave ilegible detiene la exportación de la rama. **Exportar todo el Registro…** omite las ramas inaccesibles, las anota en el archivo e informa del recuento. Las exportaciones de ramas y hives reemplazan el destino solo después de escribir correctamente el archivo nuevo. Usa un hive nativo para nombres de claves que contengan saltos de línea. Los comandos de impresión pueden generar un informe de una clave, una rama o todo el Registro.
+- Para guardar un hive, selecciona la rama y elige **Hive > Guardar hive…**. Para montar un archivo guardado, selecciona la raíz de `HKLM` o `HKU`, elige **Cargar hive…** y dale un nombre sin usar.
+- Para desmontarlo, selecciona directamente la clave montada bajo `HKLM` o `HKU` y elige **Descargar hive…**. Descargar requiere acceso de administrador y vuelca los cambios al archivo subyacente. La actividad de hives se registra en el diario y no tiene reversión automática.
 
-### Preview and import a registry file
+### Previsualizar e importar un archivo del Registro
 
-1. Choose **Import registry file…** to open a `.reg` file. In a standard window, you can also drop one file onto the main window. An administrator window uses the menu. The preview reads the file without applying it.
-2. Review the source and its parsed keys and values side by side. The preview shows the file’s instructions in order, including deletions, resets, and repeated writes. Select an entry to jump to its line or choose **Open key in registry** to visit the live key. **Problems** (Alt+D) lists errors. Select one or click a gutter marker to jump to it. Resolve all errors before importing.
-3. Choose **32-bit** or **64-bit** in the preview’s status bar. Select **Import…** and confirm the target. Windows applies the current source, including unsaved edits. Import leaves the file on disk as it was and records journal activity. An error can leave earlier instructions applied. The journal cannot automatically revert an import.
+1. Elige **Importar archivo del Registro…** para abrir un archivo `.reg`. En una ventana estándar, también puedes soltar un archivo en la ventana principal. Una ventana de administrador usa el menú. La vista previa lee el archivo sin aplicarlo.
+2. Revisa el código y sus claves y valores interpretados lado a lado. La vista previa muestra las instrucciones del archivo en orden, incluidas eliminaciones, reinicios y escrituras repetidas. Selecciona una entrada para saltar a su línea o elige **Abrir clave en el Registro** para visitar la clave activa. **Problemas** (Alt+D) enumera errores. Selecciona uno o haz clic en un marcador del margen para saltar a él. Resuelve todos los errores antes de importar.
+3. Elige **32 bits** o **64 bits** en la barra de estado de la vista previa. Selecciona **Importar…** y confirma el destino. Windows aplica el código actual, incluidas las ediciones sin guardar. La importación deja el archivo en disco tal como estaba y registra la actividad en el diario. Un error puede dejar aplicadas instrucciones anteriores. El diario no puede revertir automáticamente una importación.
 
-Import applies to the local registry. When you open Import or **Export entire registry…** from Settings or a tool tab, the most recently active registry tab supplies the target and view. With no registry tabs, the default is the local 64-bit view.
+La importación se aplica al Registro local. Cuando abres Importar o **Exportar todo el Registro…** desde Configuración o una pestaña de herramienta, la pestaña del Registro activa más reciente proporciona el destino y la vista. Sin pestañas del Registro, el valor predeterminado es la vista local de 64 bits.
 
-**View layout** switches between **Editor only** (Alt+1), **Editor and preview** (Alt+2, the default), **Preview only** (Alt+3), and **All changes** (Alt+4). Switching views preserves edits and Undo history. In the preview tree, select a key to see its own entries. **All changes** groups entries by key across the file. Select a row and choose **Open key in registry** to visit that key. **File > Settings…** (Ctrl+,) sets the default layout and editor font for registry files.
+**Diseño de vista** alterna entre **Solo editor** (Alt+1), **Editor y vista previa** (Alt+2, el predeterminado), **Solo vista previa** (Alt+3) y **Todos los cambios** (Alt+4). Cambiar de vista conserva las ediciones y el historial de Deshacer. En el árbol de vista previa, selecciona una clave para ver sus propias entradas. **Todos los cambios** agrupa las entradas por clave en todo el archivo. Selecciona una fila y elige **Abrir clave en el Registro** para visitar esa clave. **Archivo > Configuración…** (Ctrl+,) establece el diseño predeterminado y la fuente del editor para archivos del Registro.
 
-The **File** menu has **Open** (Ctrl+O), **Reload**, **Save** (Ctrl+S), **Save as** (Ctrl+Shift+S), and **Close** (Ctrl+W). Press Alt+F for the menu’s key hints. Within File, O opens, R reloads, S saves, A opens Save as, T opens settings, and C closes. Ctrl+Z undoes a source edit and Ctrl+Y or Ctrl+Shift+Z redoes it. If a file changed on disk, reload it or save your edits to another file. Opening a different file or closing the window prompts for unsaved changes. The editor preserves encoding and line endings. It accepts files up to 10 MiB in UTF-16 or UTF-8 with a byte order mark, or Windows ANSI.
+El menú **Archivo** tiene **Abrir** (Ctrl+O), **Volver a cargar**, **Guardar** (Ctrl+S), **Guardar como** (Ctrl+Mayús+S) y **Cerrar** (Ctrl+W). Pulsa Alt+F para ver las sugerencias de teclas del menú. Dentro de Archivo, O abre, R vuelve a cargar, S guarda, A abre Guardar como, T abre configuración y C cierra. Ctrl+Z deshace una edición del código y Ctrl+Y o Ctrl+Mayús+Z la rehace. Si un archivo cambió en disco, vuelve a cargarlo o guarda tus ediciones en otro archivo. Abrir un archivo distinto o cerrar la ventana pide confirmar los cambios sin guardar. El editor conserva la codificación y los saltos de línea. Acepta archivos de hasta 10 MiB en UTF-16 o UTF-8 con marca de orden de bytes, o Windows ANSI.
 
-#### File-supplied follow-up notes
+#### Notas de seguimiento proporcionadas por el archivo
 
-A `.reg` file can describe its purpose and suggest follow-up actions in header comments before the first key. They appear in **About this file**.
+Un archivo `.reg` puede describir su propósito y sugerir acciones de seguimiento en comentarios de encabezado antes de la primera clave. Aparecen en **Acerca de este archivo**.
 
 ```ini
 ;Title=Registry preview sample
@@ -294,100 +315,108 @@ A `.reg` file can describe its purpose and suggest follow-up actions in header c
 ;Requires=ExplorerRestart
 ```
 
-Directive names are case-insensitive. The last `Title`, `Description`, or `Author` wins. Repeated `Requires` entries are combined. Recognized actions are `ExplorerRestart`, `Restart`, and `Logoff`. Unknown entries are ignored. A successful import displays the file’s suggestions. You decide whether to carry them out.
+Los nombres de directivas no distinguen mayúsculas. La última directiva `Title`, `Description` o `Author` prevalece. Las entradas `Requires` repetidas se combinan. Las acciones reconocidas son `ExplorerRestart`, `Restart` y `Logoff`. Las entradas desconocidas se ignoran. Una importación correcta muestra las sugerencias del archivo. Tú decides si las llevas a cabo.
 
-### Manage permissions and elevation
+### Administrar permisos y elevación
 
-Right-click a key and choose **Permissions…** to open the native Windows security dialog for its access rules, owner, and auditing settings. The equivalent command in the list toolbar targets the current key. If a local edit is denied, **Open as administrator** opens a separate window at the same key and registry view after the Windows elevation prompt. Your original window keeps its draft. The key’s own permissions still govern access.
+Haz clic derecho en una clave y elige **Permisos…** para abrir el diálogo nativo de seguridad de Windows con sus reglas de acceso, propietario y auditoría. El comando equivalente en la barra de herramientas de la lista se dirige a la clave actual. Si se deniega una edición local, **Abrir como administrador** abre una ventana independiente en la misma clave y vista del Registro después del aviso de elevación de Windows. Tu ventana original conserva el borrador. Los permisos de la clave siguen gobernando el acceso.
 
-### Connect to a remote registry
+<a name="connect-to-a-remote-registry"></a>
 
-Remote registry connections are a preview. In the application menu, choose **Network registry > Connect network registry…** or enter a path such as `\\SERVER\HKLM\Software`. The remote computer must be reachable through Windows Remote Registry, and your account needs permission for the keys you want to open. You can browse `HKLM` and `HKU` in the selected 32-bit or 64-bit view.
+### Conectar a un Registro remoto
 
-The connection first uses your Windows identity. If access or sign-in fails, Windows prompts for another account. The server’s hive list lets you open an accessible hive even if the other is restricted. Cancellation takes effect between Windows calls.
+Las conexiones remotas al Registro son una versión preliminar. En el menú de la aplicación elige **Registro en red > Conectar al Registro en red…** o escribe una ruta como `\\SERVER\HKLM\Software`. El equipo remoto debe ser accesible mediante Registro remoto de Windows y tu cuenta necesita permiso para las claves que quieras abrir. Puedes examinar `HKLM` y `HKU` en la vista de 32 o 64 bits seleccionada.
 
-Use **Disconnect network registry** when finished. Credentials are held in memory while a tab or operation uses that computer. Closing or navigating away from the last such tab releases the sign-in after its outstanding operations finish. Passwords are excluded from settings. Live-server validation of access failures, disconnects, and journal reverts is still pending.
+La conexión usa primero tu identidad de Windows. Si el acceso o el inicio de sesión falla, Windows pide otra cuenta. La lista de hives del servidor permite abrir un hive accesible aunque el otro esté restringido. La cancelación surte efecto entre llamadas de Windows.
 
-### Use PowerShell at a key
+Usa **Desconectar del Registro en red** cuando termines. Las credenciales se conservan en memoria mientras una pestaña u operación usa ese equipo. Cerrar la última pestaña de ese equipo o navegar fuera de ella libera el inicio de sesión cuando terminan sus operaciones pendientes. Las contraseñas se excluyen de la configuración. Falta validar en un servidor real los fallos de acceso, las desconexiones y las reversiones del diario.
 
-Right-click a local key in the tree and choose **Open PowerShell here** to open a terminal in the bottom panel. The experimental terminal is off by default. Confirm **Enable terminal** the first time, or enable it under **Settings > Terminal**. Use PowerShell 7 or set its executable path there. Settings also offers an optional Windows PowerShell 5.1 fallback.
+<a name="use-powershell-at-a-key"></a>
 
-In a PowerShell 7 tab, **Show browser key in PowerShell** sends the current local key to the shell. **Show key in browser** opens the shell’s registry location in the browser. Enable **Follow PowerShell** to have the browser follow as you navigate. You can also review a generated script before choosing **Run in PowerShell**. [Copy changes as a script](#copy-changes-as-a-script)
+### Usar PowerShell en una clave
 
-### Journal storage and diagnostics
+Haz clic derecho en una clave local del árbol y elige **Abrir PowerShell aquí** para abrir una terminal en el panel inferior. La terminal experimental está desactivada por defecto. Confirma **Habilitar terminal** la primera vez o habilítala en **Configuración > Terminal**. Usa PowerShell 7 o establece allí su ruta de ejecutable. Configuración también ofrece una alternativa opcional a Windows PowerShell 5.1.
 
-Settings, favorites, notes, saved searches, and workspaces are stored in `%LOCALAPPDATA%\RegeditModern\settings.json`. Windows in one app instance share updates. Independent edits are combined, and conflicting edits to the same item are reported so you can keep your draft. Restart to pick up saved changes from another instance. Close older app versions before editing shared settings from multiple windows. Regedit keeps a backup of unreadable settings before replacement.
+En una pestaña de PowerShell 7, **Mostrar clave del navegador en PowerShell** envía la clave local actual al shell. **Mostrar clave en el navegador** abre la ubicación del Registro del shell en el navegador. Habilita **Seguir PowerShell** para que el navegador te siga mientras navegas. También puedes revisar un script generado antes de elegir **Ejecutar en PowerShell**. [Copiar cambios como un script](#copy-changes-as-a-script)
 
-| Data | Location and scope |
+<a name="journal-storage-and-diagnostics"></a>
+
+### Almacenamiento y diagnóstico del diario
+
+La configuración, los favoritos, las notas, las búsquedas guardadas y las áreas de trabajo se almacenan en `%LOCALAPPDATA%\RegeditModern\settings.json`. Las ventanas de una misma instancia de la aplicación comparten las actualizaciones. Las ediciones independientes se combinan y se informa de las ediciones conflictivas del mismo elemento para que conserves tu borrador. Reinicia para recoger los cambios guardados desde otra instancia. Cierra las versiones anteriores de la aplicación antes de editar la configuración compartida desde varias ventanas. Regedit conserva una copia de seguridad de la configuración ilegible antes de reemplazarla.
+
+| Datos | Ubicación y ámbito |
 | --- | --- |
-| Standard journal | `%LOCALAPPDATA%\RegeditModern\Journal`, for edits made in standard windows |
-| Administrator journal | `%PROGRAMDATA%\RegeditModern.AdministratorJournal\<Windows user SID>`, accessible to Administrators and SYSTEM |
-| Diagnostic logs | `%LOCALAPPDATA%\RegeditModern\Logs`, shared by standard and elevated sessions for the same Windows account |
+| Diario estándar | `%LOCALAPPDATA%\RegeditModern\Journal`, para ediciones hechas en ventanas estándar |
+| Diario de administrador | `%PROGRAMDATA%\RegeditModern.AdministratorJournal\<Windows user SID>`, accesible para Administradores y SYSTEM |
+| Registros de diagnóstico | `%LOCALAPPDATA%\RegeditModern\Logs`, compartidos por sesiones estándar y elevadas de la misma cuenta de Windows |
 
-Each mode reads and reverts its own history. Administrator journal data is stored unencrypted and protected by Windows permissions. Other administrators can access it. Unsafe ownership, permissions, or redirected paths block the edit before it is applied. Older journal files retain their original location and protections.
+Cada modo lee y revierte su propio historial. Los datos del diario de administrador se almacenan sin cifrar y están protegidos por permisos de Windows. Otros administradores pueden acceder a ellos. Una propiedad, permisos o rutas redirigidas inseguros bloquean la edición antes de aplicarla. Los archivos de diario anteriores conservan su ubicación y protecciones originales.
 
-Choose **Open logs folder** in Settings to find diagnostic logs. The app keeps the seven newest files and starts a new one daily or at 5 MiB. Logs stay on the computer and contain operation names, exception types, error codes, and call stacks. They omit registry contents, launch arguments, and note text. The app collects no telemetry.
+Elige **Abrir carpeta de registros** en Configuración para encontrar los registros de diagnóstico. La aplicación conserva los siete archivos más recientes y crea uno nuevo cada día o al llegar a 5 MiB. Los registros permanecen en el equipo y contienen nombres de operaciones, tipos de excepción, códigos de error y pilas de llamadas. Omiten el contenido del Registro, los argumentos de inicio y el texto de notas. La aplicación no recopila telemetría.
 
-## Keyboard
+<a name="keyboard"></a>
 
-Press Ctrl+/ or choose **Application menu > Keyboard shortcuts** for the in-app reference. It is also available under **Settings > Help**. Text fields keep their editing shortcuts when focused.
+## Teclado
 
-### Menus and panels
+Pulsa Ctrl+/ o elige **Menú de la aplicación > Atajos de teclado** para ver la referencia dentro de la aplicación. También está disponible en **Configuración > Ayuda**. Los campos de texto conservan sus atajos de edición cuando están enfocados.
 
-| Shortcut | Action |
+### Menús y paneles
+
+| Atajo | Acción |
 | --- | --- |
-| Alt+F | Open the application menu |
-| F10 | Focus the application menu button |
-| Ctrl+, | Open Settings |
-| Ctrl+/ | Open Keyboard shortcuts |
-| F1 | Open Help and about |
-| Alt+N / Alt+I / Alt+V / Alt+M | New / Filter / View / toolbar overflow |
-| Alt+P | Show or close the detail panel |
-| Alt+E / Alt+K / Alt+S / Alt+A / Alt+T | Edit address / toggle favorite / start search / advanced search / tools |
-| F9 | Open or close the right sidebar |
-| Ctrl+J | Open or close the bottom panel |
-| Ctrl+Shift+J | Open Agent chat and focus the message box in a standard-access window |
-| Esc in the tool panel | Close the panel and return focus |
-| F5 / F6 | Refresh / cycle focus through the tree, list, open detail panel, right sidebar, and bottom panel |
+| Alt+F | Abrir el menú de la aplicación |
+| F10 | Enfocar el botón del menú de la aplicación |
+| Ctrl+, | Abrir Configuración |
+| Ctrl+/ | Abrir Atajos de teclado |
+| F1 | Abrir Ayuda y acerca de |
+| Alt+N / Alt+I / Alt+V / Alt+M | Nuevo / Filtrar / Ver / desbordamiento de la barra de herramientas |
+| Alt+P | Mostrar o cerrar el panel de detalles |
+| Alt+E / Alt+K / Alt+S / Alt+A / Alt+T | Editar dirección / alternar favorito / iniciar búsqueda / búsqueda avanzada / herramientas |
+| F9 | Abrir o cerrar la barra lateral derecha |
+| Ctrl+J | Abrir o cerrar el panel inferior |
+| Ctrl+Mayús+J | Abrir el chat del agente y enfocar el cuadro de mensaje en una ventana de acceso estándar |
+| Esc en el panel de herramientas | Cerrar el panel y devolver el foco |
+| F5 / F6 | Actualizar / alternar el foco por el árbol, la lista, el panel de detalles abierto, la barra lateral derecha y el panel inferior |
 
-### Tabs and navigation
+### Pestañas y navegación
 
-| Shortcut | Action |
+| Atajo | Acción |
 | --- | --- |
-| Alt+B / Alt+O / Alt+U / Alt+R | Back / forward / parent / refresh |
-| Ctrl+T / Ctrl+W | New / close tab |
-| Ctrl+Shift+T | Reopen the last closed registry tab |
-| Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
-| Ctrl+L / Alt+D | Edit and select the address |
-| Esc while editing the address | Discard the draft and show the current address |
-| Alt+Left / Alt+Right / Alt+Up | Back / forward / parent |
-| Backspace | Go back in the list, open the parent in the tree, or edit text in a field |
-| Ctrl+Shift+H | Open the current key's path in the other local hive, HKLM or HKCU |
-| Alt+Shift+L | Sync the navigation tree to the current key, revealing it if hidden |
-| Ctrl+Shift+P | Open the command palette from a registry tab |
+| Alt+B / Alt+O / Alt+U / Alt+R | Atrás / Adelante / principal / actualizar |
+| Ctrl+T / Ctrl+W | Nueva pestaña / cerrar pestaña |
+| Ctrl+Mayús+T | Volver a abrir la última pestaña del Registro cerrada |
+| Ctrl+Tab / Ctrl+Mayús+Tab | Pestaña siguiente / anterior |
+| Ctrl+L / Alt+D | Editar y seleccionar la dirección |
+| Esc mientras se edita la dirección | Descartar el borrador y mostrar la dirección actual |
+| Alt+Izquierda / Alt+Derecha / Alt+Arriba | Atrás / Adelante / principal |
+| Retroceso | Volver atrás en la lista, abrir el principal en el árbol o editar texto en un campo |
+| Ctrl+Mayús+H | Abrir la ruta de la clave actual en el otro hive local, HKLM o HKCU |
+| Alt+Mayús+L | Sincronizar el árbol de navegación con la clave actual, revelándola si está oculta |
+| Ctrl+Mayús+P | Abrir la paleta de comandos desde una pestaña del Registro |
 
-### Search and editing
+### Búsqueda y edición
 
-| Shortcut | Action |
+| Atajo | Acción |
 | --- | --- |
-| Ctrl+F / Ctrl+Shift+F / F3 | Focus search / advanced search / find next |
-| Ctrl+Alt+F | Filter the current key's list |
-| Ctrl+C / Ctrl+V in the tree or list | Copy the selected registry item / paste into the focused tree key or current list key |
-| Ctrl+Z / Ctrl+Y in the registry tree, list, or command bar | Undo / redo the last committed edit made through this tab |
-| Ctrl+Shift+C | Copy the focused key path or the current address |
-| Ctrl+I in the list | Inspect the selected value in the open detail panel, or in a dialog when the panel is closed |
-| Ctrl+N in the list | Open the New key/value menu |
-| Enter / F2 / Delete | Open or edit / rename / delete |
-| Esc in a registry tab | Clear the open list filter first. Otherwise cancel result navigation, export, snapshot work or print preparation. |
+| Ctrl+F / Ctrl+Mayús+F / F3 | Enfocar búsqueda / búsqueda avanzada / buscar siguiente |
+| Ctrl+Alt+F | Filtrar la lista de la clave actual |
+| Ctrl+C / Ctrl+V en el árbol o la lista | Copiar el elemento del Registro seleccionado / pegar en la clave del árbol enfocada o en la clave actual de la lista |
+| Ctrl+Z / Ctrl+Y en el árbol, la lista o la barra de comandos del Registro | Deshacer / rehacer la última edición confirmada hecha a través de esta pestaña |
+| Ctrl+Mayús+C | Copiar la ruta de la clave enfocada o la dirección actual |
+| Ctrl+I en la lista | Inspeccionar el valor seleccionado en el panel de detalles abierto o en un diálogo si el panel está cerrado |
+| Ctrl+N en la lista | Abrir el menú Nueva clave/valor |
+| Intro / F2 / Suprimir | Abrir o editar / cambiar nombre / eliminar |
+| Esc en una pestaña del Registro | Primero borra el filtro de lista abierto. De lo contrario, cancela la navegación de resultados, la exportación, el trabajo con instantáneas o la preparación de impresión. |
 
-### Favorites, notes, and PowerShell
+### Favoritos, notas y PowerShell
 
-| Shortcut | Action |
+| Atajo | Acción |
 | --- | --- |
-| Ctrl+Shift+B | Show or hide the Favorites bar |
-| Ctrl+Shift+O | Open Favorites in the right sidebar |
-| Ctrl+S in Notes | Save the current note immediately or retry a failed save |
-| Ctrl+D | Add or remove the favorite for the focused tree key, single selected key row, or current location |
-| `Ctrl+;` | Open the experimental PowerShell terminal |
+| Ctrl+Mayús+B | Mostrar u ocultar la barra de Favoritos |
+| Ctrl+Mayús+O | Abrir Favoritos en la barra lateral derecha |
+| Ctrl+S en Notas | Guardar la nota actual de inmediato o reintentar un guardado fallido |
+| Ctrl+D | Agregar o quitar el favorito de la clave del árbol enfocada, de una sola fila de clave seleccionada o de la ubicación actual |
+| `Ctrl+;` | Abrir la terminal experimental de PowerShell |
 
-See the [development guide](../dev/readme.md) for source builds and prerequisites, or return to the [project README](../../README.md).
+Consulta la [guía de desarrollo](../dev/readme.md) para las compilaciones desde el código fuente y los requisitos previos, o vuelve al [README del proyecto](../../README.md).

@@ -391,7 +391,7 @@ public sealed partial class ToolView : UserControl, IToolSurface, IPanelView
     private void BuildJournalCommands()
     {
         var journal = this.JournalSurface!;
-        this._revertCommand = new ToolCommand("Revert edit…", Symbol.Undo)
+        this._revertCommand = new ToolCommand("Revertir edición…", Symbol.Undo)
         {
             AutomationId = "JournalRevert", Command = this.JournalHistory.RevertCommand
         };
@@ -652,7 +652,7 @@ public sealed partial class ToolView : UserControl, IToolSurface, IPanelView
 
             if (!this._window.IsClosed)
             {
-                StatusNotifications.Show(this._window.Notifications, "Could not complete the action", ex.Message, NoticeKind.Error);
+                StatusNotifications.Show(this._window.Notifications, "No se pudo completar la acción", ex.Message, NoticeKind.Error);
             }
         }
         finally
@@ -993,7 +993,7 @@ public sealed partial class ToolView : UserControl, IToolSurface, IPanelView
         }
 
         this._watchErrorNotice = StatusNotifications.UpdateError(
-            this._window.Notifications, this._watchErrorNotice, "Could not complete the watch action", this.WatchSurface?.Error,
+            this._window.Notifications, this._watchErrorNotice, "No se pudo completar la acción de vigilancia", this.WatchSurface?.Error,
             this._watchErrorKey);
     }
 
@@ -1232,7 +1232,7 @@ public sealed partial class ToolView : UserControl, IToolSurface, IPanelView
         {
             if (notes.Error is { } error)
             {
-                StatusNotice.Show(this.Notice, "Could not complete the action", error, InfoBarSeverity.Error);
+                StatusNotice.Show(this.Notice, "No se pudo completar la acción", error, InfoBarSeverity.Error);
             }
             else
             {
