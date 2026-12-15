@@ -40,19 +40,19 @@ La edición directa del Registro se aplica de inmediato; las propuestas del agen
 
 El menú **Herramientas** aparece ahora íntegramente en castellano e incluye la nueva opción **Editor de menús contextuales…**.
 
-![Menú Herramientas del Editor del Registro en español, con la opción Editor de menús contextuales resaltada](./docs/screenshots/02-tools-menu.png)
+![Menú Herramientas del Editor del Registro en español, con la opción Editor de menús contextuales resaltada](./docs/screenshots/Screenshot_16.jpg)
 
 ### Editor de menús contextuales
 
 La herramienta nueva abre una pestaña dedicada donde se pueden consultar, crear, editar y eliminar entradas del menú contextual clásico del Explorador de Windows.
 
-![Pestaña Editor de menús contextuales mostrando el listado de entradas, filtros de ubicación y ámbito, y botones de acción](./docs/screenshots/03-context-menu-editor.png)
+![Pestaña Editor de menús contextuales mostrando el listado de entradas, filtros de ubicación y ámbito, y botones de acción](./docs/screenshots/Screenshot_16.jpg)
 
 ### Formulario para crear una entrada
 
 El formulario guiado solicita el nombre visible, el identificador de clave, el comando, el icono, la posición y si la entrada debe aparecer solo al mantener pulsada la tecla Mayús.
 
-![Diálogo Nueva entrada del menú contextual con los campos nombre visible, clave, comando, icono, posición, ámbito y ubicación](./docs/screenshots/04-new-entry-dialog.png)
+![Diálogo Nueva entrada del menú contextual con los campos nombre visible, clave, comando, icono, posición, ámbito y ubicación](./docs/screenshots/Screenshot_17.jpg)
 
 ---
 
